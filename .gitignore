@@ -6,6 +6,9 @@
 *.swp
 .buildlog/
 .history
+.env
+
+/lib/firebase_options.dart
 
 
 
