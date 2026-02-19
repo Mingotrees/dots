@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "704519205094",
+    "firebase_url": "https://dots-c8e81-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "dots-c8e81",
+    "storage_bucket": "dots-c8e81.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:704519205094:android:024b325fecc8e18299cb27",
+        "android_client_info": {
+          "package_name": "com.example.dots"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC4SZ4Vmj7lPpX0dOp7MrAH9e0Y3Ul3etU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
