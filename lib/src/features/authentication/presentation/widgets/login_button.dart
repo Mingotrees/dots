@@ -2,7 +2,14 @@ import 'package:flutter/material.dart';
 
 
 class LoginButton extends StatelessWidget {
-const LoginButton({ Key? key }) : super(key: key);
+  final VoidCallback onPressed;
+  final bool isLoading;
+
+const LoginButton({ 
+  super.key,
+   required this.onPressed,
+   this.isLoading = false,
+  });
 
   @override
   Widget build(BuildContext context){
@@ -15,7 +22,8 @@ const LoginButton({ Key? key }) : super(key: key);
         borderRadius: BorderRadiusGeometry.all(Radius.circular(15))
       ),
       child: Center(
-        child: Text(
+        child: isLoading ? const CircularProgressIndicator() : 
+        Text(
           "SIGN IN",
           style: TextStyle(
             fontWeight: FontWeight.bold,
