@@ -1,0 +1,27 @@
+import 'package:flutter/material.dart';
+
+class OnboardingRome extends StatelessWidget {
+  const OnboardingRome ({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Container(
+        width: double.infinity,
+        height: double.infinity,
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [
+              Color(0xFF003C88),
+              Color(0xFF002555),
+              Color(0xFF001A3C),
+              Color(0xFF000F22)
+            ]
+          )
+        ),
+      ),
+    );
+  }
+}

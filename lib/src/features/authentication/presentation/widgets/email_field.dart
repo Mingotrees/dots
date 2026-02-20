@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 class EmailField extends StatelessWidget {
-  const EmailField({ Key? key }) : super(key: key);
+  const EmailField({ super.key });
   @override
   Widget build(BuildContext context){
     return Container(

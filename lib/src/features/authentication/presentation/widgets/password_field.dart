@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 class PasswordField extends StatefulWidget {
-  const PasswordField({ Key? key }) : super(key: key);
+  const PasswordField({ super.key });
 
   @override
   State<PasswordField> createState() => _PasswordFieldState();
