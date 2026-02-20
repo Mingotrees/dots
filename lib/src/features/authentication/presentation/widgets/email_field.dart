@@ -5,10 +5,8 @@ class EmailField extends StatelessWidget {
   @override
   Widget build(BuildContext context){
     return Container(
-      padding: EdgeInsets.fromLTRB(30, 0, 30, 0),
       color: Colors.transparent,
       width: double.infinity,
-      height: 100,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

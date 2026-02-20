@@ -4,6 +4,7 @@ import 'package:dots/src/features/authentication/presentation/pages/login_page.d
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_database/firebase_database.dart';
 import 'firebase_options.dart';
+import 'package:flutter/rendering.dart';
 
 void main() async{
   WidgetsFlutterBinding.ensureInitialized();
@@ -13,6 +14,7 @@ void main() async{
 
   FirebaseDatabase database = FirebaseDatabase.instance;
 
+  debugPaintSizeEnabled = false;
   runApp(const MyApp());
 }
 
