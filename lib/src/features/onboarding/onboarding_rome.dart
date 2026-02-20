@@ -1,4 +1,5 @@
 import 'dart:ffi';
+import 'package:dots/src/common_widgets/app_background.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:fluttersdk_wind/fluttersdk_wind.dart';
@@ -10,23 +11,10 @@ class OnboardingRome extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Container(
-        width: double.infinity,
-        height: double.infinity,
-        padding: const EdgeInsets.fromLTRB(0, 100, 0, 10),
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [
-              Color(0xFF003C88),
-              Color(0xFF002555),
-              Color(0xFF001A3C),
-              Color(0xFF000F22),
-            ],
-          ),
-        ),
-        child: Flex(
+      body: AppGradientBackground(
+        child: Padding( 
+              padding: EdgeInsets.fromLTRB(0, 100, 0, 0), 
+         child: Flex(
           direction: Axis.vertical,
           children: [
             Container(
@@ -36,7 +24,7 @@ class OnboardingRome extends StatelessWidget {
                 'Rome was not built in a day',
                 style: GoogleFonts.leagueSpartan(
                   fontSize: 50,
-                  color: Colors.white,
+                  color: const Color.fromARGB(255, 255, 255, 255),
                   fontWeight: FontWeight.w700,
                   height: 0.9,
                 ),
@@ -77,6 +65,7 @@ class OnboardingRome extends StatelessWidget {
                 )
             )  
           ],
+         )
         ),
       ),
     );
