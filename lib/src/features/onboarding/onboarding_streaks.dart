@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:dots/src/common_widgets/common_widgets.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:lucide_icons/lucide_icons.dart';
 import 'package:gap/gap.dart';
 
 class OnboardingStreaks extends StatelessWidget {
