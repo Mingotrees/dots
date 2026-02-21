@@ -11,6 +11,7 @@ class OnboardingFtimers extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       body: AppGradientBackground(
+        backgroundType: 2,
         child: Center(
           child: Flex(
             direction: Axis.vertical,
@@ -27,102 +28,9 @@ class OnboardingFtimers extends StatelessWidget {
               SizedBox(height: 70),
               Column(
                 children: [
-                  Container(
-                    width: 209,
-                    height: 80,
-                    padding: EdgeInsets.symmetric(horizontal: 0, vertical: 15),
-                    decoration: BoxDecoration(
-                      color: Color(0xff000F22),
-                      borderRadius: BorderRadius.circular(16),
-                    ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Container(
-                          width: 10,
-                          height: 10,
-                          decoration: BoxDecoration(
-                            color: Colors.green[600],
-                            borderRadius: BorderRadius.circular(20),
-                          ),
-                        ),
-                        Gap(15),
-                        Text(
-                          'Study',
-                          style: GoogleFonts.leagueSpartan(
-                            color: Colors.white,
-                            fontSize: 20,
-                          ),
-                        ),
-                        Gap(15),
-                        Text(
-                          '|',
-                          style: GoogleFonts.inter(
-                            color: Colors.white,
-                            fontSize: 30,
-                          ),
-                        ),
-                        Gap(15),
-                        Text(
-                          '1hr',
-                          style: GoogleFonts.leagueSpartan(
-                            color: Colors.white,
-                            fontSize: 15,
-                            fontWeight: FontWeight(800),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
+                  _timer('Study', '1hr', Colors.green[600]!),
                   Gap(10),
-
-                  Container(
-                    width: 209,
-                    height: 80,
-                    padding: EdgeInsets.symmetric(horizontal: 0, vertical: 15),
-                    decoration: BoxDecoration(
-                      color: Color(0xff000F22),
-                      borderRadius: BorderRadius.circular(16),
-                    ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Container(
-                          width: 10,
-                          height: 10,
-                          decoration: BoxDecoration(
-                            color: Colors.red[600],
-                            borderRadius: BorderRadius.circular(20),
-                          ),
-                        ),
-                        Gap(15),
-                        Text(
-                          'Exercise',
-                          style: GoogleFonts.leagueSpartan(
-                            color: Colors.white,
-                            fontSize: 20,
-                          ),
-                        ),
-                        Gap(15),
-                        Text(
-                          '|',
-                          style: GoogleFonts.inter(
-                            color: Colors.white,
-                            fontSize: 30,
-                          ),
-                        ),
-                        Gap(15),
-                        Text(
-                          '1hr30m',
-                          style: GoogleFonts.leagueSpartan(
-                            color: Colors.white,
-                            fontSize: 15,
-                            fontWeight: FontWeight(800),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
+                  _timer('Exercise', '1hr30m', Colors.red[600]!),
                   Gap(10),
 
                   Container(
@@ -206,4 +114,55 @@ class OnboardingFtimers extends StatelessWidget {
 
 void dummyFunctions() {
   debugPrint('dummy function called');
+}
+
+
+Widget _timer(String text, String time, Color color) {
+  return Container(
+    width: 209,
+    height: 80,
+    padding: EdgeInsets.symmetric(horizontal: 0, vertical: 15),
+    decoration: BoxDecoration(
+      color: Color(0xff000F22),
+      borderRadius: BorderRadius.circular(16),
+    ),
+    child: Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Container(
+          width: 10,
+          height: 10,
+          decoration: BoxDecoration(
+            color: color,
+            borderRadius: BorderRadius.circular(20),
+          ),
+        ),
+        Gap(15),
+        Text(
+          text,
+          style: GoogleFonts.leagueSpartan(
+            color: Colors.white,
+            fontSize: 20,
+          ),
+        ),
+        Gap(15),
+        Text(
+          '|',
+          style: GoogleFonts.inter(
+            color: Colors.white,
+            fontSize: 30,
+          ),
+        ),
+        Gap(15),
+        Text(
+          time,
+          style: GoogleFonts.leagueSpartan(
+            color: Colors.white,
+            fontSize: 15,
+            fontWeight: FontWeight(800),
+          ),
+        ),
+      ],
+    ),
+  );
 }

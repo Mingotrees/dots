@@ -1,4 +1,4 @@
-import 'package:dots/src/common_widgets/app_background.dart';
+import 'package:dots/src/common_widgets/common_widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -10,6 +10,7 @@ class OnboardingRome extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       body: AppGradientBackground(
+        backgroundType: 2,
         child: Padding( 
               padding: EdgeInsets.fromLTRB(0, 100, 0, 0), 
          child: Flex(

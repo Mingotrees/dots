@@ -11,6 +11,7 @@ class OnboardingStreaks extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       body: AppGradientBackground(
+        backgroundType: 2,
         child: Center(
           child: Flex(
             direction: Axis.vertical,

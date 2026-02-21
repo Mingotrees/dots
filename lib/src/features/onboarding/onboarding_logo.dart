@@ -10,6 +10,7 @@ class OnboardingLogo extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       body: AppGradientBackground(
+        backgroundType: 1,
         child: Flex(
           mainAxisAlignment: MainAxisAlignment.center,
           direction: Axis.vertical,
