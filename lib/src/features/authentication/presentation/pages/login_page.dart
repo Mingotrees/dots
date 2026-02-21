@@ -10,7 +10,12 @@ import 'package:dots/src/features/authentication/presentation/widgets/login_butt
 
 
 class LoginPage extends StatefulWidget {
-  const LoginPage({ Key? key }) : super(key: key);
+  final AuthRepository authRepository;
+ 
+  const LoginPage({
+     Key? key,
+     required this.authRepository, 
+     }) : super(key: key);
 
   @override
   State<LoginPage> createState() => _LoginPageState();
@@ -19,6 +24,8 @@ class LoginPage extends StatefulWidget {
 class _LoginPageState extends State<LoginPage> {
   final emailController = TextEditingController();
   final passwordController = TextEditingController();
+
+  
 
   @override
   void dispose(){

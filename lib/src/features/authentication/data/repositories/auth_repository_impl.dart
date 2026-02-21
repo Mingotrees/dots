@@ -1,4 +1,4 @@
-import '../../domain/entities/user.dart';
+import '../models/user_model.dart';
 import '../../domain/repositories/auth_repository.dart';
 import '../datasources/firebase_auth_datasource.dart';
 import 'package:firebase_auth/firebase_auth.dart' as firebase_auth;
@@ -9,13 +9,13 @@ class AuthRepositoryImpl implements AuthRepository {
   AuthRepositoryImpl(this.datasource);
 
   @override
-  Future<UserEntity?> signIn(String email, String password) async {
+  Future<UserModel?> signIn(String email, String password) async {
     final firebase_auth.User? user = await datasource.signIn(email, password);
     return _toEntity(user);
   }
 
   @override
-  Future<UserEntity?> register(String email, String password) async {
+  Future<UserModel?> register(String email, String password) async {
     final firebase_auth.User? user = await datasource.register(email, password);
     return _toEntity(user);
   }
@@ -24,15 +24,15 @@ class AuthRepositoryImpl implements AuthRepository {
   Future<void> signOut() => datasource.signOut();
 
   @override
-  Stream<UserEntity?> get authStateChanges =>
+  Stream<UserModel?> get authStateChanges =>
       datasource.authStateChanges.map(_toEntity);
 
-  UserEntity? _toEntity(firebase_auth.User? user) {
+  UserModel? _toEntity(firebase_auth.User? user) {
     if (user == null) {
       return null;
     }
 
-    return UserEntity(
+    return UserModel(
       uid: user.uid,
       email: user.email,
       displayName: user.displayName,

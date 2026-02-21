@@ -1,19 +1,22 @@
+import 'package:dots/app_entry.dart';
+import 'package:dots/src/features/authentication/domain/repositories/auth_repository.dart';
+import 'package:dots/src/features/authentication/presentation/pages/login_page.dart';
 import 'package:flutter/material.dart';
 
 class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+  final AuthRepository authRepository;
+
+  const MyApp({
+    super.key,
+    required this.authRepository,
+    });
 
    @override
   Widget build(BuildContext context) {
-    const String appTitle = 'Flutter layout demo';
+    const String appTitle = 'dots';
     return MaterialApp(
       title: appTitle,
-      home: Scaffold(
-        appBar: AppBar(title: const Text(appTitle)),
-        body: const Center(
-          child: Text('Hello World'),
-        ),
-      ),
+      home: AppEntry(authRepository: authRepository),
     );
   }
 }
