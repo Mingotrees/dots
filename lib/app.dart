@@ -1,22 +1,28 @@
-import 'package:dots/app_entry.dart';
-import 'package:dots/src/features/authentication/domain/repositories/auth_repository.dart';
+import 'package:dots/src/features/authentication/presentation/bloc/auth_bloc.dart';
+import 'package:dots/src/features/authentication/presentation/bloc/auth_state.dart';
 import 'package:dots/src/features/authentication/presentation/pages/login_page.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class MyApp extends StatelessWidget {
-  final AuthRepository authRepository;
-
-  const MyApp({
-    super.key,
-    required this.authRepository,
-    });
+  const MyApp({super.key,});
 
    @override
   Widget build(BuildContext context) {
     const String appTitle = 'dots';
     return MaterialApp(
       title: appTitle,
-      home: AppEntry(authRepository: authRepository),
+      home: BlocBuilder<AuthBloc,AuthState>(
+        builder: (context, state) {
+          if(state is AuthAuthenticated){
+            return const Scaffold(
+              body: Center(child: Text('Signed in')),
+            );
+          }
+
+          return const LoginPage();
+        }
+      ),
     );
   }
 }

@@ -1,20 +1,46 @@
-import 'package:firebase_auth/firebase_auth.dart';
+import 'package:firebase_auth/firebase_auth.dart' as fb;
+import '../models/user_model.dart';
 
 class FirebaseAuthDatasource {
-  final FirebaseAuth _firebaseAuth = FirebaseAuth.instance;
+  final fb.FirebaseAuth _auth;
 
-  Future<User?> signIn(String email, String password) async {
-    UserCredential userCred = await _firebaseAuth.signInWithEmailAndPassword(
-      email: email, password: password
+  FirebaseAuthDatasource({fb.FirebaseAuth? auth}): _auth = auth ?? fb.FirebaseAuth.instance;
+
+  Stream<UserModel?> authStateChanges(){
+    return _auth.authStateChanges().map(
+      (user) => user == null ? null : UserModel.fromFirebase(user),
     );
-    return userCred.user;
   }
 
-  Future<User?> register(String email, String password) async {
-    
-   }
+  UserModel? getCurrentUser(){
+    final user = _auth.currentUser;
+    return user == null ? null : UserModel.fromFirebase(user);
+  }
 
-  Future<void> signOut() => _firebaseAuth.signOut();
+  Future<UserModel?> signInWithEmailAndPassword({
+    required String email,
+    required String password,
+  }) async {
+    final credential = await _auth.signInWithEmailAndPassword(
+      email: email, 
+      password: password
+    );
+    final user = credential.user;
+    return user == null ? null : UserModel.fromFirebase(user);
+  }
 
-  Stream<User?> get authStateChanges => _firebaseAuth.authStateChanges();
+  Future<UserModel?> signUpWithEmailAndPassword({
+    required String email,
+    required String password,
+  }) async {
+    final credential = await _auth.createUserWithEmailAndPassword(
+      email: email, 
+      password: password
+    );
+    final user = credential.user;
+    return user == null ?  null : UserModel.fromFirebase(user);
+  }
+
+  Future<void> signOut() => _auth.signOut();
+
 }

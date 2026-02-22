@@ -8,7 +8,6 @@ class UserModel extends UserEntity {
     String? displayName,
   }) : super(uid: uid, email: email, displayName: displayName);
 
-  // Convert Firebase User to UserModel
   factory UserModel.fromFirebase(fb.User user) {
     return UserModel(
       uid: user.uid,

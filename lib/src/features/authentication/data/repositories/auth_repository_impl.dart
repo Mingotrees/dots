@@ -1,41 +1,40 @@
+import 'package:dots/src/features/authentication/domain/entities/user.dart';
 import '../models/user_model.dart';
 import '../../domain/repositories/auth_repository.dart';
 import '../datasources/firebase_auth_datasource.dart';
-import 'package:firebase_auth/firebase_auth.dart' as firebase_auth;
 
 class AuthRepositoryImpl implements AuthRepository {
-  final FirebaseAuthDatasource datasource;
+  final FirebaseAuthDatasource _datasource;
 
-  AuthRepositoryImpl(this.datasource);
+  AuthRepositoryImpl(this._datasource);
 
   @override
-  Future<UserModel?> signIn(String email, String password) async {
-    final firebase_auth.User? user = await datasource.signIn(email, password);
-    return _toEntity(user);
+  Stream<UserEntity?> authStateChanges() => _datasource.authStateChanges();
+
+  @override
+  Future<UserEntity?> signInWithEmailAndPassword({
+    required String email, required String password
+  }) {
+    return _datasource.signInWithEmailAndPassword(
+      email: email, 
+      password: password
+      );
   }
 
   @override
-  Future<UserModel?> register(String email, String password) async {
-    final firebase_auth.User? user = await datasource.register(email, password);
-    return _toEntity(user);
-  }
+  Future<void> signOut() => _datasource.signOut();
 
   @override
-  Future<void> signOut() => datasource.signOut();
-
-  @override
-  Stream<UserModel?> get authStateChanges =>
-      datasource.authStateChanges.map(_toEntity);
-
-  UserModel? _toEntity(firebase_auth.User? user) {
-    if (user == null) {
-      return null;
-    }
-
-    return UserModel(
-      uid: user.uid,
-      email: user.email,
-      displayName: user.displayName,
-    );
+  Future<UserEntity?> signUpWithEmailAndPassword({
+    required String email, required String password
+  }) {
+    return _datasource.signUpWithEmailAndPassword(
+      email: email, 
+      password: password
+      );    
   }
+  
+  @override
+  UserEntity? getCurrentUser() => _datasource.getCurrentUser();
+  
 }
