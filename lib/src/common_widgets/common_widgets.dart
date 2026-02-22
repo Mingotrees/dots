@@ -13,7 +13,7 @@ class AppGradientBackground extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox.expand(   // 🔥 THIS FIXES IT
+    return SizedBox.expand( 
       child: Container(
         decoration: BoxDecoration(
           gradient: LinearGradient(

@@ -24,7 +24,7 @@ class _PasswordFieldState extends State<PasswordField> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            widget.label,
+            'Password',
             style: TextStyle(fontSize: 12.0, color: Colors.white),
           ),
 
@@ -37,7 +37,7 @@ class _PasswordFieldState extends State<PasswordField> {
             obscureText: _obscure,
             decoration: InputDecoration(
               border: UnderlineInputBorder(),
-              hintText: widget.hint,
+              hintText: 'enter password',
               hintStyle: TextStyle(fontSize: 13),
               suffixIcon: IconButton(
                 icon: Icon(
