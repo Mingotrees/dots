@@ -17,23 +17,24 @@ const LoginButton({
       margin: EdgeInsets.only(top: 10),
       width: double.infinity,
       height: 40,
-      decoration: BoxDecoration(
-        color: const Color(0xFF5381B2).withValues(alpha: 0.34),
-        borderRadius: BorderRadiusGeometry.all(Radius.circular(15))
-      ),
-      child: Center(
-        child: isLoading ? const CircularProgressIndicator() : 
-        Text(
-          "SIGN IN",
-          style: TextStyle(
-            fontWeight: FontWeight.bold,
-            color: Colors.white
+      child: ElevatedButton(
+        onPressed: isLoading ? null : onPressed,
+        style: ElevatedButton.styleFrom(
+          backgroundColor: const Color(0xFF5381B2).withValues(alpha: 0.34),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(15),
           ),
         ),
+        child: isLoading 
+          ? const CircularProgressIndicator() 
+          : const Text(
+              "SIGN IN",
+              style: TextStyle(
+                fontWeight: FontWeight.bold,
+                color: Colors.white,
+              ),
+            ),
       ),
     );
   }
 }
-
-
-

@@ -21,6 +21,7 @@ class EmailField extends StatelessWidget {
           ),
 
           TextField(
+            controller: controller,
             style: TextStyle(
               color: Colors.white,
             ),

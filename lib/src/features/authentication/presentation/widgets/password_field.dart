@@ -33,6 +33,7 @@ class _PasswordFieldState extends State<PasswordField> {
           ),
 
           TextField(
+            controller: widget.controller,
             style: TextStyle(
               color: Colors.white,
             ),

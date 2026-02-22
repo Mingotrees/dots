@@ -11,8 +11,9 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     const String appTitle = 'dots';
     return MaterialApp(
+      debugShowCheckedModeBanner: false,
       title: appTitle,
-      home: BlocBuilder<AuthBloc,AuthState>(
+      home: BlocBuilder<AuthBloc, AuthState>(
         builder: (context, state) {
           if(state is AuthAuthenticated){
             return const Scaffold(
