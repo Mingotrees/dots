@@ -45,6 +45,7 @@ dependencies:
   lucide_icons: ^0.257.0
   google_fonts: ^6.3.3
   gap: ^3.0.1
+  shared_preferences: ^2.5.3
 
 
 dev_dependencies:
