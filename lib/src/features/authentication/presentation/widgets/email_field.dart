@@ -1,40 +1,34 @@
 import 'package:flutter/material.dart';
 
 class EmailField extends StatelessWidget {
-  const EmailField({ super.key });
+  final TextEditingController controller;
+  const EmailField({super.key, required this.controller});
+
   @override
-  Widget build(BuildContext context){
+  Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.fromLTRB(30, 0, 30, 0),
       color: Colors.transparent,
       width: double.infinity,
-      height: 100,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            'Email/Username', 
-            style: TextStyle(
-              fontSize: 12.0,
-              color: Colors.white
-            ),
-          ),
+          Text('Email', style: TextStyle(fontSize: 12.0, color: Colors.white)),
 
           TextField(
+            controller: controller,
             style: TextStyle(
               color: Colors.white,
             ),
+
             decoration: InputDecoration(
               border: UnderlineInputBorder(),
               hintText: 'user@gmail.com',
-              hintStyle: TextStyle(
-                fontSize: 13
-              )
+              hintStyle: TextStyle(fontSize: 13),
             ),
-          )
-
+          ),
         ],
-      )
+      ),
     );
   }
 }
+
