@@ -26,4 +26,3 @@ class EmailField extends StatelessWidget {
     );
   }
 }
-
