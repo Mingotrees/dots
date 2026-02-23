@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:dots/src/common_widgets/app_background.dart';
-import 'package:dots/src/common_widgets/logo.dart';
+import 'package:dots/src/common_widgets/common_widgets.dart';
 import 'package:dots/src/features/authentication/presentation/widgets/email_field.dart';
 import 'package:dots/src/features/authentication/presentation/widgets/password_field.dart';
 import 'package:dots/src/features/authentication/presentation/widgets/username_field.dart';
@@ -80,15 +79,11 @@ class _SignupPageState extends State<SignupPage> {
                         ),
                         const SizedBox(height: 60),
                         const UsernameField(),
-                        const EmailField(),
+                        EmailField(controller: _emailController,),
                         PasswordField(
-                          label: "Password",
-                          hint: "Enter password",
                           controller: _passwordController,
                         ),
                         PasswordField(
-                          label: "Confirm Password",
-                          hint: "Re-enter Password",
                           controller: _confirmPasswordController,
                         ),
                         AuthButton(text: "Sign Up", onPressed: _signup),

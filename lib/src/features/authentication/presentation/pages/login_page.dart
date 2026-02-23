@@ -2,7 +2,6 @@ import 'package:dots/src/features/authentication/presentation/bloc/auth_bloc.dar
 import 'package:dots/src/features/authentication/presentation/bloc/auth_event.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:dots/src/common_widgets/app_background.dart';
 import 'package:dots/src/common_widgets/common_widgets.dart';
 import 'package:dots/src/features/authentication/presentation/widgets/widgets.dart';
 
