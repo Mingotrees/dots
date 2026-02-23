@@ -54,7 +54,7 @@ class _SignupPageState extends State<SignupPage> {
       body: AppGradientBackground(
         child: SafeArea(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(horizontal: 26, vertical: 18),
+            padding: const EdgeInsets.symmetric(horizontal: 26, vertical: 5),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
