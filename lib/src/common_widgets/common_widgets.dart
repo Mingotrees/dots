@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 class AppGradientBackground extends StatelessWidget {
   final Widget child;
@@ -19,19 +20,24 @@ class AppGradientBackground extends StatelessWidget {
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: backgroundType == 1
-                ? const [
-                    Color(0xFF003C88),
-                    Color(0xFF002555),
-                    Color(0xFF001A3C),
-                    Color(0xFF000F22),
-                  ]
-                : const [
+            colors: switch(backgroundType){  
+              2 => const [
                     Color(0xFF000F22),
                     Color(0xFF001A3C),
                     Color(0xFF002555),
                     Color(0xFF003C88),
                   ],
+              3 => const [
+                    Color(0xFF000F22),
+                    Color(0xFF000F22),
+                  ],
+              _ => const [
+                    Color(0xFF003C88),
+                    Color(0xFF002555),
+                    Color(0xFF001A3C),
+                    Color(0xFF000F22),
+                  ],
+            },
           ),
         ),
         child: child,
@@ -52,6 +58,40 @@ class Logo extends StatelessWidget {
       'assets/icons/dots_logo.svg',
       width: width,
       height: height,
+    );
+  }
+}
+
+class Header extends StatelessWidget {
+  final double topPadding;
+  final double bottomPadding;
+
+const Header({ 
+  super.key,
+  this.topPadding = 0,
+  this.bottomPadding = 0
+  });
+
+  @override
+  Widget build(BuildContext context){
+    return Container(
+      padding: EdgeInsets.fromLTRB(0, topPadding, 0, bottomPadding),
+      width: double.infinity,
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Logo(width: 55, height: 55,),
+          Text(
+            "dots.",
+            style: GoogleFonts.leagueSpartan(
+              color: Colors.white,
+              fontSize: 40,
+              fontWeight: FontWeight.bold,
+              letterSpacing: 2.0
+            )
+          )
+        ], 
+      )
     );
   }
 }

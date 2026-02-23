@@ -1,23 +1,21 @@
-import 'package:dots/src/features/authentication/presentation/bloc/auth_bloc.dart';
-import 'package:dots/src/features/authentication/presentation/bloc/auth_event.dart';
 import 'package:flutter/material.dart';
-import 'package:dots/src/features/authentication/presentation/controllers/signup_controller.dart';
-import 'package:dots/src/features/authentication/presentation/widgets/widgets.dart';
+import 'package:dots/src/features/authentication/authentication.dart';
 import 'package:dots/src/common_widgets/common_widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-class SignupPage extends StatefulWidget {
-  const SignupPage({super.key});
+class SignUpPage extends StatefulWidget {
+  const SignUpPage({super.key});
+
   @override
-  State<SignupPage> createState() => _SignupPageState();
+  State<SignUpPage> createState() => _SignUpPageState();
 }
 
-class _SignupPageState extends State<SignupPage> {
+class _SignUpPageState extends State<SignUpPage> {
   final _usernameController = TextEditingController();
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
   final _confirmPasswordController = TextEditingController();
-  final _signupController = SignupController();
+  final _signUpController = SignupController();
 
   @override
   void dispose() {
@@ -28,17 +26,8 @@ class _SignupPageState extends State<SignupPage> {
     super.dispose();
   }
 
-  // void _signIn(){
-  //   context.read<AuthBloc>().add(
-  //     AuthSignInRequested(
-  //       email: _emailController.text.trim(), 
-  //       password: _passwordController.text.trim(),
-  //       ),
-  //   );
-  // }
-
   void _signup() {
-    final error = _signupController.validatePasswords(
+    final error = _signUpController.validatePasswords(
       password: _passwordController.text,
       confirmPassword: _confirmPasswordController.text,
     );
@@ -103,7 +92,7 @@ class _SignupPageState extends State<SignupPage> {
                         PasswordField(
                           controller: _confirmPasswordController,
                         ),
-                        AuthButton(text: "Sign Up", onPressed: _signup),
+                        AuthButton(text: "SIGN UP", onPressed: _signup, buttonColor: 0xFFFFFFFF,),
                       ],
                     ),
                   ),

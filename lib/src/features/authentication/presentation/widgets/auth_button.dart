@@ -1,49 +1,43 @@
-import "package:flutter/material.dart";
+import 'package:flutter/material.dart';
+
 
 class AuthButton extends StatelessWidget {
-  final String text;
   final VoidCallback onPressed;
+  final String text;
   final bool isLoading;
+  final int buttonColor;
 
-  const AuthButton({
+const AuthButton({ 
     super.key,
-    required this.text,
     required this.onPressed,
+    required this.buttonColor,
+    required this.text, 
     this.isLoading = false,
-  });
+     });
 
   @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      height: 60,
+  Widget build(BuildContext context){
+    return Container(
+      margin: EdgeInsets.only(top: 10),
       width: double.infinity,
+      height: 40,
       child: ElevatedButton(
-        style: ElevatedButton.styleFrom(
-          backgroundColor: Colors.white,
-          foregroundColor: const Color(0xFF04121F),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(40),
-          ),
-          elevation: 0,
-        ),
         onPressed: isLoading ? null : onPressed,
-        child: isLoading
-            ? const SizedBox(
-                height: 20,
-                width: 20,
-                child: CircularProgressIndicator(
-                  strokeWidth: 2,
-                  color: Colors.black,
-                ),
-              )
-            : Text(
-                text,
-                style: const TextStyle(
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: 1,
-                  fontSize: 16,
-                ),
+        style: ElevatedButton.styleFrom(
+          backgroundColor: Color(buttonColor).withValues(alpha: 0.34),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(15),
+          ),
+        ),
+        child: isLoading 
+          ? const CircularProgressIndicator() 
+          : Text(
+              text,
+              style: TextStyle(
+                fontWeight: FontWeight.bold,
+                color: Colors.white,
               ),
+            ),
       ),
     );
   }
