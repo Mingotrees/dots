@@ -1,6 +1,5 @@
 import 'package:dots/src/features/authentication/presentation/bloc/auth_bloc.dart';
 import 'package:dots/src/features/authentication/presentation/bloc/auth_event.dart';
-import 'package:dots/src/features/features.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'firebase_options.dart';

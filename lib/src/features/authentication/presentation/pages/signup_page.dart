@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:dots/src/common_widgets/app_background.dart';
 import 'package:dots/src/common_widgets/logo.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:dots/src/features/authentication/presentation/widgets/email_field.dart';
 import 'package:dots/src/features/authentication/presentation/widgets/password_field.dart';
 import 'package:dots/src/features/authentication/presentation/widgets/username_field.dart';

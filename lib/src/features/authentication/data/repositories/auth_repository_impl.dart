@@ -1,5 +1,4 @@
 import 'package:dots/src/features/authentication/domain/entities/user.dart';
-import '../models/user_model.dart';
 import '../../domain/repositories/auth_repository.dart';
 import '../datasources/firebase_auth_datasource.dart';
 
