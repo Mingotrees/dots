@@ -53,7 +53,7 @@ class _SignupPageState extends State<SignupPage> {
       body: AppGradientBackground(
         child: SafeArea(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(horizontal: 26, vertical: 5),
+            padding: const EdgeInsets.symmetric(horizontal: 26, vertical: 0),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
@@ -72,7 +72,7 @@ class _SignupPageState extends State<SignupPage> {
                   ],
                 ),
 
-                const SizedBox(height: 60),
+                const SizedBox(height: 40),
 
                 UsernameField(controller: _usernameController),
                 const SizedBox(height: 16),
