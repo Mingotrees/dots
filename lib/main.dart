@@ -11,7 +11,7 @@ import 'package:dots/app.dart';
 import 'package:dots/src/features/authentication/data/datasources/firebase_auth_datasource.dart';
 import 'package:dots/src/features/authentication/data/repositories/auth_repository_impl.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
+import 'package:flutter/services.dart';
 
 void main() async{
   WidgetsFlutterBinding.ensureInitialized();
@@ -21,6 +21,10 @@ void main() async{
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
+  await SystemChrome.setPreferredOrientations([
+    DeviceOrientation.portraitUp,
+    DeviceOrientation.portraitDown
+  ]);
 
   final firebaseDatasource = FirebaseAuthDatasource();
   final authRepository = AuthRepositoryImpl(firebaseDatasource);

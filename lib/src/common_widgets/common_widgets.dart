@@ -31,6 +31,13 @@ class AppGradientBackground extends StatelessWidget {
                     Color(0xFF000F22),
                     Color(0xFF000F22),
                   ],
+              4 => const [
+                    Color(0xFF000F22),
+                    Color(0xFF000F22),
+                    Color(0xFF002555),
+                    Color(0xFF000F22),
+                    Color(0xFF000F22),
+                  ],
               _ => const [
                     Color(0xFF003C88),
                     Color(0xFF002555),
