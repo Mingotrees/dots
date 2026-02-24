@@ -59,7 +59,7 @@ class OnboardingRome extends StatelessWidget {
               onPressed: () => context.read<OnboardingBloc>().add(
                     const OnboardingNextPressed(),
                   ), 
-                child: Container(
+                child: SizedBox(
                   height: 60,
                   width: 296,
                   child: Center(

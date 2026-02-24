@@ -18,14 +18,13 @@ class OnboardingInProgress extends OnboardingState {
 
   const OnboardingInProgress({this.pageIndex = 0});
 
-  /// Total number of onboarding pages.
   static const int totalPages = 4;
 
   @override
   List<Object?> get props => [pageIndex];
 }
 
-/// Onboarding is complete — the app should show authentication.
+/// Onboarding is complete 
 class OnboardingComplete extends OnboardingState {
   const OnboardingComplete();
 }
