@@ -1,9 +1,8 @@
-import 'package:dots/src/features/authentication/presentation/widgets/google_signin_button.dart';
 import 'package:flutter/material.dart';
 import 'package:dots/src/features/authentication/authentication.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:dots/src/common_widgets/common_widgets.dart';
-import 'package:dots/src/features/authentication/presentation/widgets/divider.dart';
+import 'package:dots/src/features/authentication/presentation/widgets/or_divider.dart';
 
 class SignUpPage extends StatefulWidget {
   const SignUpPage({super.key});
@@ -54,46 +53,55 @@ class _SignUpPageState extends State<SignUpPage> {
     return Scaffold(
       resizeToAvoidBottomInset: true,
       body: AppGradientBackground(
+        backgroundType: 3,
         child: SafeArea(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(horizontal: 26, vertical: 0),
+            padding: EdgeInsets.fromLTRB(30,0,30,0),
             child: Column(
+              spacing: 20,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Header(topPadding: 35, bottomPadding: 35,),
-
-                const SizedBox(height: 40),
-
-                UsernameField(controller: _usernameController),
-                const SizedBox(height: 16),
-
-                EmailField(controller:  _emailController,),
-                const SizedBox(height: 16),
-
-                PasswordField(
-                  controller: _passwordController,
+                InputField(
+                  controller: _usernameController, 
+                  label: 'Username', 
+                  hint: 'John Doe',
                 ),
-                const SizedBox(height: 16),
-
+                InputField(
+                  controller:  _emailController, 
+                  label: 'Email', 
+                  hint: 'user@gmail.com'
+                ),
+                PasswordField( 
+                  controller: _passwordController,
+                  label: 'Password',
+                  hintText: 'enter your password',
+                ),
                 PasswordField(
                   controller: _confirmPasswordController,
+                  label: 'Confirm Password',
+                  hintText: 'enter password again',
                 ),
-
-                const SizedBox(height: 10),
-
                 AuthButton(text: "SIGN UP", onPressed: _signup, buttonColor: 0xFFFFFFFF, opacity: 100, textColor: Colors.black,),
-
-                const SizedBox(height: 30),
-
                 const OrDivider(),
+                Column(
+                  spacing: 5,
+                  children: [
+                      CustomSigninButton(
+                        image: 'assets/icons/google_icon.svg',
+                        label: 'Continue with Google',
+                        onPressed: () {
+                          //do something
 
-                const SizedBox(height: 20),
-
-                GoogleSigninButton(
-                  text: "Continue with Google",
-                  icon: Image.asset("assets/icons/google_icon.png"),
-                  onPressed: () {},
-                ),
+                        },
+                      ),
+                      CustomSigninButton(
+                        onPressed: (){}, 
+                        image: 'assets/icons/facebook_icon.svg', 
+                        label: 'Continue with Facebook'
+                      )
+                  ],
+                ),  
               ],
             ),
           ),

@@ -8,12 +8,17 @@ export 'presentation/bloc/auth_state.dart';
 
 //widgets
 export 'presentation/widgets/auth_error_text.dart';
-export 'presentation/widgets/email_field.dart';
 export 'presentation/widgets/auth_button.dart';
 export 'presentation/widgets/password_field.dart';
-export 'presentation/widgets/username_field.dart';
-
+export 'presentation/widgets/forget_password_link.dart';
+export 'presentation/widgets/input_field.dart';
+export 'presentation/widgets/custom_signin_button.dart';
 
 //pages
 export 'presentation/pages/login_page.dart';
 export 'presentation/pages/signup_page.dart';
+
+//exceptions
+export 'package:dots/src/exceptions/login_exception.dart';
+export 'package:dots/src/exceptions/signup_exception.dart';
+export 'package:dots/src/exceptions/signout_exception.dart';

@@ -22,7 +22,7 @@ const AuthButton({
   @override
   Widget build(BuildContext context){
     return Container(
-      margin: EdgeInsets.only(top: 10),
+      margin: EdgeInsets.fromLTRB(0,10,0,10),
       width: double.infinity,
       height: 40,
       child: ElevatedButton(

@@ -1,12 +1,10 @@
+import 'package:dots/src/features/authentication/presentation/widgets/or_divider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:dots/src/common_widgets/common_widgets.dart';
 import 'package:dots/src/features/authentication/authentication.dart';
-import 'package:go_router/go_router.dart';
-
 
 class LoginPage extends StatefulWidget {
- 
   const LoginPage({super.key});
   @override
   State<LoginPage> createState() => _LoginPageState();
@@ -26,6 +24,15 @@ class _LoginPageState extends State<LoginPage> {
   void _signIn(){
     context.read<AuthBloc>().add(
       AuthSignInRequested(
+        email: _emailController.text.trim(), 
+        password: _passwordController.text.trim(),
+        ),
+    );
+  }
+
+  void _signUp(){
+    context.read<AuthBloc>().add(
+      AuthSignUpRequested(
         email: _emailController.text.trim(), 
         password: _passwordController.text.trim(),
         ),
@@ -54,35 +61,44 @@ class _LoginPageState extends State<LoginPage> {
                 spacing: 20,
                 children: [
                   Header(topPadding: 35, bottomPadding: 35,),
-                  EmailField(controller: _emailController,),
-                  PasswordField(controller: _passwordController,),
-                  InkWell(
-                    onTap: () {
-                      context.push('/signup');
-                    },
-                    child: RichText(
-                      text: TextSpan(
-                        style: TextStyle(
-                          decoration: TextDecoration.underline,
-                          decorationColor: Colors.white,
-                          fontSize: 12,
-                          color: Colors.white
-                        ),
-                        children: [
-                          TextSpan(text: "Forget "),
-                          TextSpan(
-                            style: TextStyle(fontWeight: FontWeight.bold),
-                            text: "Username "),
-                          TextSpan(text: "or "),
-                          TextSpan(
-                            style: TextStyle(fontWeight: FontWeight.bold),
-                            text: "Password "
-                            ),
-                        ]
-                      ),
-                    ),
-                  ),
+                  InputField(controller: _emailController, label: 'Email', hint: 'user@gmail.com'),
+                  PasswordField(controller: _passwordController, label: 'Password', hintText: 'enter your password',),
+                  ForgetPasswordLink(),
                   AuthButton(onPressed: _signIn, buttonColor: 0xFF5381B2, text: "SIGN IN", opacity: 0.34,),
+                  OrDivider(),
+                  Column(
+                    spacing: 5,
+                    children: [
+                        CustomSigninButton(
+                          image: 'assets/icons/google_icon.svg',
+                          label: 'Continue with Google',
+                          onPressed: () {
+                            //do something
+
+                          },
+                        ),
+                        CustomSigninButton(
+                          onPressed: (){}, 
+                          image: 'assets/icons/facebook_icon.svg', 
+                          label: 'Continue with Facebook'
+                        )
+                    ],
+                  ),
+                  Container(
+                    margin: EdgeInsets.only(top: 50),
+                    child: Column(
+                        children: [
+                          Text(
+                            'Don''t Have An Account Yet?',
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 12
+                            )
+                          ),
+                          AuthButton(onPressed: _signUp, buttonColor: 0xFFFFFF, text: 'SIGN UP', opacity: 100, textColor: Colors.black,)
+                        ],
+                    )
+                  )
                 ]
             ),
           ),

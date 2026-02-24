@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:dots/src/features/features.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../domain/entities/user.dart';
 import '../../domain/repositories/auth_repository.dart';
@@ -44,8 +45,11 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         email: event.email,
         password: event.password,
       );
-    } catch (e) {
+    } on LoginException catch (e) {
       emit(AuthError(e.toString()));
+      emit(const AuthUnauthenticated());
+    } catch (e){
+      emit(AuthError('An unexpected error occured'));
       emit(const AuthUnauthenticated());
     }
   }
@@ -60,8 +64,11 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         email: event.email,
         password: event.password,
       );
-    } catch (e) {
+    } on SignupException catch (e) {
       emit(AuthError(e.toString()));
+      emit(const AuthUnauthenticated());
+    } catch(e){
+      emit(AuthError('An unexpected error occured'));
       emit(const AuthUnauthenticated());
     }
   }
@@ -71,7 +78,13 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     Emitter<AuthState> emit,
   ) async {
     emit(const AuthLoading());
-    await _repository.signOut();
+    try{
+      await _repository.signOut();
+    } on SignOutException catch (e){
+      emit(AuthError(e.message));
+    } catch(e) {
+      emit(const AuthError('Failed to sign out. Please try again.'));
+    }
   }
 
   @override

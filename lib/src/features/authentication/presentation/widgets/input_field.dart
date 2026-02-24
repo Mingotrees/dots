@@ -1,8 +1,16 @@
 import 'package:flutter/material.dart';
 
-class EmailField extends StatelessWidget {
+class InputField extends StatelessWidget{
   final TextEditingController controller;
-  const EmailField({super.key, required this.controller});
+  final String label;
+  final String hint;
+
+  const InputField({
+    super.key,
+    required this.controller,
+    required this.label,
+    required this.hint,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -12,22 +20,28 @@ class EmailField extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Email', style: TextStyle(fontSize: 12.0, color: Colors.white)),
-
+          Text(
+            label,
+            style: TextStyle(
+              fontSize: 12.0,
+              color: Colors.white
+            ),
+          ),
           TextField(
             controller: controller,
             style: TextStyle(
-              color: Colors.white,
+              color: Colors.white
             ),
 
             decoration: InputDecoration(
               border: UnderlineInputBorder(),
-              hintText: 'user@gmail.com',
-              hintStyle: TextStyle(fontSize: 13),
+              hintText: hint,
+              hintStyle: TextStyle(fontSize: 12),
             ),
-          ),
+          )
         ],
-      ),
+      )
     );
   }
+
 }
