@@ -1,28 +1,25 @@
 import 'package:dots/src/features/authentication/presentation/widgets/google_signin_button.dart';
 import 'package:flutter/material.dart';
+import 'package:dots/src/features/authentication/authentication.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:dots/src/common_widgets/app_background.dart';
 import 'package:dots/src/common_widgets/logo.dart';
-import 'package:dots/src/features/authentication/presentation/widgets/email_field.dart';
-import 'package:dots/src/features/authentication/presentation/widgets/password_field.dart';
-import 'package:dots/src/features/authentication/presentation/widgets/username_field.dart';
-import 'package:dots/src/features/authentication/presentation/widgets/auth_button.dart';
-import 'package:dots/src/features/authentication/presentation/controllers/signup_controller.dart';
 import 'package:dots/src/features/authentication/presentation/widgets/divider.dart';
 
-class SignupPage extends StatefulWidget {
-  const SignupPage({super.key});
+class SignUpPage extends StatefulWidget {
+  const SignUpPage({super.key});
 
   @override
-  State<SignupPage> createState() => _SignupPageState();
+  State<SignUpPage> createState() => _SignUpPageState();
 }
 
-final _usernameController = TextEditingController();
-final _emailController = TextEditingController();
-final _passwordController = TextEditingController();
-final _confirmPasswordController = TextEditingController();
-final _signupController = SignupController();
+class _SignUpPageState extends State<SignUpPage> {
+  final _usernameController = TextEditingController();
+  final _emailController = TextEditingController();
+  final _passwordController = TextEditingController();
+  final _confirmPasswordController = TextEditingController();
+  final _signUpController = SignupController();
 
-class _SignupPageState extends State<SignupPage> {
   @override
   void dispose() {
     _usernameController.dispose();
@@ -33,7 +30,7 @@ class _SignupPageState extends State<SignupPage> {
   }
 
   void _signup() {
-    final error = _signupController.validatePasswords(
+    final error = _signUpController.validatePasswords(
       password: _passwordController.text,
       confirmPassword: _confirmPasswordController.text,
     );
@@ -44,6 +41,13 @@ class _SignupPageState extends State<SignupPage> {
       ).showSnackBar(SnackBar(content: Text(error)));
       return;
     }
+
+    context.read<AuthBloc>().add(
+      AuthSignUpRequested(
+        email: _emailController.text.trim(), 
+        password: _passwordController.text.trim()
+      )
+    );
   }
 
   @override

@@ -22,7 +22,7 @@ class OnboardingLogo extends StatelessWidget {
                 color: Colors.white,
                 fontSize: 60,
                 letterSpacing: 7,
-                fontWeight: FontWeight(800),
+                fontWeight: FontWeight.w800,
               ),
             )
           ],

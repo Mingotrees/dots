@@ -21,7 +21,7 @@ class OnboardingStreaks extends StatelessWidget {
                 style: GoogleFonts.leagueSpartan(
                   color: Colors.white,
                   fontSize: 45,
-                  fontWeight: FontWeight(700),
+                  fontWeight: FontWeight.w700,
                 ),
               ),
               SizedBox(height: 70),
@@ -68,7 +68,7 @@ class OnboardingStreaks extends StatelessWidget {
                   style: GoogleFonts.inter(
                     color: Colors.white,
                     fontSize: 15,
-                    fontWeight: FontWeight(300),
+                    fontWeight: FontWeight.w300,
                   ),
                 ),
               ),
@@ -84,7 +84,7 @@ class OnboardingStreaks extends StatelessWidget {
                       style: GoogleFonts.inter(
                         fontSize: 16,
                         color: Colors.white,
-                        fontWeight: FontWeight(800),
+                        fontWeight: FontWeight.w800,
                       ),
                     ),
                   ),
@@ -99,7 +99,7 @@ class OnboardingStreaks extends StatelessWidget {
                       style: GoogleFonts.inter(
                         fontSize: 16,
                         color: Color(0xff000F22),
-                        fontWeight: FontWeight(800),
+                        fontWeight: FontWeight.w800,
                       ),
                     ),
                   ),
