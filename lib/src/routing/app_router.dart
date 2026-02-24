@@ -1,9 +1,11 @@
+import 'package:dots/src/features/timer/timer_on.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:async/async.dart';
 import 'package:dots/src/features/authentication/authentication.dart';
 import 'package:dots/src/features/onboarding/onboarding.dart';
 import 'package:dots/src/utils/go_router_refresh.dart';
+import 'package:dots/src/features/timer/timer.dart';
 
 class AppRouter {
   final AuthBloc authBloc;
@@ -47,7 +49,7 @@ class AppRouter {
     routes: [
       GoRoute(
         path: '/',
-        builder: (context, state) => const LoginPage(), //HomePage
+        builder: (context, state) => const TimerEdit(), //HomePage
       ),
       GoRoute(
         path: '/onboarding',

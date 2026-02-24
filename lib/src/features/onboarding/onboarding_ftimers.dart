@@ -12,18 +12,18 @@ class OnboardingFtimers extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return AppGradientBackground(
-      backgroundType: 2,
-      child: Center(
-          child: Flex(
-            direction: Axis.vertical,
+    return Scaffold(
+      body: AppGradientBackground(
+        backgroundType: 2,
+        child: Center(
+          child: Column(
             children: [
-              SizedBox(height: 100),
+              Gap(100),
               Text(
                 'Focus Timers',
                 style: GoogleFonts.leagueSpartan(
                   color: Colors.white,
-                  fontSize: 45,
+                  fontSize: 44,
                   fontWeight: FontWeight.w700,
                 ),
               ),
@@ -40,7 +40,7 @@ class OnboardingFtimers extends StatelessWidget {
                     height: 80,
                     padding: EdgeInsets.symmetric(horizontal: 10, vertical: 15),
                     decoration: BoxDecoration(
-                      border: BoxBorder.all(color: Color(0xff000F22), width: 5),
+                      border: Border.all(color: Color(0xff000F22), width: 5),
                       borderRadius: BorderRadius.circular(16),
                     ),
                     child: Row(
@@ -63,13 +63,12 @@ class OnboardingFtimers extends StatelessWidget {
               ),
               Gap(80),
               Padding(
-                padding: EdgeInsetsGeometry.symmetric(horizontal: 25),
+                padding: EdgeInsets.symmetric(horizontal: 25),
                 child: Text(
                   'Stay focused, one session at a time. Use timed focus blocks to beat distractions and get more done without burnout.',
                   textAlign: TextAlign.center,
                   style: GoogleFonts.inter(
                     color: Colors.white,
-                    fontSize: 15,
                     fontWeight: FontWeight.w300,
                   ),
                 ),
@@ -82,8 +81,8 @@ class OnboardingFtimers extends StatelessWidget {
                   children: [
                     GestureDetector(
                       onTap: () => context.read<OnboardingBloc>().add(
-                            const OnboardingBackPressed(),
-                          ),
+                        const OnboardingBackPressed(),
+                      ),
                       child: Container(
                         height: 60,
                         alignment: Alignment.center,
@@ -101,8 +100,8 @@ class OnboardingFtimers extends StatelessWidget {
                     Gap(20),
                     GestureDetector(
                       onTap: () => context.read<OnboardingBloc>().add(
-                            const OnboardingNextPressed(),
-                          ),
+                        const OnboardingNextPressed(),
+                      ),
                       child: Container(
                         height: 60,
                         alignment: Alignment.center,
@@ -123,61 +122,58 @@ class OnboardingFtimers extends StatelessWidget {
                     ),
                   ],
                 ),
-              )
+              ),
             ],
           ),
         ),
+      ),
     );
   }
 }
 
-
 Widget _timer(String text, String time, Color color) {
   return Container(
-    width: 209,
+    width: 245,
     height: 80,
     padding: EdgeInsets.symmetric(horizontal: 0, vertical: 15),
     decoration: BoxDecoration(
       color: Color(0xff000F22),
       borderRadius: BorderRadius.circular(16),
     ),
-    child: Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        Container(
-          width: 10,
-          height: 10,
-          decoration: BoxDecoration(
-            color: color,
-            borderRadius: BorderRadius.circular(20),
+    child: Padding(
+      padding: EdgeInsets.symmetric(vertical: 10, horizontal: 20),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Container(
+            width: 10,
+            height: 10,
+            decoration: BoxDecoration(
+              color: color,
+              borderRadius: BorderRadius.circular(20),
+            ),
           ),
-        ),
-        Gap(15),
-        Text(
-          text,
-          style: GoogleFonts.leagueSpartan(
-            color: Colors.white,
-            fontSize: 20,
+          Gap(5),
+          Text(
+            text,
+            style: GoogleFonts.inter(color: Colors.white, fontSize: 15),
           ),
-        ),
-        Gap(15),
-        Text(
-          '|',
-          style: GoogleFonts.inter(
-            color: Colors.white,
-            fontSize: 30,
+          Gap(5),
+          Text(
+            '|',
+            style: GoogleFonts.inter(color: Colors.white, fontSize: 30),
           ),
-        ),
-        Gap(15),
-        Text(
-          time,
-          style: GoogleFonts.leagueSpartan(
-            color: Colors.white,
-            fontSize: 15,
-            fontWeight: FontWeight.w800,
+          Gap(5),
+          Text(
+            time,
+            style: GoogleFonts.leagueSpartan(
+              color: Colors.white,
+              fontSize: 15,
+              fontWeight: FontWeight.w800,
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     ),
   );
 }
