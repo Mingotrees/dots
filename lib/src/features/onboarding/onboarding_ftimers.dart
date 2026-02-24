@@ -1,18 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:dots/src/common_widgets/common_widgets.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:gap/gap.dart';
+import 'bloc/onboarding_bloc.dart';
+import 'bloc/onboarding_event.dart';
 
 class OnboardingFtimers extends StatelessWidget {
   const OnboardingFtimers({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: AppGradientBackground(
-        backgroundType: 2,
-        child: Center(
+    return AppGradientBackground(
+      backgroundType: 2,
+      child: Center(
           child: Flex(
             direction: Axis.vertical,
             children: [
@@ -72,48 +74,61 @@ class OnboardingFtimers extends StatelessWidget {
                   ),
                 ),
               ),
-              Gap(210),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Container(
-                    padding: EdgeInsets.symmetric(horizontal: 30),
-                    child: Text(
-                      'Back',
-                      style: GoogleFonts.inter(
-                        fontSize: 16,
-                        color: Colors.white,
-                        fontWeight: FontWeight.w800
+              const Spacer(),
+              Padding(
+                padding: const EdgeInsets.only(bottom: 60),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    GestureDetector(
+                      onTap: () => context.read<OnboardingBloc>().add(
+                            const OnboardingBackPressed(),
+                          ),
+                      child: Container(
+                        height: 60,
+                        alignment: Alignment.center,
+                        padding: EdgeInsets.symmetric(horizontal: 30),
+                        child: Text(
+                          'Back',
+                          style: GoogleFonts.inter(
+                            fontSize: 16,
+                            color: Colors.white,
+                            fontWeight: FontWeight(800),
+                          ),
+                        ),
                       ),
-                    )),
-                  Container(
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(16),
                     ),
-                    padding: EdgeInsets.symmetric(horizontal: 34, vertical: 10),
-                    child: Text(
-                      'Continue',
-                      style: GoogleFonts.inter(
-                        fontSize: 16,
-                        color: Color(0xff000F22),
-                        fontWeight: FontWeight.w800
+                    Gap(20),
+                    GestureDetector(
+                      onTap: () => context.read<OnboardingBloc>().add(
+                            const OnboardingNextPressed(),
+                          ),
+                      child: Container(
+                        height: 60,
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(16),
+                        ),
+                        padding: EdgeInsets.symmetric(horizontal: 34),
+                        child: Text(
+                          'Continue',
+                          style: GoogleFonts.inter(
+                            fontSize: 16,
+                            color: Color(0xff000F22),
+                            fontWeight: FontWeight(800),
+                          ),
+                        ),
                       ),
-                    )
-                  )
-                ],
+                    ),
+                  ],
+                ),
               )
             ],
           ),
         ),
-      ),
     );
   }
-}
-
-
-void dummyFunctions() {
-  debugPrint('dummy function called');
 }
 
 

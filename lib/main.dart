@@ -1,6 +1,8 @@
 import 'package:dots/src/features/authentication/presentation/bloc/auth_bloc.dart';
 import 'package:dots/src/features/authentication/presentation/bloc/auth_event.dart';
 import 'package:dots/src/utils/app_bloc_observer.dart';
+import 'package:dots/src/features/onboarding/bloc/onboarding_bloc.dart';
+import 'package:dots/src/features/onboarding/bloc/onboarding_event.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'firebase_options.dart';
@@ -24,9 +26,17 @@ void main() async{
   final authRepository = AuthRepositoryImpl(firebaseDatasource);
 
   debugPaintSizeEnabled = false;
-  runApp(BlocProvider(
-      create: (_) => AuthBloc(authRepository)..add(const AuthStarted()),
-      child: const MyApp()
-    )
+  runApp(
+    MultiBlocProvider(
+      providers: [
+        BlocProvider(
+          create: (_) => OnboardingBloc()..add(const OnboardingCheckRequested()),
+        ),
+        BlocProvider(
+          create: (_) => AuthBloc(authRepository)..add(const AuthStarted()),
+        ),
+      ],
+      child: const MyApp(),
+    ),
   );
 }
