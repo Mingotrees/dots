@@ -6,25 +6,29 @@ class AuthButton extends StatelessWidget {
   final String text;
   final bool isLoading;
   final int buttonColor;
+  final double opacity;
+  final Color textColor;
 
 const AuthButton({ 
     super.key,
     required this.onPressed,
     required this.buttonColor,
     required this.text, 
+    required this.opacity,
+    this.textColor = Colors.white,
     this.isLoading = false,
      });
 
   @override
   Widget build(BuildContext context){
     return Container(
-      margin: EdgeInsets.only(top: 10),
+      margin: EdgeInsets.fromLTRB(0,10,0,10),
       width: double.infinity,
       height: 40,
       child: ElevatedButton(
         onPressed: isLoading ? null : onPressed,
         style: ElevatedButton.styleFrom(
-          backgroundColor: Color(buttonColor).withValues(alpha: 0.34),
+          backgroundColor: Color(buttonColor).withValues(alpha: opacity),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(15),
           ),
@@ -35,7 +39,7 @@ const AuthButton({
               text,
               style: TextStyle(
                 fontWeight: FontWeight.bold,
-                color: Colors.white,
+                color: textColor,
               ),
             ),
       ),
