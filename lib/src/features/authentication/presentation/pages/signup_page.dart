@@ -2,8 +2,7 @@ import 'package:dots/src/features/authentication/presentation/widgets/google_sig
 import 'package:flutter/material.dart';
 import 'package:dots/src/features/authentication/authentication.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:dots/src/common_widgets/app_background.dart';
-import 'package:dots/src/common_widgets/logo.dart';
+import 'package:dots/src/common_widgets/common_widgets.dart';
 import 'package:dots/src/features/authentication/presentation/widgets/divider.dart';
 
 class SignUpPage extends StatefulWidget {
@@ -81,25 +80,21 @@ class _SignUpPageState extends State<SignUpPage> {
                 UsernameField(controller: _usernameController),
                 const SizedBox(height: 16),
 
-                EmailField(),
+                EmailField(controller:  _emailController,),
                 const SizedBox(height: 16),
 
                 PasswordField(
-                  label: "Password",
-                  hint: "Enter password",
                   controller: _passwordController,
                 ),
                 const SizedBox(height: 16),
 
                 PasswordField(
-                  label: "Confirm Password",
-                  hint: "Re-enter Password",
                   controller: _confirmPasswordController,
                 ),
 
                 const SizedBox(height: 10),
 
-                AuthButton(text: "Sign Up", onPressed: _signup),
+                AuthButton(text: "SIGN UP", onPressed: _signup, buttonColor: 0xFFFFF),
 
                 const SizedBox(height: 30),
 
