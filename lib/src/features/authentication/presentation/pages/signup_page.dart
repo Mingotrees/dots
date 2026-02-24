@@ -60,20 +60,7 @@ class _SignUpPageState extends State<SignUpPage> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: const [
-                    Logo(height: 70, width: 70),
-                    Text(
-                      "dots.",
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 44,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                  ],
-                ),
+                Header(topPadding: 35, bottomPadding: 35,),
 
                 const SizedBox(height: 40),
 
@@ -94,7 +81,7 @@ class _SignUpPageState extends State<SignUpPage> {
 
                 const SizedBox(height: 10),
 
-                AuthButton(text: "SIGN UP", onPressed: _signup, buttonColor: 0xFFFFF),
+                AuthButton(text: "SIGN UP", onPressed: _signup, buttonColor: 0xFFFFFFFF, opacity: 100, textColor: Colors.black,),
 
                 const SizedBox(height: 30),
 

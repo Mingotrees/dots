@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:dots/src/common_widgets/common_widgets.dart';
 import 'package:dots/src/features/authentication/authentication.dart';
+import 'package:go_router/go_router.dart';
 
 
 class LoginPage extends StatefulWidget {
@@ -57,8 +58,7 @@ class _LoginPageState extends State<LoginPage> {
                   PasswordField(controller: _passwordController,),
                   InkWell(
                     onTap: () {
-                      // Action to perform when the text is clicked
-                      print('Text Clicked!');
+                      context.push('/signup');
                     },
                     child: RichText(
                       text: TextSpan(
@@ -82,7 +82,7 @@ class _LoginPageState extends State<LoginPage> {
                       ),
                     ),
                   ),
-                  AuthButton(onPressed: _signIn, buttonColor: 0xFF5381B2, text: "SIGN IN"),
+                  AuthButton(onPressed: _signIn, buttonColor: 0xFF5381B2, text: "SIGN IN", opacity: 0.34,),
                 ]
             ),
           ),
