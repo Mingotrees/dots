@@ -3,10 +3,10 @@ import '../../domain/entities/user.dart';
 
 class UserModel extends UserEntity {
   UserModel({
-    required String uid,
-    String? email,
-    String? displayName,
-  }) : super(uid: uid, email: email, displayName: displayName);
+    required super.uid,
+    super.email,
+    super.displayName,
+  });
 
   factory UserModel.fromFirebase(fb.User user) {
     return UserModel(

@@ -1,7 +1,10 @@
+import 'package:dots/src/features/authentication/presentation/widgets/google_signin_button.dart';
 import 'package:flutter/material.dart';
 import 'package:dots/src/features/authentication/authentication.dart';
-import 'package:dots/src/common_widgets/common_widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:dots/src/common_widgets/app_background.dart';
+import 'package:dots/src/common_widgets/logo.dart';
+import 'package:dots/src/features/authentication/presentation/widgets/divider.dart';
 
 class SignUpPage extends StatefulWidget {
   const SignUpPage({super.key});
@@ -53,52 +56,64 @@ class _SignUpPageState extends State<SignUpPage> {
       resizeToAvoidBottomInset: true,
       body: AppGradientBackground(
         child: SafeArea(
-          child: LayoutBuilder(
-            builder: (context, constraints) {
-              return SingleChildScrollView(
-                physics: const ClampingScrollPhysics(),
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 26,
-                  vertical: 18,
-                ),
-                child: ConstrainedBox(
-                  constraints: BoxConstraints(minHeight: constraints.maxHeight),
-                  child: IntrinsicHeight(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: const [
-                            Logo(height: 70, width: 70),
-                            Text(
-                              "dots.",
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 44,
-                                fontWeight: FontWeight.w700,
-                              ),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 60),
-                        const UsernameField(),
-                        EmailField(
-                          controller: _emailController
-                        ),
-                        PasswordField(
-                          controller: _passwordController,
-                        ),
-                        PasswordField(
-                          controller: _confirmPasswordController,
-                        ),
-                        AuthButton(text: "SIGN UP", onPressed: _signup, buttonColor: 0xFFFFFFFF,),
-                      ],
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.symmetric(horizontal: 26, vertical: 0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: const [
+                    Logo(height: 70, width: 70),
+                    Text(
+                      "dots.",
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 44,
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
-                  ),
+                  ],
                 ),
-              );
-            },
+
+                const SizedBox(height: 40),
+
+                UsernameField(controller: _usernameController),
+                const SizedBox(height: 16),
+
+                EmailField(),
+                const SizedBox(height: 16),
+
+                PasswordField(
+                  label: "Password",
+                  hint: "Enter password",
+                  controller: _passwordController,
+                ),
+                const SizedBox(height: 16),
+
+                PasswordField(
+                  label: "Confirm Password",
+                  hint: "Re-enter Password",
+                  controller: _confirmPasswordController,
+                ),
+
+                const SizedBox(height: 10),
+
+                AuthButton(text: "Sign Up", onPressed: _signup),
+
+                const SizedBox(height: 30),
+
+                const OrDivider(),
+
+                const SizedBox(height: 20),
+
+                GoogleSigninButton(
+                  text: "Continue with Google",
+                  icon: Image.asset("assets/icons/google_icon.png"),
+                  onPressed: () {},
+                ),
+              ],
+            ),
           ),
         ),
       ),
