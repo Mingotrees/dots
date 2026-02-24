@@ -37,7 +37,7 @@ class _PasswordFieldState extends State<PasswordField> {
             obscureText: _obscure,
             decoration: InputDecoration(
               border: UnderlineInputBorder(),
-              hintText: 'Enter Password',
+              hintText: 'enter password',
               hintStyle: TextStyle(fontSize: 13),
               suffixIcon: IconButton(
                 icon: Icon(

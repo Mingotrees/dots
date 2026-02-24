@@ -1,9 +1,7 @@
-import 'package:dots/src/features/authentication/presentation/bloc/auth_bloc.dart';
-import 'package:dots/src/features/authentication/presentation/bloc/auth_event.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:dots/src/common_widgets/common_widgets.dart';
-import 'package:dots/src/features/authentication/presentation/widgets/widgets.dart';
+import 'package:dots/src/features/authentication/authentication.dart';
 
 
 class LoginPage extends StatefulWidget {
@@ -47,12 +45,14 @@ class _LoginPageState extends State<LoginPage> {
   Widget build(BuildContext context){
     return Scaffold(
       body: AppGradientBackground(
+        backgroundType: 3,
         child: SafeArea(
           child: Container(
               padding: EdgeInsets.fromLTRB(30,0,30,0),
               child: Column(
                 spacing: 20,
                 children: [
+                  Header(topPadding: 35, bottomPadding: 35,),
                   EmailField(controller: _emailController,),
                   PasswordField(controller: _passwordController,),
                   InkWell(
@@ -82,7 +82,7 @@ class _LoginPageState extends State<LoginPage> {
                       ),
                     ),
                   ),
-                  LoginButton(onPressed: _signIn),
+                  AuthButton(onPressed: _signIn, buttonColor: 0xFF5381B2, text: "SIGN IN"),
                 ]
             ),
           ),

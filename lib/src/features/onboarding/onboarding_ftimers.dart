@@ -24,7 +24,7 @@ class OnboardingFtimers extends StatelessWidget {
                 style: GoogleFonts.leagueSpartan(
                   color: Colors.white,
                   fontSize: 45,
-                  fontWeight: FontWeight(700),
+                  fontWeight: FontWeight.w700,
                 ),
               ),
               SizedBox(height: 70),
@@ -53,7 +53,7 @@ class OnboardingFtimers extends StatelessWidget {
                           style: GoogleFonts.inter(
                             color: Colors.white,
                             fontSize: 15,
-                            fontWeight: FontWeight(800),
+                            fontWeight: FontWeight.w800,
                           ),
                         ),
                       ],
@@ -70,7 +70,7 @@ class OnboardingFtimers extends StatelessWidget {
                   style: GoogleFonts.inter(
                     color: Colors.white,
                     fontSize: 15,
-                    fontWeight: FontWeight(300),
+                    fontWeight: FontWeight.w300,
                   ),
                 ),
               ),
@@ -174,7 +174,7 @@ Widget _timer(String text, String time, Color color) {
           style: GoogleFonts.leagueSpartan(
             color: Colors.white,
             fontSize: 15,
-            fontWeight: FontWeight(800),
+            fontWeight: FontWeight.w800,
           ),
         ),
       ],
