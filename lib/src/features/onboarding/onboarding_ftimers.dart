@@ -23,7 +23,7 @@ class OnboardingFtimers extends StatelessWidget {
                 'Focus Timers',
                 style: GoogleFonts.leagueSpartan(
                   color: Colors.white,
-                  fontSize: 44,
+                  fontSize: 65,
                   fontWeight: FontWeight.w700,
                 ),
               ),
@@ -43,20 +43,22 @@ class OnboardingFtimers extends StatelessWidget {
                       border: Border.all(color: Color(0xff000F22), width: 5),
                       borderRadius: BorderRadius.circular(16),
                     ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.end,
-                      children: [
-                        Icon(LucideIcons.plus, color: Colors.white, size: 23),
-                        Gap(10),
-                        Text(
-                          'Add Timer',
-                          style: GoogleFonts.inter(
-                            color: Colors.white,
-                            fontSize: 15,
-                            fontWeight: FontWeight.w800,
+                    child: Center(
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Icon(LucideIcons.plus, color: Colors.white, size: 23),
+                          Gap(10),
+                          Text(
+                            'Add Timer',
+                            style: GoogleFonts.inter(
+                              color: Colors.white,
+                              fontSize: 15,
+                              fontWeight: FontWeight.w800,
+                            ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ),
                 ],
@@ -69,6 +71,7 @@ class OnboardingFtimers extends StatelessWidget {
                   textAlign: TextAlign.center,
                   style: GoogleFonts.inter(
                     color: Colors.white,
+                    fontSize: 18,
                     fontWeight: FontWeight.w300,
                   ),
                 ),
@@ -133,7 +136,7 @@ class OnboardingFtimers extends StatelessWidget {
 
 Widget _timer(String text, String time, Color color) {
   return Container(
-    width: 245,
+    width: 215,
     height: 80,
     padding: EdgeInsets.symmetric(horizontal: 0, vertical: 15),
     decoration: BoxDecoration(
@@ -156,7 +159,7 @@ Widget _timer(String text, String time, Color color) {
           Gap(5),
           Text(
             text,
-            style: GoogleFonts.inter(color: Colors.white, fontSize: 15),
+            style: GoogleFonts.inter(color: Colors.white, fontSize: 18),
           ),
           Gap(5),
           Text(

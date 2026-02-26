@@ -23,7 +23,7 @@ class OnboardingStreaks extends StatelessWidget {
                 'Streak Panels',
                 style: GoogleFonts.leagueSpartan(
                   color: Colors.white,
-                  fontSize: 45,
+                  fontSize: 65,
                   fontWeight: FontWeight.w700,
                 ),
               ),
@@ -70,6 +70,7 @@ class OnboardingStreaks extends StatelessWidget {
                   textAlign: TextAlign.center,
                   style: GoogleFonts.inter(
                     color: Colors.white,
+                    fontSize: 18,
                     fontWeight: FontWeight.w300,
                   ),
                 ),
@@ -139,7 +140,7 @@ Widget _text(String text) {
       text,
       style: GoogleFonts.inter(
         color: Colors.white,
-        fontSize: 10,
+        fontSize: 13,
       ),
     ),
   );

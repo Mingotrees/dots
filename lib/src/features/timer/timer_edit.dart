@@ -40,7 +40,7 @@ class TimerEdit extends StatelessWidget {
                       style: GoogleFonts.leagueSpartan(
                         color: Colors.white,
                         fontWeight: FontWeight(700),
-                        fontSize: 70,
+                        fontSize: 105,
                       ),
                     ),
                   ),
@@ -68,14 +68,19 @@ class TimerEdit extends StatelessWidget {
                   ),
                 ),
                 Gap(16),
-                Text(
+                Container(
+                decoration: BoxDecoration(
+          
+                ),
+                child: Text(
                   'Study Sesh',
                   style: GoogleFonts.inter(
                     color: Colors.white,
-                    fontSize: 20,
+                    fontSize: 27,
                     fontWeight: FontWeight(400),
                   ),
                 ),
+                )
               ],
             ),
             Gap(58),
