@@ -41,6 +41,13 @@ class FirebaseAuthDatasource {
     return user == null ?  null : UserModel.fromFirebase(user);
   }
 
+  Future<UserModel?> signInWithGoogle() async {
+    final googleProvider = fb.GoogleAuthProvider();
+    final credential = await _auth.signInWithPopup(googleProvider);
+    final user = credential.user;
+    return user == null ? null : UserModel.fromFirebase(user);
+  }
+
   Future<void> signOut() => _auth.signOut();
 
 }

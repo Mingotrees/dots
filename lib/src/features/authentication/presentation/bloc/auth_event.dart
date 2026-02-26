@@ -28,6 +28,10 @@ class AuthSignInRequested extends AuthEvent {
   List<Object?> get props => [email, password];
 }
 
+class AuthGoogleSignInRequested extends AuthEvent {
+  const AuthGoogleSignInRequested();
+}
+
 class AuthSignUpRequested extends AuthEvent {
   final String email;
   final String password;

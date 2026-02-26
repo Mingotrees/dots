@@ -30,6 +30,18 @@ class _LoginPageState extends State<LoginPage> {
     );
   }
 
+  void _signInWithGoogle(){
+    context.read<AuthBloc>().add(
+      AuthGoogleSignInRequested(),
+    );
+  }
+
+  void _signInWithFacebook(){
+    // context.read<AuthBloc>().add(
+    //   AuthFacebookSignInRequested(),
+    // );
+  }
+
   void _signUp(){
     context.read<AuthBloc>().add(
       AuthSignUpRequested(
@@ -73,8 +85,7 @@ class _LoginPageState extends State<LoginPage> {
                           image: 'assets/icons/google_icon.svg',
                           label: 'Continue with Google',
                           onPressed: () {
-                            //do something
-
+                            _signInWithGoogle();
                           },
                         ),
                         CustomSigninButton(

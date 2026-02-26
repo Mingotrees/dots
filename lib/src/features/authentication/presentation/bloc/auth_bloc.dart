@@ -3,6 +3,7 @@ import 'package:dots/src/features/features.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../domain/entities/user.dart';
 import '../../domain/repositories/auth_repository.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 
 class AuthBloc extends Bloc<AuthEvent, AuthState> {
   final AuthRepository _repository;
@@ -14,6 +15,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     on<AuthSignInRequested>(_onSignInRequested);
     on<AuthSignUpRequested>(_onSignUpRequested);
     on<AuthSignOutRequested>(_onSignOutRequested);
+    on<AuthGoogleSignInRequested>(_onGoogleSignInRequested);
   }
 
   void _onStarted(AuthStarted event, Emitter<AuthState> emit) {
@@ -63,6 +65,22 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         password: event.password,
       );
     } on SignupException catch (e) {
+      emit(AuthError(e.toString()));
+      emit(const AuthUnauthenticated());
+    } catch(e){
+      emit(AuthError('An unexpected error occured'));
+      emit(const AuthUnauthenticated());
+    }
+  }
+
+  Future<void> _onGoogleSignInRequested(
+    AuthGoogleSignInRequested event,
+    Emitter<AuthState> emit,
+  ) async {
+    emit(const AuthLoading());
+    try {
+      await _repository.signInWithGoogle();
+    } on GoogleSignInException catch (e) {
       emit(AuthError(e.toString()));
       emit(const AuthUnauthenticated());
     } catch(e){
