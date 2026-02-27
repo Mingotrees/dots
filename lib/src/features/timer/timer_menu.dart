@@ -11,7 +11,7 @@ class TimerMenu extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       body: AppGradientBackground(
-        backgroundType: 1,
+        backgroundType: 2,
         child: Column(
           mainAxisAlignment: MainAxisAlignment.end,
           children: [
@@ -19,8 +19,8 @@ class TimerMenu extends StatelessWidget {
               '25:00',
               style: GoogleFonts.leagueSpartan(
                 color: Colors.white,
-                fontWeight: FontWeight(700),
-                fontSize: 80,
+                fontWeight: FontWeight.w700,
+                fontSize: 114,
               ),
             ),
             Gap(100),
@@ -41,7 +41,7 @@ class TimerMenu extends StatelessWidget {
                   'Study Sesh',
                   style: GoogleFonts.leagueSpartan(
                     color: Colors.white,
-                    fontSize: 20,
+                    fontSize: 32,
                     fontWeight: FontWeight(300),
                   ),
                 ),
@@ -60,7 +60,7 @@ class TimerMenu extends StatelessWidget {
                   'START',
                   style: GoogleFonts.inter(
                     color: Colors.white,
-                    fontSize: 31,
+                    fontSize: 40,
                     fontWeight: FontWeight(800),
                   ),
                 ),
@@ -90,7 +90,7 @@ Widget _button(String text){
     width: 90,
     decoration: BoxDecoration(
       color: Color.fromRGBO(0, 0, 0, 0.5),
-      borderRadius: BorderRadius.circular(22),
+      borderRadius: BorderRadius.circular(14),
     ),
     child: Center(
       child: Text(
@@ -98,7 +98,7 @@ Widget _button(String text){
         style: GoogleFonts.inter(
           color: Colors.white,
           fontWeight: FontWeight(300),
-          fontSize: 14
+          fontSize: 19
         ),
       ),
     ),

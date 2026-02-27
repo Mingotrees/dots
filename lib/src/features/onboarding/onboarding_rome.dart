@@ -24,7 +24,7 @@ class OnboardingRome extends StatelessWidget {
                 'Rome was not built in a day',
                 style: GoogleFonts.leagueSpartan(
                   color: Colors.white,
-                  fontSize: 40,
+                  fontSize: 54,
                   fontWeight: FontWeight.w700,
                   height: 0.9
                 ),
@@ -38,11 +38,11 @@ class OnboardingRome extends StatelessWidget {
                 BlendMode.srcIn,
               ),
               ),
-              Gap(10),
               Text('Big goals don’t happen overnight. Build better habits one small win at a time. We’ll help you stay consistent — progress, not perfection.',
               textAlign: TextAlign.center,
               style: GoogleFonts.inter(
                 color: Colors.white,
+                fontSize: 18,
                 fontStyle: FontStyle.italic,
               ),
               ),
