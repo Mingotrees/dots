@@ -94,9 +94,9 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     }
   }
 
-  FutureOr<void> _onFacebookSignInRequested(
-    AuthFacebookSignInRequested event, 
-    Emitter<AuthState> emit
+  Future<void> _onFacebookSignInRequested(
+    AuthFacebookSignInRequested event,
+    Emitter<AuthState> emit,
   ) async {
     emit(const AuthLoading());
     try {
@@ -107,8 +107,11 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     } on fb.FirebaseAuthException catch (e) {
       emit(AuthError(e.message ?? 'Facebook sign-in failed'));
       emit(const AuthUnauthenticated());
-    } catch (_) {
-      emit(const AuthError('An unexpected error occurred'));
+    } catch (e, stack) {
+      print('Facebook error type: ${e.runtimeType}');
+      print('Facebook error: $e');
+      print('Stack: $stack');
+      emit(AuthError('An unexpected error occurred'));
       emit(const AuthUnauthenticated());
     }
   }
