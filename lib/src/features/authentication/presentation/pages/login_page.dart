@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:dots/src/common_widgets/common_widgets.dart';
 import 'package:dots/src/features/authentication/authentication.dart';
+import 'package:go_router/go_router.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -40,15 +41,6 @@ class _LoginPageState extends State<LoginPage> {
     // context.read<AuthBloc>().add(
     //   AuthFacebookSignInRequested(),
     // );
-  }
-
-  void _signUp(){
-    context.read<AuthBloc>().add(
-      AuthSignUpRequested(
-        email: _emailController.text.trim(), 
-        password: _passwordController.text.trim(),
-        ),
-    );
   }
 
   //todo make like this for auth errors
@@ -106,7 +98,14 @@ class _LoginPageState extends State<LoginPage> {
                               fontSize: 12
                             )
                           ),
-                          AuthButton(onPressed: _signUp, buttonColor: 0xFFFFFF, text: 'SIGN UP', opacity: 100, textColor: Colors.black,)
+                          AuthButton(
+                            onPressed: () { 
+                              context.push('/signup');
+                            }, 
+                            buttonColor: 0xFFFFFF, 
+                            text: 'SIGN UP', 
+                            opacity: 100, 
+                            textColor: Colors.black,)
                         ],
                     )
                   )
