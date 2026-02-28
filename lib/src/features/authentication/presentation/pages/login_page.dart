@@ -104,7 +104,7 @@ class _LoginPageState extends State<LoginPage> {
                             }, 
                             buttonColor: 0xFFFFFF, 
                             text: 'SIGN UP', 
-                            opacity: 100, 
+                            opacity: 1.0, 
                             textColor: Colors.black,)
                         ],
                     )
