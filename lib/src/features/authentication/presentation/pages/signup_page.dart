@@ -1,29 +1,23 @@
-import 'package:dots/src/features/authentication/presentation/widgets/google_signin_button.dart';
 import 'package:flutter/material.dart';
-import 'package:dots/src/common_widgets/app_background.dart';
-import 'package:dots/src/common_widgets/logo.dart';
-import 'package:flutter_svg/flutter_svg.dart';
-import 'package:dots/src/features/authentication/presentation/widgets/email_field.dart';
-import 'package:dots/src/features/authentication/presentation/widgets/password_field.dart';
-import 'package:dots/src/features/authentication/presentation/widgets/username_field.dart';
-import 'package:dots/src/features/authentication/presentation/widgets/auth_button.dart';
-import 'package:dots/src/features/authentication/presentation/controllers/signup_controller.dart';
-import 'package:dots/src/features/authentication/presentation/widgets/divider.dart';
+import 'package:dots/src/features/authentication/authentication.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:dots/src/common_widgets/common_widgets.dart';
+import 'package:dots/src/features/authentication/presentation/widgets/or_divider.dart';
 
-class SignupPage extends StatefulWidget {
-  const SignupPage({super.key});
+class SignUpPage extends StatefulWidget {
+  const SignUpPage({super.key});
 
   @override
-  State<SignupPage> createState() => _SignupPageState();
+  State<SignUpPage> createState() => _SignUpPageState();
 }
 
-final _usernameController = TextEditingController();
-final _emailController = TextEditingController();
-final _passwordController = TextEditingController();
-final _confirmPasswordController = TextEditingController();
-final _signupController = SignupController();
+class _SignUpPageState extends State<SignUpPage> {
+  final _usernameController = TextEditingController();
+  final _emailController = TextEditingController();
+  final _passwordController = TextEditingController();
+  final _confirmPasswordController = TextEditingController();
+  final _signUpController = SignupController();
 
-class _SignupPageState extends State<SignupPage> {
   @override
   void dispose() {
     _usernameController.dispose();
@@ -34,7 +28,7 @@ class _SignupPageState extends State<SignupPage> {
   }
 
   void _signup() {
-    final error = _signupController.validatePasswords(
+    final error = _signUpController.validatePasswords(
       password: _passwordController.text,
       confirmPassword: _confirmPasswordController.text,
     );
@@ -45,6 +39,13 @@ class _SignupPageState extends State<SignupPage> {
       ).showSnackBar(SnackBar(content: Text(error)));
       return;
     }
+
+    context.read<AuthBloc>().add(
+      AuthSignUpRequested(
+        email: _emailController.text.trim(), 
+        password: _passwordController.text.trim()
+      )
+    );
   }
 
   @override
@@ -52,63 +53,55 @@ class _SignupPageState extends State<SignupPage> {
     return Scaffold(
       resizeToAvoidBottomInset: true,
       body: AppGradientBackground(
+        backgroundType: 3,
         child: SafeArea(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(horizontal: 26, vertical: 0),
+            padding: EdgeInsets.fromLTRB(30,0,30,0),
             child: Column(
+              spacing: 20,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: const [
-                    Logo(height: 70, width: 70),
-                    Text(
-                      "dots.",
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 44,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                  ],
+                Header(topPadding: 35, bottomPadding: 35,),
+                InputField(
+                  controller: _usernameController, 
+                  label: 'Username', 
+                  hint: 'John Doe',
                 ),
-
-                const SizedBox(height: 40),
-
-                UsernameField(controller: _usernameController),
-                const SizedBox(height: 16),
-
-                EmailField(),
-                const SizedBox(height: 16),
-
-                PasswordField(
-                  label: "Password",
-                  hint: "Enter password",
+                InputField(
+                  controller:  _emailController, 
+                  label: 'Email', 
+                  hint: 'user@gmail.com'
+                ),
+                PasswordField( 
                   controller: _passwordController,
+                  label: 'Password',
+                  hintText: 'enter your password',
                 ),
-                const SizedBox(height: 16),
-
                 PasswordField(
-                  label: "Confirm Password",
-                  hint: "Re-enter Password",
                   controller: _confirmPasswordController,
+                  label: 'Confirm Password',
+                  hintText: 'enter password again',
                 ),
-
-                const SizedBox(height: 10),
-
-                AuthButton(text: "Sign Up", onPressed: _signup),
-
-                const SizedBox(height: 30),
-
+                AuthButton(text: "SIGN UP", onPressed: _signup, buttonColor: 0xFFFFFFFF, opacity: 100, textColor: Colors.black,),
                 const OrDivider(),
+                Column(
+                  spacing: 5,
+                  children: [
+                      CustomSigninButton(
+                        image: 'assets/icons/google_icon.svg',
+                        label: 'Continue with Google',
+                        onPressed: () {
+                          //do something
 
-                const SizedBox(height: 20),
-
-                GoogleSigninButton(
-                  text: "Continue with Google",
-                  icon: Image.asset("assets/icons/google_icon.png"),
-                  onPressed: () {},
-                ),
+                        },
+                      ),
+                      CustomSigninButton(
+                        onPressed: (){}, 
+                        image: 'assets/icons/facebook_icon.svg', 
+                        label: 'Continue with Facebook'
+                      )
+                  ],
+                ),  
               ],
             ),
           ),

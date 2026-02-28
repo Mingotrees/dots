@@ -1,15 +1,16 @@
 import "package:flutter/material.dart";
+import "package:flutter_svg/flutter_svg.dart";
 
-class GoogleSigninButton extends StatelessWidget {
-  final String text;
-  final Widget icon;
+class CustomSigninButton extends StatelessWidget {
   final VoidCallback onPressed;
+  final String image;
+  final String label;
 
-  const GoogleSigninButton({
+  const CustomSigninButton({
     super.key,
-    required this.text,
-    required this.icon,
     required this.onPressed,
+    required this.image,
+    required this.label
   });
 
   @override
@@ -18,17 +19,20 @@ class GoogleSigninButton extends StatelessWidget {
       borderRadius: BorderRadius.circular(14),
       onTap: onPressed,
       child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 25),
+        padding: const EdgeInsets.symmetric(vertical: 10),
         child: Row(
+          spacing: 20,
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            SizedBox(width: 50, height: 30, child: icon),
-            const SizedBox(width: 3),
+            SvgPicture.asset(
+               width: 25,
+                    height: 25,
+                    image),
             Text(
-              text,
+              label,
               style: const TextStyle(
                 color: Colors.white,
-                fontSize: 15,
+                fontSize: 12,
                 fontWeight: FontWeight.w500,
               ),
             ),

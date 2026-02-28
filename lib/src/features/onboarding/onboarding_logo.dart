@@ -1,5 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
+import 'package:dots/src/common_widgets/common_widgets.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:gap/gap.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'bloc/onboarding_bloc.dart';
+import 'bloc/onboarding_event.dart';
 
 class OnboardingLogo extends StatelessWidget {
   const OnboardingLogo({super.key});
@@ -7,41 +12,74 @@ class OnboardingLogo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Container(
-        width: double.infinity,
-        height: double.infinity,
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [
-              Color(0xFF003C88),
-              Color(0xFF002555),
-              Color(0xFF001A3C),
-              Color(0xFF000F22)
-            ]
-          )
-        ),
+      backgroundColor: Colors.transparent,
+      body: AppGradientBackground(
+        backgroundType: 2,
         child: Flex(
           mainAxisAlignment: MainAxisAlignment.center,
           direction: Axis.vertical,
-          spacing: 20,
           children: [
-            SvgPicture.asset(
-              'assets/icons/dots_logo.svg',
-              width: 140,
-              height: 140,
-            ),
-            Text('D O T S',
-              style: TextStyle(
+            const Logo(width: 180, height: 180),
+          Gap(18),
+            Text('dots.',
+              style: GoogleFonts.leagueSpartan(
                 color: Colors.white,
-                fontSize: 40,
-                fontWeight: FontWeight(1000),
+                fontSize: 45,
+                letterSpacing: 7,
+                fontWeight: FontWeight(800),
               ),
+            ),
+            Gap(130),
+            Column(
+              children: [
+                GestureDetector(
+                  onTap: () => context.read<OnboardingBloc>().add(
+                        const OnboardingNextPressed(),
+                      ),
+                  child: Container(
+                  height: 60,
+                  width: 300,
+                  decoration: BoxDecoration(
+                    color: Color.fromRGBO(83, 129, 178, 0.38),
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                  child: Center(
+                    child: Text('GET STARTED',
+                    style: GoogleFonts.leagueSpartan(
+                      color: Colors.white,
+                      fontWeight: FontWeight(800),
+                      fontSize: 16,
+                    ),),
+                  )
+                ),
+                ),
+                Gap(16),
+                GestureDetector(
+                  onTap: () => context.read<OnboardingBloc>().add(
+                        const OnboardingCompleteRequested(),
+                      ),
+                  child: Container(
+                  height: 60,
+                  width: 300,
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                  child: Center(
+                    child: Text('SIGN UP',
+                    style: GoogleFonts.leagueSpartan(
+                      color: Color.fromRGBO(0, 35, 100, 1) ,
+                      fontWeight: FontWeight(800),
+                      fontSize: 16,
+                    ),),
+                  )
+                ),
+                ),
+              ],  
             )
           ],
         ),
-      ),
+      )
     );
   }
 }

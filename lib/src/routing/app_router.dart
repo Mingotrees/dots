@@ -1,0 +1,73 @@
+import 'package:dots/src/features/timer/timer_on.dart';
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:async/async.dart';
+import 'package:dots/src/features/authentication/authentication.dart';
+import 'package:dots/src/features/onboarding/onboarding.dart';
+import 'package:dots/src/utils/go_router_refresh.dart';
+import 'package:dots/src/features/timer/timer.dart';
+
+class AppRouter {
+  final AuthBloc authBloc;
+  final OnboardingBloc onboardingBloc;
+
+
+  AppRouter(this.authBloc, this.onboardingBloc);
+
+  late final GoRouter router = GoRouter(
+    refreshListenable: GoRouterRefreshStream(
+      StreamGroup.merge([authBloc.stream, onboardingBloc.stream]),
+    ),
+
+    redirect: (context, state){
+      //auth 
+      final authState = authBloc.state;
+      final isAuthenticated = authState is AuthAuthenticated;
+      final isGoingToLogin = state.matchedLocation == '/login';
+      
+      final onboardingState = onboardingBloc.state;
+      final isOnboardingComplete = onboardingState is OnboardingComplete;
+      final isOnOnboarding = state.matchedLocation == '/onboarding';
+
+      //onboarding
+      if (!isOnboardingComplete  && !isOnOnboarding){
+        return '/onboarding';
+      }
+
+      if (isOnboardingComplete && !isAuthenticated && !isGoingToLogin){
+        return '/login';
+      }
+
+      if (isAuthenticated && (isGoingToLogin || isOnOnboarding)){
+        return '/';
+      }
+    
+
+      return null;
+    },
+
+    routes: [
+      GoRoute(
+        path: '/',
+        builder: (context, state) => const TimerEdit(), //HomePage
+      ),
+      GoRoute(
+        path: '/onboarding',
+        builder: (context, state) => const OnboardingFlow() 
+      ),
+      GoRoute(
+        path: '/login',
+        builder: (context, state) => const LoginPage(), 
+      ),
+
+      GoRoute(
+        path: '/signup',
+        builder: (context, state) => SignUpPage(), 
+      ),
+    ],
+
+    errorBuilder: (context, state) => Scaffold(
+      body: Center(child: Text('Page not found: ${state.uri}')),
+    ),
+  );
+}
