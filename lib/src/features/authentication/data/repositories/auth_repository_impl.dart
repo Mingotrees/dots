@@ -67,4 +67,10 @@ class AuthRepositoryImpl implements AuthRepository {
     }
   }
   
+  @override
+  Future<UserEntity?> signInWithFacebook() {
+    // TODO: implement signInWithFacebook
+    throw UnimplementedError();
+  }
+  
 }

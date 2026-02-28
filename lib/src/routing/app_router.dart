@@ -1,3 +1,4 @@
+import 'package:dots/src/features/homepage/home_page.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:async/async.dart';
@@ -47,7 +48,7 @@ class AppRouter {
     routes: [
       GoRoute(
         path: '/',
-        builder: (context, state) => const LoginPage(), //HomePage
+        builder: (context, state) => const HomePage(), //HomePage
       ),
       GoRoute(
         path: '/onboarding',

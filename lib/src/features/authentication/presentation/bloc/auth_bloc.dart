@@ -79,12 +79,14 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   ) async {
     emit(const AuthLoading());
     try {
-      await _repository.signInWithGoogle();
+      await _repository.signInWithGoogle();      
     } on GoogleSignInException catch (e) {
-      emit(AuthError(e.toString()));
+      if (e.code != GoogleSignInExceptionCode.canceled) {
+        emit(AuthError(e.toString()));
+      }
       emit(const AuthUnauthenticated());
-    } catch(e){
-      emit(AuthError('An unexpected error occured'));
+    } catch (e) {
+      emit(AuthError('An unexpected error occurred'));
       emit(const AuthUnauthenticated());
     }
   }

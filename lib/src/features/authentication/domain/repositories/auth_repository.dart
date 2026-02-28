@@ -18,5 +18,7 @@ abstract class AuthRepository {
 
   Future<UserEntity?> signInWithGoogle();
 
+  Future<UserEntity?> signInWithFacebook();
+
   Future<void> signOut();
 }
