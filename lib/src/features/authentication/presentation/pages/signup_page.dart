@@ -42,9 +42,9 @@ class _SignUpPageState extends State<SignUpPage> {
 
     context.read<AuthBloc>().add(
       AuthSignUpRequested(
-        email: _emailController.text.trim(), 
-        password: _passwordController.text.trim()
-      )
+        email: _emailController.text.trim(),
+        password: _passwordController.text.trim(),
+      ),
     );
   }
 
@@ -56,52 +56,59 @@ class _SignUpPageState extends State<SignUpPage> {
         backgroundType: 3,
         child: SafeArea(
           child: SingleChildScrollView(
-            padding: EdgeInsets.fromLTRB(30,0,30,0),
+            padding: EdgeInsets.fromLTRB(30, 0, 30, 0),
             child: Column(
               spacing: 20,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Header(topPadding: 35, bottomPadding: 35,),
+                Header(topPadding: 35, bottomPadding: 35),
                 InputField(
-                  controller: _usernameController, 
-                  label: 'Username', 
+                  controller: _usernameController,
+                  label: 'Username',
                   hint: 'John Doe',
                 ),
                 InputField(
-                  controller:  _emailController, 
-                  label: 'Email', 
-                  hint: 'user@gmail.com'
+                  controller: _emailController,
+                  label: 'Email',
+                  hint: 'user@gmail.com',
                 ),
-                PasswordField( 
+                PasswordField(
                   controller: _passwordController,
                   label: 'Password',
                   hintText: 'enter your password',
+                  showStrength: true,
                 ),
                 PasswordField(
                   controller: _confirmPasswordController,
                   label: 'Confirm Password',
                   hintText: 'enter password again',
+                  showStrength: false,
                 ),
-                AuthButton(text: "SIGN UP", onPressed: _signup, buttonColor: 0xFFFFFFFF, opacity: 100, textColor: Colors.black,),
+                AuthButton(
+                  text: "SIGN UP",
+                  onPressed: _signup,
+                  buttonColor: 0xFFFFFFFF,
+                  opacity: 100,
+                  textColor: Colors.black,
+                ),
                 const OrDivider(),
                 Column(
                   spacing: 5,
                   children: [
-                      CustomSigninButton(
-                        image: 'assets/icons/google_icon.svg',
-                        label: 'Continue with Google',
-                        onPressed: () {
-                          //do something
-
-                        },
-                      ),
-                      CustomSigninButton(
-                        onPressed: (){}, 
-                        image: 'assets/icons/facebook_icon.svg', 
-                        label: 'Continue with Facebook'
-                      )
+                    CustomSigninButton(
+                      image: 'assets/icons/google_icon.svg',
+                      label: 'Continue with Google',
+                      onPressed: () {
+                        //do something
+                      },
+                    ),
+                    CustomSigninButton(
+                      onPressed: () {},
+                      image: 'assets/icons/facebook_icon.svg',
+                      label: 'Continue with Facebook',
+                    ),
                   ],
-                ),  
+                ),
               ],
             ),
           ),

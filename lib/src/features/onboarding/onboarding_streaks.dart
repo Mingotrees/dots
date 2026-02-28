@@ -11,10 +11,11 @@ class OnboardingStreaks extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return AppGradientBackground(
-      backgroundType: 2,
-      child: Center(
-          child: Flex(
+    return Scaffold(
+      body: AppGradientBackground(
+        backgroundType: 2,
+        child: Center(
+            child: Flex(
             direction: Axis.vertical,
             children: [
               SizedBox(height: 100),
@@ -22,7 +23,7 @@ class OnboardingStreaks extends StatelessWidget {
                 'Streak Panels',
                 style: GoogleFonts.leagueSpartan(
                   color: Colors.white,
-                  fontSize: 45,
+                  fontSize: 65,
                   fontWeight: FontWeight.w700,
                 ),
               ),
@@ -63,13 +64,13 @@ class OnboardingStreaks extends StatelessWidget {
               Gap(80),
 
               Padding(
-                padding: EdgeInsetsGeometry.symmetric(horizontal: 25),
+                padding: EdgeInsets.symmetric(horizontal: 25),
                 child: Text(
                   'Stay focused, one session at a time. Use timed focus blocks to beat distractions and get more done without burnout.',
                   textAlign: TextAlign.center,
                   style: GoogleFonts.inter(
                     color: Colors.white,
-                    fontSize: 15,
+                    fontSize: 18,
                     fontWeight: FontWeight.w300,
                   ),
                 ),
@@ -94,7 +95,7 @@ class OnboardingStreaks extends StatelessWidget {
                           style: GoogleFonts.inter(
                             fontSize: 16,
                             color: Colors.white,
-                            fontWeight: FontWeight(800),
+                              fontWeight: FontWeight.w800,
                           ),
                         ),
                       ),
@@ -117,7 +118,7 @@ class OnboardingStreaks extends StatelessWidget {
                           style: GoogleFonts.inter(
                             fontSize: 16,
                             color: Color(0xff000F22),
-                            fontWeight: FontWeight(800),
+                              fontWeight: FontWeight.w800,
                           ),
                         ),
                       ),
@@ -125,10 +126,11 @@ class OnboardingStreaks extends StatelessWidget {
                   ],
                 ),
               ),
-            ],
+              ],
+            ),
           ),
         ),
-    );
+      );
   }
 }
 
@@ -138,7 +140,7 @@ Widget _text(String text) {
       text,
       style: GoogleFonts.inter(
         color: Colors.white,
-        fontSize: 10,
+        fontSize: 13,
       ),
     ),
   );

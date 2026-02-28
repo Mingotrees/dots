@@ -14,22 +14,22 @@ class OnboardingLogo extends StatelessWidget {
     return Scaffold(
       backgroundColor: Colors.transparent,
       body: AppGradientBackground(
-        backgroundType: 1,
+        backgroundType: 2,
         child: Flex(
           mainAxisAlignment: MainAxisAlignment.center,
           direction: Axis.vertical,
           children: [
-            const Logo(width: 170, height: 170),
+            const Logo(width: 180, height: 180),
           Gap(18),
             Text('dots.',
               style: GoogleFonts.leagueSpartan(
                 color: Colors.white,
-                fontSize: 60,
+                fontSize: 45,
                 letterSpacing: 7,
                 fontWeight: FontWeight(800),
               ),
             ),
-            Gap(100),
+            Gap(130),
             Column(
               children: [
                 GestureDetector(
