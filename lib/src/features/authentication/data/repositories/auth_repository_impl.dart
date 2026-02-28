@@ -1,4 +1,3 @@
-import 'package:dots/src/exceptions/login_exception.dart';
 import 'package:dots/src/features/authentication/domain/entities/user.dart';
 import 'package:dots/src/features/features.dart';
 import '../../domain/repositories/auth_repository.dart';
@@ -57,4 +56,25 @@ class AuthRepositoryImpl implements AuthRepository {
   @override
   UserEntity? getCurrentUser() => _dataSource.getCurrentUser();
   
+  @override
+  Future<UserEntity?> signInWithGoogle() {
+    try{
+      return _dataSource.signInWithGoogle();
+    } on firebase_auth.FirebaseAuthException catch (e){
+      throw LoginException.fromCode(e.code);
+    } catch(_){
+      throw const LoginException();
+    }
+  }
+  
+  @override
+  Future<UserEntity?> signInWithFacebook() {
+    try{
+      return _dataSource.signInWithFacebook();
+    } on firebase_auth.FirebaseAuthException catch (e){
+      throw LoginException.fromCode(e.code);
+    } catch(_){
+      throw const LoginException();
+    }
+  }
 }

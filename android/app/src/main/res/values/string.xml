@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<resources>
+    <string name = "app_name">dots</string>
+    <string name = "facebook_app_id">2466474137107103</string>
+    <string name = "fb_login_protocol_scheme">fb2466474137107103</string>
+    <string name = "facebook_client_token">8391627ec7f1cebe5ccbb6fbe3a24b59</string>
+</resources>

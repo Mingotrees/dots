@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:dots/src/common_widgets/common_widgets.dart';
 import 'package:dots/src/features/authentication/authentication.dart';
+import 'package:go_router/go_router.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -30,12 +31,15 @@ class _LoginPageState extends State<LoginPage> {
     );
   }
 
-  void _signUp(){
+  void _signInWithGoogle(){
     context.read<AuthBloc>().add(
-      AuthSignUpRequested(
-        email: _emailController.text.trim(), 
-        password: _passwordController.text.trim(),
-        ),
+      AuthGoogleSignInRequested(),
+    );
+  }
+
+  void _signInWithFacebook(){
+    context.read<AuthBloc>().add(
+      AuthFacebookSignInRequested(),
     );
   }
 
@@ -73,12 +77,13 @@ class _LoginPageState extends State<LoginPage> {
                           image: 'assets/icons/google_icon.svg',
                           label: 'Continue with Google',
                           onPressed: () {
-                            //do something
-
+                            _signInWithGoogle();
                           },
                         ),
                         CustomSigninButton(
-                          onPressed: (){}, 
+                          onPressed: (){
+                            _signInWithFacebook();
+                          }, 
                           image: 'assets/icons/facebook_icon.svg', 
                           label: 'Continue with Facebook'
                         )
@@ -95,7 +100,14 @@ class _LoginPageState extends State<LoginPage> {
                               fontSize: 12
                             )
                           ),
-                          AuthButton(onPressed: _signUp, buttonColor: 0xFFFFFF, text: 'SIGN UP', opacity: 100, textColor: Colors.black,)
+                          AuthButton(
+                            onPressed: () { 
+                              context.push('/signup');
+                            }, 
+                            buttonColor: 0xFFFFFF, 
+                            text: 'SIGN UP', 
+                            opacity: 1.0, 
+                            textColor: Colors.black,)
                         ],
                     )
                   )
