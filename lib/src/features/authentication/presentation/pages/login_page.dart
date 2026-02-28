@@ -38,9 +38,9 @@ class _LoginPageState extends State<LoginPage> {
   }
 
   void _signInWithFacebook(){
-    // context.read<AuthBloc>().add(
-    //   AuthFacebookSignInRequested(),
-    // );
+    context.read<AuthBloc>().add(
+      AuthFacebookSignInRequested(),
+    );
   }
 
   //todo make like this for auth errors
@@ -81,7 +81,9 @@ class _LoginPageState extends State<LoginPage> {
                           },
                         ),
                         CustomSigninButton(
-                          onPressed: (){}, 
+                          onPressed: (){
+                            _signInWithFacebook();
+                          }, 
                           image: 'assets/icons/facebook_icon.svg', 
                           label: 'Continue with Facebook'
                         )

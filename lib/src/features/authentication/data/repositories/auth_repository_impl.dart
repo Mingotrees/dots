@@ -69,8 +69,12 @@ class AuthRepositoryImpl implements AuthRepository {
   
   @override
   Future<UserEntity?> signInWithFacebook() {
-    // TODO: implement signInWithFacebook
-    throw UnimplementedError();
+    try{
+      return _dataSource.signInWithFacebook();
+    } on firebase_auth.FirebaseAuthException catch (e){
+      throw LoginException.fromCode(e.code);
+    } catch(_){
+      throw const LoginException();
+    }
   }
-  
 }

@@ -32,6 +32,11 @@ class AuthGoogleSignInRequested extends AuthEvent {
   const AuthGoogleSignInRequested();
 }
 
+class AuthFacebookSignInRequested extends AuthEvent {
+  const AuthFacebookSignInRequested();
+}
+
+
 class AuthSignUpRequested extends AuthEvent {
   final String email;
   final String password;
