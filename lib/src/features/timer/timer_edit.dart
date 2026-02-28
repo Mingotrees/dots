@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:dots/src/common_widgets/common_widgets.dart';
-import 'package:flutter/rendering.dart';
-import 'package:flutter/services.dart';
 import 'package:gap/gap.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:lucide_icons/lucide_icons.dart';

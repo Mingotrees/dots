@@ -79,7 +79,7 @@ class _PasswordFieldState extends State<PasswordField> {
     final strength = getPasswordStrength(text);
     final color = strengthColor(strength);
 
-    return Container(
+    return SizedBox(
       width: double.infinity,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

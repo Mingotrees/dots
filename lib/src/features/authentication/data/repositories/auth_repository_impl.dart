@@ -1,4 +1,3 @@
-import 'package:dots/src/exceptions/login_exception.dart';
 import 'package:dots/src/features/authentication/domain/entities/user.dart';
 import 'package:dots/src/features/features.dart';
 import '../../domain/repositories/auth_repository.dart';
