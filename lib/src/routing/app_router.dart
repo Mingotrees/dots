@@ -1,12 +1,14 @@
 import 'package:dots/src/features/homepage/home_page.dart';
 import 'package:dots/src/features/timer/timer_on.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:async/async.dart';
 import 'package:dots/src/features/authentication/authentication.dart';
 import 'package:dots/src/features/onboarding/onboarding.dart';
 import 'package:dots/src/utils/go_router_refresh.dart';
 import 'package:dots/src/features/timer/timer.dart';
+import 'package:dots/src/features/timer/bloc/timer_bloc.dart';
 
 class AppRouter {
   final AuthBloc authBloc;
@@ -50,8 +52,12 @@ class AppRouter {
 
     routes: [
       GoRoute(
+        //Currently the timer, change this later to homepage KUNG NAA NA 
         path: '/',
-        builder: (context, state) => const HomePage(),
+        builder: (context, state) => BlocProvider(
+          create: (_) => TimerBloc(),
+          child: const TimerMenu(),
+        ),
       ),
       GoRoute(
         path: '/onboarding',
