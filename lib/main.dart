@@ -5,6 +5,7 @@ import 'package:dots/src/features/onboarding/bloc/onboarding_bloc.dart';
 import 'package:dots/src/features/onboarding/bloc/onboarding_event.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import 'firebase_options.dart';
 import 'package:flutter/rendering.dart';
 import 'package:dots/app.dart';
@@ -25,6 +26,8 @@ void main() async{
     DeviceOrientation.portraitUp,
     DeviceOrientation.portraitDown
   ]);
+
+  await GoogleSignIn.instance.initialize();
 
   final firebaseDatasource = FirebaseAuthDatasource();
   final authRepository = AuthRepositoryImpl(firebaseDatasource);

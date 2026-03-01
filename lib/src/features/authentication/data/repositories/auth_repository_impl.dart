@@ -56,4 +56,25 @@ class AuthRepositoryImpl implements AuthRepository {
   @override
   UserEntity? getCurrentUser() => _dataSource.getCurrentUser();
   
+  @override
+  Future<UserEntity?> signInWithGoogle() {
+    try{
+      return _dataSource.signInWithGoogle();
+    } on firebase_auth.FirebaseAuthException catch (e){
+      throw LoginException.fromCode(e.code);
+    } catch(_){
+      throw const LoginException();
+    }
+  }
+  
+  @override
+  Future<UserEntity?> signInWithFacebook() {
+    try{
+      return _dataSource.signInWithFacebook();
+    } on firebase_auth.FirebaseAuthException catch (e){
+      throw LoginException.fromCode(e.code);
+    } catch(_){
+      throw const LoginException();
+    }
+  }
 }

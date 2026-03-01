@@ -1,3 +1,5 @@
+import 'package:dots/src/features/homepage/home_page.dart';
+import 'package:dots/src/features/timer/timer_on.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -12,7 +14,6 @@ class AppRouter {
   final AuthBloc authBloc;
   final OnboardingBloc onboardingBloc;
 
-
   AppRouter(this.authBloc, this.onboardingBloc);
 
   late final GoRouter router = GoRouter(
@@ -25,24 +26,26 @@ class AppRouter {
       final authState = authBloc.state;
       final isAuthenticated = authState is AuthAuthenticated;
       final isGoingToLogin = state.matchedLocation == '/login';
+      final isGoingToSignup = state.matchedLocation == '/signup'; // Add this
       
       final onboardingState = onboardingBloc.state;
       final isOnboardingComplete = onboardingState is OnboardingComplete;
       final isOnOnboarding = state.matchedLocation == '/onboarding';
 
-      //onboarding
-      if (!isOnboardingComplete  && !isOnOnboarding){
+      //onboarding - redirect to onboarding if not complete
+      if (!isOnboardingComplete && !isOnOnboarding){
         return '/onboarding';
       }
 
-      if (isOnboardingComplete && !isAuthenticated && !isGoingToLogin){
+      // If onboarding complete but not authenticated, allow login and signup pages
+      if (isOnboardingComplete && !isAuthenticated && !isGoingToLogin && !isGoingToSignup){
         return '/login';
       }
 
-      if (isAuthenticated && (isGoingToLogin || isOnOnboarding)){
+      // If authenticated, redirect to home from login/signup/onboarding
+      if (isAuthenticated && (isGoingToLogin || isGoingToSignup || isOnOnboarding)){
         return '/';
       }
-    
 
       return null;
     },
@@ -64,10 +67,9 @@ class AppRouter {
         path: '/login',
         builder: (context, state) => const LoginPage(), 
       ),
-
       GoRoute(
         path: '/signup',
-        builder: (context, state) => SignUpPage(), 
+        builder: (context, state) => const SignUpPage(), 
       ),
     ],
 
