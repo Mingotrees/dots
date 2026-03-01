@@ -73,10 +73,10 @@ class Header extends StatelessWidget {
   final double topPadding;
   final double bottomPadding;
 
-const Header({ 
-  super.key,
-  this.topPadding = 0,
-  this.bottomPadding = 0
+  const Header({ 
+    super.key,
+    this.topPadding = 0,
+    this.bottomPadding = 0
   });
 
   @override
