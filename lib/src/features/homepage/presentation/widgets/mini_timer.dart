@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 class MiniTimer extends StatefulWidget {
-  const MiniTimer({ Key? key }) : super(key: key);
+  const MiniTimer({ super.key });
 
   @override
   _MiniTimerState createState() => _MiniTimerState();

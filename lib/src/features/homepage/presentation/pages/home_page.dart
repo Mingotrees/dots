@@ -3,7 +3,7 @@ import 'package:dots/src/common_widgets/common_widgets.dart';
 import 'package:dots/src/features/homepage/homepage.dart';
 
 class HomePage extends StatelessWidget {
-const HomePage({ Key? key }) : super(key: key);
+const HomePage({ super.key });
 
   @override
   Widget build(BuildContext context){
@@ -13,7 +13,7 @@ const HomePage({ Key? key }) : super(key: key);
         child: SafeArea(
           child: Container(
             width: double.infinity,
-            padding: EdgeInsets.fromLTRB(30,0,30,0),
+            padding: EdgeInsets.fromLTRB(30,60,30,0),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               spacing: 20,
@@ -22,11 +22,11 @@ const HomePage({ Key? key }) : super(key: key);
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    Logo(height: 50, width:50),
+                    Logo(height: 70, width:70),
                     NavigationSidebar()
                   ],
                 ),
-                MiniTimerContainer(),
+                // MiniTimerContainer(),
               ]
             ),
           ),
