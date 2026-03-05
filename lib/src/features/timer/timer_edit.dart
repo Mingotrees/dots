@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:dots/src/features/timer/bloc/timer_bloc.dart';
+import 'package:dots/src/features/timer/bloc/timer_event.dart';
 import 'package:dots/src/common_widgets/common_widgets.dart';
-import 'package:flutter/rendering.dart';
-import 'package:flutter/services.dart';
 import 'package:gap/gap.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:lucide_icons/lucide_icons.dart';
@@ -16,6 +17,17 @@ class TimerEdit extends StatefulWidget {
 class _TimerEditState extends State<TimerEdit> {
   String _title = 'Study Sesh';
   Color _dotColor = Colors.green;
+  int _duration = 1500;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    try {
+      _duration = context.read<TimerBloc>().state.duration;
+    } catch (_) {
+      _duration = 1500;
+    }
+  }
 
   void _showEditBottomSheet() {
     final TextEditingController controller = TextEditingController(text: _title);
@@ -35,98 +47,102 @@ class _TimerEditState extends State<TimerEdit> {
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
-      builder: (context) {
-        return DraggableScrollableSheet(
-          expand: false,
-          initialChildSize: 0.36,
-          minChildSize: 0.2,
-          maxChildSize: 0.8,
-          builder: (_, controllerScroll) {
-            return Container(
-              padding: EdgeInsets.fromLTRB(16, 12, 16, MediaQuery.of(context).viewInsets.bottom + 20),
-              decoration: BoxDecoration(
-                color: Color.fromRGBO(4, 35, 85, 1),
-                borderRadius: BorderRadius.vertical(top: Radius.circular(40)),
-              ),
-              child: SingleChildScrollView(
-                controller: controllerScroll,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Center(
-                      child: Container(
-                        width: 40,
-                        height: 4,
-                        decoration: BoxDecoration(
-                          color: Colors.white24,
-                          borderRadius: BorderRadius.circular(2),
-                        ),
-                      ),
-                    ),
-                    SizedBox(height: 12),
-                    TextField(
-                      controller: controller,
-                      style: GoogleFonts.inter(color: Colors.white, fontSize: 18),
-                      decoration: InputDecoration(
-                        hintText: 'Timer name',
-                        hintStyle: TextStyle(color: Colors.white38),
-                        filled: true,
-                        fillColor: Colors.white10,
-                        border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
-                        contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 12),
-                      ),
-                    ),
-                    SizedBox(height: 16),
-                    Text('Choose color', style: GoogleFonts.inter(color: Colors.white, fontSize: 14)),
-                    SizedBox(height: 10),
-                    Wrap(
-                      spacing: 10,
-                      runSpacing: 10,
-                      children: colors.map((c) {
-                        final isSelected = c == tempColor;
-                        return GestureDetector(
-                          onTap: () {
-                            setState(() {
-                              tempColor = c;
-                            });
-                          },
+      builder: (sheetContext) {
+        return StatefulBuilder(
+          builder: (_, setSheetState) {
+            return DraggableScrollableSheet(
+              expand: false,
+              initialChildSize: 0.36,
+              minChildSize: 0.2,
+              maxChildSize: 0.8,
+              builder: (_, controllerScroll) {
+                return Container(
+                  padding: EdgeInsets.fromLTRB(16, 12, 16, MediaQuery.of(sheetContext).viewInsets.bottom + 20),
+                  decoration: BoxDecoration(
+                    color: Color.fromRGBO(4, 35, 85, 1),
+                    borderRadius: BorderRadius.vertical(top: Radius.circular(40)),
+                  ),
+                  child: SingleChildScrollView(
+                    controller: controllerScroll,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Center(
                           child: Container(
                             width: 40,
-                            height: 40,
+                            height: 4,
                             decoration: BoxDecoration(
-                              color: c,
-                              shape: BoxShape.circle,
-                              border: isSelected ? Border.all(color: Colors.white, width: 3) : null,
+                              color: Colors.white24,
+                              borderRadius: BorderRadius.circular(2),
                             ),
                           ),
-                        );
-                      }).toList(),
-                    ),
-                    SizedBox(height: 20),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.end,
-                      children: [
-                        TextButton(
-                          onPressed: () => Navigator.of(context).pop(),
-                          child: Text('Cancel', style: TextStyle(color: Colors.white70)),
                         ),
-                        SizedBox(width: 8),
-                        ElevatedButton(
-                          style: ElevatedButton.styleFrom(backgroundColor: Color.fromRGBO(0, 48, 126, 1)),
-                          onPressed: () {
-                            setState(() {
-                              _title = controller.text.trim().isEmpty ? 'Study Sesh' : controller.text.trim();
-                              _dotColor = tempColor;
-                            });
-                            Navigator.of(context).pop();
-                          },
-                          child: Text('Save'),
+                        SizedBox(height: 12),
+                        TextField(
+                          controller: controller,
+                          style: GoogleFonts.inter(color: Colors.white, fontSize: 18),
+                          decoration: InputDecoration(
+                            hintText: 'Timer name',
+                            hintStyle: TextStyle(color: Colors.white38),
+                            filled: true,
+                            fillColor: Colors.white10,
+                            border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
+                            contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+                          ),
+                        ),
+                        SizedBox(height: 16),
+                        Text('Choose color', style: GoogleFonts.inter(color: Colors.white, fontSize: 14)),
+                        SizedBox(height: 10),
+                        Wrap(
+                          spacing: 10,
+                          runSpacing: 10,
+                          children: colors.map((c) {
+                            final isSelected = c == tempColor;
+                            return GestureDetector(
+                              onTap: () {
+                                setSheetState(() {
+                                  tempColor = c;
+                                });
+                              },
+                              child: Container(
+                                width: 40,
+                                height: 40,
+                                decoration: BoxDecoration(
+                                  color: c,
+                                  shape: BoxShape.circle,
+                                  border: isSelected ? Border.all(color: Colors.white, width: 3) : null,
+                                ),
+                              ),
+                            );
+                          }).toList(),
+                        ),
+                        SizedBox(height: 20),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.end,
+                          children: [
+                            TextButton(
+                              onPressed: () => Navigator.of(sheetContext).pop(),
+                              child: Text('Cancel', style: TextStyle(color: Colors.white70)),
+                            ),
+                            SizedBox(width: 8),
+                            ElevatedButton(
+                              style: ElevatedButton.styleFrom(backgroundColor: Color.fromRGBO(0, 48, 126, 1)),
+                              onPressed: () {
+                                setState(() {
+                                  _title = controller.text.trim().isEmpty ? 'Study Sesh' : controller.text.trim();
+                                  _dotColor = tempColor;
+                                });
+                                Navigator.of(sheetContext).pop();
+                              },
+                              child: Text('Save'),
+                            ),
+                          ],
                         ),
                       ],
                     ),
-                  ],
-                ),
-              ),
+                  ),
+                );
+              },
             );
           },
         );
@@ -146,9 +162,23 @@ class _TimerEditState extends State<TimerEdit> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(LucideIcons.chevronUp, color: Colors.white, size: 60),
+                  GestureDetector(
+                    onTap: () {
+                      setState(() {
+                        _duration = (_duration + 60).clamp(0, 99999);
+                      });
+                    },
+                    child: Icon(LucideIcons.chevronUp, color: Colors.white, size: 60),
+                  ),
                   Gap(90),
-                  Icon(LucideIcons.chevronUp, color: Colors.white, size: 60),
+                  GestureDetector(
+                    onTap: () {
+                      setState(() {
+                        _duration = (_duration + 1).clamp(0, 99999);
+                      });
+                    },
+                    child: Icon(LucideIcons.chevronUp, color: Colors.white, size: 60),
+                  ),
                 ],
               ),
               Container(
@@ -161,11 +191,11 @@ class _TimerEditState extends State<TimerEdit> {
                   padding: EdgeInsets.fromLTRB(20, 7, 20, 3),
                   child: Center(
                     child: Text(
-                      '25:00',
+                      '${(_duration ~/ 60).toString().padLeft(2, '0')}:${(_duration % 60).toString().padLeft(2, '0')}',
                       style: GoogleFonts.leagueSpartan(
                         color: Colors.white,
                         fontWeight: FontWeight(700),
-                        fontSize: 105,
+                        fontSize: 95,
                       ),
                     ),
                   ),
@@ -174,9 +204,23 @@ class _TimerEditState extends State<TimerEdit> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(LucideIcons.chevronDown, color: Colors.white, size: 60),
+                  GestureDetector(
+                    onTap: () {
+                      setState(() {
+                        _duration = (_duration - 60).clamp(0, 99999);
+                      });
+                    },
+                    child: Icon(LucideIcons.chevronDown, color: Colors.white, size: 60),
+                  ),
                   Gap(90),
-                  Icon(LucideIcons.chevronDown, color: Colors.white, size: 60),
+                  GestureDetector(
+                    onTap: () {
+                      setState(() {
+                        _duration = (_duration - 1).clamp(0, 99999);
+                      });
+                    },
+                    child: Icon(LucideIcons.chevronDown, color: Colors.white, size: 60),
+                  ),
                 ],
               ),
               Gap(34),
@@ -224,9 +268,18 @@ class _TimerEditState extends State<TimerEdit> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  _button('finish', Color.fromRGBO(0, 48, 126, 1)),
+                  GestureDetector(
+                    onTap: () {
+                      context.read<TimerBloc>().add(TimerDurationChanged(_duration));
+                      Navigator.of(context).pop();
+                    },
+                    child: _button('finish', Color.fromRGBO(0, 48, 126, 1)),
+                  ),
                   Gap(160),
-                  _button('done', Color.fromRGBO(0, 0, 0, 0.5)),
+                  GestureDetector(
+                    onTap: () => Navigator.of(context).pop(),
+                    child: _button('done', Color.fromRGBO(0, 0, 0, 0.5)),
+                  ),
                 ],
               ),
             ],
