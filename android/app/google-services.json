@@ -23,6 +23,14 @@
           }
         },
         {
+          "client_id": "704519205094-9ta77lajhi70cq9m81ns0031fdjkodbf.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.dots",
+            "certificate_hash": "215b857d0e5d2830b9a6146f0f3119a780fd63c2"
+          }
+        },
+        {
           "client_id": "704519205094-ceb54kct8vs50jmmfr7hr95bl66tbcqe.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
