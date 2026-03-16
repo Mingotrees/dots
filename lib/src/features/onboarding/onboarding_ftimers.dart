@@ -30,9 +30,9 @@ class OnboardingFtimers extends StatelessWidget {
               SizedBox(height: 70),
               Column(
                 children: [
-                  _timer('Study', '1hr', Colors.green[600]!),
+                  TimerWidget(text: 'Study', time: '1hr', color:Colors.green[600]!),
                   Gap(10),
-                  _timer('Exercise', '1hr30m', Colors.red[600]!),
+                  TimerWidget(text:'Exercise', time:'1hr30m', color:Colors.red[600]!),
                   Gap(10),
 
                   Container(
@@ -134,49 +134,4 @@ class OnboardingFtimers extends StatelessWidget {
   }
 }
 
-Widget _timer(String text, String time, Color color) {
-  return Container(
-    width: 215,
-    height: 80,
-    padding: EdgeInsets.symmetric(horizontal: 0, vertical: 15),
-    decoration: BoxDecoration(
-      color: Color(0xff000F22),
-      borderRadius: BorderRadius.circular(16),
-    ),
-    child: Padding(
-      padding: EdgeInsets.symmetric(vertical: 10, horizontal: 20),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Container(
-            width: 10,
-            height: 10,
-            decoration: BoxDecoration(
-              color: color,
-              borderRadius: BorderRadius.circular(20),
-            ),
-          ),
-          Gap(5),
-          Text(
-            text,
-            style: GoogleFonts.inter(color: Colors.white, fontSize: 18),
-          ),
-          Gap(5),
-          Text(
-            '|',
-            style: GoogleFonts.inter(color: Colors.white, fontSize: 30),
-          ),
-          Gap(5),
-          Text(
-            time,
-            style: GoogleFonts.leagueSpartan(
-              color: Colors.white,
-              fontSize: 15,
-              fontWeight: FontWeight.w800,
-            ),
-          ),
-        ],
-      ),
-    ),
-  );
-}
+

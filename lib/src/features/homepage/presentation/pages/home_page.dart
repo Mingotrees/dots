@@ -16,7 +16,7 @@ const HomePage({ super.key });
             padding: EdgeInsets.fromLTRB(30,60,30,0),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              spacing: 20,
+              spacing: 40,
               children: [
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -26,7 +26,7 @@ const HomePage({ super.key });
                     NavigationSidebar()
                   ],
                 ),
-                // MiniTimerContainer(),
+                MiniTimerContainer(),
               ]
             ),
           ),

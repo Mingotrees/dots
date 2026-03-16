@@ -55,18 +55,14 @@ class FirebaseAuthDatasource {
   
   Future<UserModel?> signInWithGoogle() async {
     try {
-      // Authenticate with Google
       final GoogleSignInAccount googleUser = await _googleSignIn.authenticate();
 
-      // Get the authentication tokens
       final GoogleSignInAuthentication googleAuth = googleUser.authentication;
 
-      // Create a Firebase credential
       final credential = fb.GoogleAuthProvider.credential(
         idToken: googleAuth.idToken,
       );
 
-      // Sign in to Firebase
       final userCredential = await _auth.signInWithCredential(credential);
       
       final user = userCredential.user;
@@ -80,6 +76,7 @@ class FirebaseAuthDatasource {
       rethrow;
     }
   }
+  
 
   Future<UserModel?> signInWithFacebook() async {
     final result = await _facebookAuth.login();

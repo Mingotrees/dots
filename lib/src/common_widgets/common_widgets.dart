@@ -102,3 +102,75 @@ class Header extends StatelessWidget {
     );
   }
 }
+
+
+class TimerWidget extends StatelessWidget {
+  final String text;
+  final String time;
+  final Color color;
+
+  const TimerWidget({
+    super.key,
+    required this.text,
+    required this.time,
+    required this.color,
+  });
+
+// ...existing code...
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      margin: EdgeInsets.all(5),
+      width: MediaQuery.of(context).size.width * 0.40,
+      height: 75,
+      padding: EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+      decoration: BoxDecoration(
+        color: Color(0xff000F22),
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Row(
+          spacing: 5,
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Container(
+              width: 10,
+              height: 10,
+              decoration: BoxDecoration(
+                color: color,
+                borderRadius: BorderRadius.circular(20),
+              ),
+            ),
+            
+            SizedBox(
+              width: 80,
+              child: Text(
+                text,
+                style: GoogleFonts.inter(color: Colors.white, fontSize: 16),
+                softWrap: true,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+
+            Text(
+              '|',
+              style: GoogleFonts.inter(color: Colors.white, fontSize: 30),
+            ),
+
+            Expanded(
+              child: Text(
+                softWrap: true,
+                time,
+                textAlign: TextAlign.center,
+                style: GoogleFonts.leagueSpartan(
+                  color: Colors.white,
+                  fontSize: 15,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+            ),
+          ],
+        ),
+      );
+  }
+}
