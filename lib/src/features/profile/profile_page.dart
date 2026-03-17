@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:dots/src/common_widgets/common_widgets.dart';
+import 'package:flutter/rendering.dart';
 import 'package:gap/gap.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -10,6 +11,7 @@ class ProfilePage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       body: AppGradientBackground(
+        backgroundType: 2,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -42,70 +44,111 @@ class ProfilePage extends StatelessWidget {
                       children: [
                         Text(
                           '12 followers',
-                          style: GoogleFonts.inter(
-                            color: Colors.white
-                          ),
+                          style: GoogleFonts.inter(color: Colors.white),
                         ),
                         Gap(10),
                         Text(
                           '·',
-                          style: GoogleFonts.inter(
-                            color: Colors.white
-                          )
+                          style: GoogleFonts.inter(color: Colors.white),
                         ),
                         Gap(10),
                         Text(
                           '3 following',
-                          style: GoogleFonts.inter(
-                            color: Colors.white
-                          )
+                          style: GoogleFonts.inter(color: Colors.white),
                         ),
-
                       ],
-                    )
+                    ),
                   ],
                 ),
               ],
             ),
             Gap(31),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text(
-                  'Activies',
-                  style: GoogleFonts.inter(
-                    color: Color.fromRGBO(255, 255, 255, 0.5),
-                    fontSize: 16,
-                  ),
-                ),
-                Gap(15),
-                Container(
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 40),
+              child: Container(
                 decoration: BoxDecoration(
                   border: Border(
                     bottom: BorderSide(
-                      color: Colors.white,
-                      width: 2.0,
+                      color: Color.fromRGBO(255, 255, 255, 0.5),
+                      width: 2,
                     ),
                   ),
                 ),
-                child: Text(
-                  'Statistics',
-                  style: GoogleFonts.inter(
-                    color: Colors.white,
-                    fontSize: 16,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Activies',
+                      style: GoogleFonts.inter(
+                        color: Color.fromRGBO(255, 255, 255, 0.5),
+                        fontSize: 14,
+                      ),
+                    ),
+                    Gap(15),
+                    Container(
+                      height: 27,
+                      decoration: BoxDecoration(
+                        border: Border(
+                          bottom: BorderSide(color: Colors.white, width: 2.0),
+                        ),
+                      ),
+                      child: Text(
+                        'Statistics',
+                        style: GoogleFonts.inter(
+                          color: Colors.white,
+                          fontSize: 14,
+                        ),
+                      ),
+                    ),
+                    Gap(15),
+                    Text(
+                      'Friends',
+                      style: GoogleFonts.inter(
+                        color: Color.fromRGBO(255, 255, 255, 0.5),
+                        fontSize: 14,
+                      ),
+                    ),
+                    Gap(50),
+                  ],
+                ),
+              ),
+            ),
+            Gap(15),
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 40),
+              child: Column(
+                children: [
+                  Text(
+                    'Summary',
+                    style: GoogleFonts.leagueSpartan(
+                      color: Colors.white,
+                      fontWeight: FontWeight(800),
+                      fontSize: 30,
+                    ),
                   ),
-                ),
-                ),
-                Gap(15),
-                Text(
-                  'Friends',
-                  style: GoogleFonts.inter(
-                    color: Color.fromRGBO(255, 255, 255, 0.5),
-                    fontSize: 16,
+                  GridView.count(
+                    crossAxisCount: 2,
+                    crossAxisSpacing: 10,
+                    mainAxisSpacing: 10,
+                    children: [
+                      Container(
+                        height: 20,
+                        width: 45,
+                        decoration: BoxDecoration(
+                          color: Color.fromRGBO(0, 0, 0, 0.5),
+                        ),
+                        child: Row(children: [
+                          Text('data',
+                          style: GoogleFonts.inter(
+                            color: Colors.white,
+                            
+                          ),)
+                        ],),
+                      ),
+                    ],
                   ),
-                ),
-                Gap(50),
-              ],
+                ],
+              ),
             ),
           ],
         ),

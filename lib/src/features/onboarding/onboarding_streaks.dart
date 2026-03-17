@@ -38,7 +38,7 @@ class OnboardingStreaks extends StatelessWidget {
                   child: GridView.count(
                   crossAxisCount: 7,
                   crossAxisSpacing: 3,
-                  mainAxisSpacing: 3, // Added this so vertical gaps match horizontal gaps
+                  mainAxisSpacing: 3, 
                   padding: const EdgeInsets.all(10),
                   children: [
                     // ROW 1: Headers
@@ -50,7 +50,7 @@ class OnboardingStreaks extends StatelessWidget {
                     _box(0.8), _box(0.6), _box(0.4), _box(0.8), _empty(), _empty(), _empty(),
                     // ROW 4
                     _box(0.4), _box(0.8), _box(0.8), _box(0.8), _empty(), _empty(), _empty(),
-                    // ROW 5 (Notice column 4 stops having boxes here in the image)
+                    // ROW 5 
                     _box(0.6), _box(0.4), _box(0.8), _empty(),  _empty(), _empty(), _empty(),
                     // ROW 6
                     _box(1.0), _box(0.8), _box(0.4), _empty(),  _empty(), _empty(), _empty(),
