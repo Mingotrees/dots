@@ -67,6 +67,8 @@ class DefaultFirebaseOptions {
     projectId: 'dots-c8e81',
     databaseURL: 'https://dots-c8e81-default-rtdb.asia-southeast1.firebasedatabase.app',
     storageBucket: 'dots-c8e81.firebasestorage.app',
+    androidClientId: '704519205094-16rbtrhhkpj36cr6dv8h7f446ua0apqe.apps.googleusercontent.com',
+    iosClientId: '704519205094-tnk3vof5nu05rrofdhl3f781pk6u0uv4.apps.googleusercontent.com',
     iosBundleId: 'com.example.dots',
   );
 
@@ -77,6 +79,8 @@ class DefaultFirebaseOptions {
     projectId: 'dots-c8e81',
     databaseURL: 'https://dots-c8e81-default-rtdb.asia-southeast1.firebasedatabase.app',
     storageBucket: 'dots-c8e81.firebasestorage.app',
+    androidClientId: '704519205094-16rbtrhhkpj36cr6dv8h7f446ua0apqe.apps.googleusercontent.com',
+    iosClientId: '704519205094-tnk3vof5nu05rrofdhl3f781pk6u0uv4.apps.googleusercontent.com',
     iosBundleId: 'com.example.dots',
   );
 
