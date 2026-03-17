@@ -7,11 +7,29 @@ class GetStreakSummary {
 
   const GetStreakSummary(this._repository);
 
-  Future<StreakSummary> call({int days = 28}) async {
-    final recentDays = await _repository.getRecentDays(days: days);
+  Future<StreakSummary> call({DateTime? now}) async {
+    final today = now ?? DateTime.now();
 
-    // Current streak: count consecutive active days backwards from today
-    final sorted = [...recentDays]..sort((a, b) => b.date.compareTo(a.date));
+    final daysSoFar = today.day;
+    final daysInMonth = DateTime(today.year, today.month + 1, 0).day;
+
+    // Data for 1st..today
+    final monthToDateDays = await _repository.getRecentDays(days: daysSoFar);
+
+    // Add today+1..end-of-month as empty placeholders
+    final futureDays = List.generate(daysInMonth - daysSoFar, (i) {
+      final date = DateTime(today.year, today.month, daysSoFar + i + 1);
+      return StreakDay(
+        date: date,
+        totalFocusMinutes: 0,
+        minutesByCategory: const {},
+      );
+    });
+
+    final fullMonthDays = [...monthToDateDays, ...futureDays];
+
+    // Streak must ignore future placeholders
+    final sorted = [...monthToDateDays]..sort((a, b) => b.date.compareTo(a.date));
     int streak = 0;
     for (final day in sorted) {
       if (day.isActive) {
@@ -21,12 +39,11 @@ class GetStreakSummary {
       }
     }
 
-    // Total minutes & per-category totals
     int totalMinutes = 0;
     final Map<TimerCategory, int> categoryTotals = {
       for (final c in TimerCategory.values) c: 0
     };
-    for (final day in recentDays) {
+    for (final day in monthToDateDays) {
       totalMinutes += day.totalFocusMinutes;
       day.minutesByCategory.forEach((cat, mins) {
         categoryTotals[cat] = (categoryTotals[cat] ?? 0) + mins;
@@ -34,7 +51,7 @@ class GetStreakSummary {
     }
 
     return StreakSummary(
-      days: recentDays,
+      days: fullMonthDays,
       currentStreak: streak,
       totalFocusMinutes: totalMinutes,
       totalByCategory: categoryTotals,

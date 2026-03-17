@@ -12,20 +12,21 @@ import '../bloc/home_page_state.dart';
 // THEME CONSTANTS
 // ─────────────────────────────────────────────
 
-const _bg          = Color(0xFF0B1622);
-const _cellEmpty   = Color(0xFF162030);
+const _bg = Color(0xFF0B1622);
+const _cellEmpty = Color(0xFF162030);
 const _textPrimary = Colors.white;
-const _textMuted   = Color(0xFF607A92);
-const _accent      = Color(0xFF7EC8E3);
+const _textMuted = Color(0xFF607A92);
+const _accent = Color(0xFF7EC8E3);
 
 const _categoryColors = <TimerCategory, Color>{
-  TimerCategory.deepWork:    Color(0xFF7EC8E3),
+  TimerCategory.deepWork: Color(0xFF7EC8E3),
   TimerCategory.shallowWork: Color(0xFFFFC107),
-  TimerCategory.breakTime:   Color(0xFF4CAF50),
-  TimerCategory.exercise:    Color(0xFFEF5350),
+  TimerCategory.breakTime: Color(0xFF4CAF50),
+  TimerCategory.exercise: Color(0xFFEF5350),
 };
 
-Color _cellColor(double intensity) => Color.lerp(_cellEmpty, _accent, intensity)!;
+Color _cellColor(double intensity) =>
+    Color.lerp(_cellEmpty, _accent, intensity)!;
 
 // ─────────────────────────────────────────────
 // ENTRY POINT
@@ -101,10 +102,7 @@ class _StreakContent extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         Expanded(
-          child: _StreakGrid(
-            days: summary.days,
-            today: today,
-          ),
+          child: _StreakGrid(days: summary.days, today: today),
         ),
         const SizedBox(width: 16),
         _InfoPanel(summary: summary, today: today),
@@ -141,7 +139,7 @@ class _StreakGridState extends State<_StreakGrid>
     );
     _anims = List.generate(widget.days.length, (i) {
       final start = (i / widget.days.length) * 0.55;
-      final end   = (start + 0.45).clamp(0.0, 1.0);
+      final end = (start + 0.45).clamp(0.0, 1.0);
       return CurvedAnimation(
         parent: _ctrl,
         curve: Interval(start, end, curve: Curves.easeOut),
@@ -161,42 +159,57 @@ class _StreakGridState extends State<_StreakGrid>
 
   @override
   Widget build(BuildContext context) {
-    final firstDay   = widget.days.isNotEmpty ? widget.days.first.date : widget.today;
-    final padCells   = firstDay.weekday % 7;
+    const columns = 7;
+    const spacing = 5.0;
+
+    final firstDay = widget.days.isNotEmpty
+        ? widget.days.first.date
+        : widget.today;
+    final padCells = firstDay.weekday % 7;
     final totalCells = padCells + widget.days.length;
-    final rows       = (totalCells / 7).ceil();
+    final rows = (totalCells / columns).ceil();
 
-    return SizedBox(
-      height: rows * 22.0 + (rows - 1) * 5.0,
-      child: GridView.builder(
-        physics: const NeverScrollableScrollPhysics(),
-        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: 7,
-          crossAxisSpacing: 5,
-          mainAxisSpacing: 5,
-        ),
-        itemCount: totalCells,
-        itemBuilder: (context, index) {
-          if (index < padCells) return const SizedBox.shrink();
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final totalSpacing = spacing * (columns - 1);
+        final cellSize = ((constraints.maxWidth - totalSpacing) / columns)
+            .clamp(0.0, double.infinity)
+            .toDouble();
+        final gridHeight = (rows * cellSize) + ((rows - 1) * spacing);
 
-          final dayIndex = index - padCells;
-          final day      = widget.days[dayIndex];
-          final isToday  = _isSameDay(day.date, widget.today);
-          final anim     = _anims[dayIndex];
-
-          return AnimatedBuilder(
-            animation: anim,
-            builder: (_, child) => Opacity(
-              opacity: anim.value,
-              child: Transform.scale(
-                scale: 0.5 + 0.5 * anim.value,
-                child: child,
-              ),
+        return SizedBox(
+          height: gridHeight,
+          child: GridView.builder(
+            physics: const NeverScrollableScrollPhysics(),
+            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 7,
+              crossAxisSpacing: 5,
+              mainAxisSpacing: 5,
             ),
-            child: _StreakCell(day: day, isToday: isToday),
-          );
-        },
-      ),
+            itemCount: totalCells,
+            itemBuilder: (context, index) {
+              if (index < padCells) return const SizedBox.shrink();
+
+              final dayIndex = index - padCells;
+              final day = widget.days[dayIndex];
+              final isToday = _isSameDay(day.date, widget.today);
+              final anim = _anims[dayIndex];
+
+              return AnimatedBuilder(
+                animation: anim,
+                builder: (_, child) => Opacity(
+                  opacity: anim.value,
+                  child: Transform.scale(
+                    scale: 0.5 + 0.5 * anim.value,
+                    child: child,
+                  ),
+                ),
+                child: _StreakCell(day: day, isToday: isToday),
+              );
+            },
+          ),
+        );
+      },
     );
   }
 }
@@ -223,7 +236,7 @@ class _StreakCellState extends State<_StreakCell> {
 
     return MouseRegion(
       onEnter: (_) => setState(() => _hovered = true),
-      onExit:  (_) => setState(() => _hovered = false),
+      onExit: (_) => setState(() => _hovered = false),
       child: Tooltip(
         message: widget.day.isActive
             ? '${widget.day.formattedDuration} focused'
@@ -258,8 +271,19 @@ class _InfoPanel extends StatelessWidget {
   const _InfoPanel({required this.summary, required this.today});
 
   static const _months = [
-    '', 'JAN','FEB','MAR','APR','MAY','JUN',
-    'JUL','AUG','SEP','OCT','NOV','DEC'
+    '',
+    'JAN',
+    'FEB',
+    'MAR',
+    'APR',
+    'MAY',
+    'JUN',
+    'JUL',
+    'AUG',
+    'SEP',
+    'OCT',
+    'NOV',
+    'DEC',
   ];
 
   @override

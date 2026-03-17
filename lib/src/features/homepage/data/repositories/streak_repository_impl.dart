@@ -10,7 +10,7 @@ class StreakRepositoryImpl implements StreakRepository {
   // StreakRepositoryImpl(this._local);
 
   @override
-  Future<List<StreakDay>> getRecentDays({int days = 28}) async {
+  Future<List<StreakDay>> getRecentDays({required int days}) async {
     // ── Replace with real datasource call ────────────────────────────
     // final records = await _local.fetchSessions(from: DateTime.now().subtract(Duration(days: days)));
     // return records.map(_toEntity).toList();
@@ -19,7 +19,7 @@ class StreakRepositoryImpl implements StreakRepository {
     // Stub data for UI development
     final now = DateTime.now();
     final rawMinutes = [
-      120, 0, 90, 45, 0, 200, 150,
+      120, 120, 90, 45, 0, 200, 150,
       60,  0, 0,  80, 180, 30, 110,
       0, 240, 95,  0,  70, 130, 20,
       160, 0,  0,  50, 210, 90, 180,
