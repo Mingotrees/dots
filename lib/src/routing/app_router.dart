@@ -1,14 +1,11 @@
 
 import 'package:dots/src/features/homepage/presentation/pages/home_page.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:async/async.dart';
 import 'package:dots/src/features/authentication/authentication.dart';
 import 'package:dots/src/features/onboarding/onboarding.dart';
 import 'package:dots/src/utils/go_router_refresh.dart';
-import 'package:dots/src/features/timer/timer.dart';
-import 'package:dots/src/features/timer/bloc/timer_bloc.dart';
 
 class AppRouter {
   final AuthBloc authBloc;
@@ -22,31 +19,31 @@ class AppRouter {
     ),
 
     // redirect: (context, state){
-      // //auth 
+      // auth 
       // final authState = authBloc.state;
       // final isAuthenticated = authState is AuthAuthenticated;
       // final isGoingToLogin = state.matchedLocation == '/login';
       // final isGoingToSignup = state.matchedLocation == '/signup'; // Add this
-      
+      // 
       // final onboardingState = onboardingBloc.state;
       // final isOnboardingComplete = onboardingState is OnboardingComplete;
       // final isOnOnboarding = state.matchedLocation == '/onboarding';
-
-      // //onboarding - redirect to onboarding if not complete
+// 
+      // onboarding - redirect to onboarding if not complete
       // if (!isOnboardingComplete && !isOnOnboarding){
-      //   return '/onboarding';
+        // return '/onboarding';
       // }
-
-      // // If onboarding complete but not authenticated, allow login and signup pages
-      // if (isOnboardingComplete && !isAuthenticated && !isGoingToLogin && !isGoingToSignup){
-      //   return '/login';
+// 
+      // If onboarding complete but not authenticated, allow login and signup pages
+      // if (isOnboardingComplete && !isAuthenticated && !isGoingToLogin && !isGoingToSignup){r
+        // return '/login';
       // }
-
-      // // If authenticated, redirect to home from login/signup/onboarding
+// 
+      // If authenticated, redirect to home from login/signup/onboarding
       // if (isAuthenticated && (isGoingToLogin || isGoingToSignup || isOnOnboarding)){
-      //   return '/';
+        // return '/';
       // }
-
+// 
       // return null;
     // },
 
@@ -54,10 +51,11 @@ class AppRouter {
       GoRoute(
         //Currently the timer, change this later to homepage KUNG NAA NA 
         path: '/',
-        builder: (context, state) => BlocProvider(
-          create: (_) => TimerBloc(),
-          child: const TimerMenu(),
-        ),
+        builder: (context, state) => HomePage(), 
+        // BlocProvider(
+        //   create: (_) => TimerBloc(),
+        //   child: const TimerMenu(),
+        // ),
       ),
       GoRoute(
         path: '/onboarding',

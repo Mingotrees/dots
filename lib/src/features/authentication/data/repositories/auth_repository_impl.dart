@@ -57,9 +57,9 @@ class AuthRepositoryImpl implements AuthRepository {
   UserEntity? getCurrentUser() => _dataSource.getCurrentUser();
   
   @override
-  Future<UserEntity?> signInWithGoogle() {
+  Future<UserEntity?> signInWithGoogle() async {
     try{
-      return _dataSource.signInWithGoogle();
+      return await _dataSource.signInWithGoogle();
     } on firebase_auth.FirebaseAuthException catch (e){
       throw LoginException.fromCode(e.code);
     } catch(_){
@@ -68,9 +68,9 @@ class AuthRepositoryImpl implements AuthRepository {
   }
   
   @override
-  Future<UserEntity?> signInWithFacebook() {
+  Future<UserEntity?> signInWithFacebook() async {
     try{
-      return _dataSource.signInWithFacebook();
+      return await _dataSource.signInWithFacebook();
     } on firebase_auth.FirebaseAuthException catch (e){
       throw LoginException.fromCode(e.code);
     } catch(_){
