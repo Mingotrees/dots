@@ -12,7 +12,7 @@ import '../bloc/home_page_state.dart';
 // THEME CONSTANTS
 // ─────────────────────────────────────────────
 
-const _bg = Color(0xFF0B1622);
+const _bg = Color(0xff000F22);
 const _cellEmpty = Color(0xFF162030);
 const _textPrimary = Colors.white;
 const _textMuted = Color(0xFF607A92);
@@ -245,13 +245,13 @@ class _StreakCellState extends State<_StreakCell> {
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 160),
           decoration: BoxDecoration(
-            color: _hovered ? color.withOpacity(0.75) : color,
+            color: _hovered ? color.withValues(alpha: 0.75) : color,
             borderRadius: BorderRadius.circular(5),
             border: widget.isToday
                 ? Border.all(color: _accent, width: 1.5)
                 : null,
             boxShadow: _hovered && widget.day.isActive
-                ? [BoxShadow(color: color.withOpacity(0.45), blurRadius: 6)]
+                ? [BoxShadow(color: color.withValues(alpha: 0.45), blurRadius: 6)]
                 : null,
           ),
         ),

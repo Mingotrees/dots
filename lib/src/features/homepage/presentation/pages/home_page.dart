@@ -19,42 +19,30 @@ class HomePage extends StatelessWidget {
         body: AppGradientBackground(
           backgroundType: 1,
           child: SafeArea(
-            child: Stack(
+            child: ListView(
+              padding: const EdgeInsets.fromLTRB(30, 10, 30, 110),
               children: [
-                Padding(
-                  // Add extra bottom padding so content doesn't get covered by navbar
-                  padding: const EdgeInsets.fromLTRB(30, 60, 30, 110),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    spacing: 40,
-                    children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        children: [
-                          Logo(height: 70, width: 70),
-                          NavigationSidebar(),
-                        ],
-                                   const SizedBox(height: 28),
-                      const MiniTimerContainer(),
-
-                      const SizedBox(height: 28),
-                      Center(child: StreakCounter(days: 67)),
-                      Center(
-                        child: SvgPicture.asset(
-                          'assets/icons/planet_angry.svg',
-                          width: 220,
-                          height: 220,
-                          fit: BoxFit.contain,
-                        ),
-                      ),
-                      const Expanded(child: StreakPanel()), 
-                        ),
-                      MiniTimerContainer(),
-                      StreakPanel(),
-                    ],
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Logo(height: 70, width: 70),
+                  ],
+                ),
+                const SizedBox(height: 28),
+                const MiniTimerContainer(),
+                const SizedBox(height: 28),
+                Center(child: StreakCounter(days: 67)),
+                Center(
+                  child: SvgPicture.asset(
+                    'assets/icons/planet_angry.svg',
+                    width: 220,
+                    height: 220,
+                    fit: BoxFit.contain,
                   ),
                 ),
+                const SizedBox(height: 28),
+                const StreakPanel(),
               ],
             ),
           ),
