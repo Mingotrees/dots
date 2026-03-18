@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:dots/src/common_widgets/common_widgets.dart';
+import 'package:flutter/services.dart';
 import 'package:gap/gap.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -62,7 +63,7 @@ class ProfilePage extends StatelessWidget {
                 ),
               ],
             ),
-            Gap(31),
+            Gap(28),
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 40),
               child: Container(
@@ -127,6 +128,7 @@ class ProfilePage extends StatelessWidget {
                       fontSize: 30,
                     ),
                   ),
+                  Gap(10),
                   GridView.count(
                     padding: EdgeInsets.all(0),
                     shrinkWrap: true,
@@ -136,29 +138,108 @@ class ProfilePage extends StatelessWidget {
                     mainAxisSpacing: 10,
                     childAspectRatio: 2.2,
                     children: [
-                      Container(
-                        padding: EdgeInsets.symmetric(horizontal: 10),
-                        decoration: BoxDecoration(
-                          color: Color.fromRGBO(0, 0, 0, 0.5),
-                          borderRadius: BorderRadius.circular(14)
-                        ),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          children: [
-                            SvgPicture.asset(
-                            'assets/profile/planet-streak-summary.svg',
-                            height: 20,
-                           
-                            ),
-                            Text(
-                              'data',
-                              style: GoogleFonts.inter(
-                                color: Colors.white,
-                              ),
-                            ),
-                          ],
+                      _summary_modal(
+                        "65",
+                        "day streak",
+                        "assets/profile/planet-streak-summary.svg",
+                      ),
+                      _summary_modal(
+                        "Exercise",
+                        "most used timer",
+                        "assets/profile/planet-streak-summary.svg",
+                      ),
+                      _summary_modal(
+                        "42 Hours",
+                        "total time",
+                        "assets/profile/planet-streak-summary.svg",
+                      ),
+                      _summary_modal(
+                        "32",
+                        "total sessions",
+                        "assets/profile/planet-streak-summary.svg",
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+
+            Gap(20),
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 39),
+              child: Flex(
+                direction: Axis.horizontal,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    'Monthly',
+                    style: GoogleFonts.leagueSpartan(
+                      color: Colors.white,
+                      fontSize: 27,
+                      fontWeight: FontWeight(700),
+                    ),
+                  ),
+                  Row(
+                    spacing: 10,
+                    children: [
+                      Text(
+                        'all time',
+                        style: GoogleFonts.leagueSpartan(
+                          color: Color.fromRGBO(255, 255, 255, 0.5),
+                          fontSize: 15,
                         ),
                       ),
+                      Text(
+                        'yearly',
+                        style: GoogleFonts.leagueSpartan(
+                          color: Color.fromRGBO(255, 255, 255, 0.5),
+                          fontSize: 15,
+                        ),
+                      ),
+                      Text(
+                        'monthly',
+                        style: GoogleFonts.leagueSpartan(
+                          color: Colors.white,
+                          fontSize: 15,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 45),
+              child: Column(
+                spacing: 10,
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        'Timers',
+                        style: GoogleFonts.inter(
+                          color: Colors.white,
+                          fontSize: 20,
+                        ),
+                      ),
+                      Text(
+                        '32 sessions',
+                        style: GoogleFonts.inter(
+                          color: Colors.white,
+                          fontSize: 15,
+                          fontWeight: FontWeight(300),
+                        ),
+                      ),
+                    ],
+                  ),
+                  Column(
+                    spacing: 10,
+                    children: [
+                      _stat_row(Colors.green, 'Exercise', '10 sessions'),
+                      _stat_row(Colors.red, 'Study Sesh', '4 sessions'),
+                      _stat_row(Colors.yellow, 'Meditate', '3 sessions'),
                     ],
                   ),
                 ],
@@ -170,3 +251,75 @@ class ProfilePage extends StatelessWidget {
     );
   }
 }
+
+Widget _summary_modal(String data, String helper, String path) {
+  return Container(
+    padding: EdgeInsets.symmetric(horizontal: 10),
+    decoration: BoxDecoration(
+      color: Color.fromRGBO(0, 0, 0, 0.5),
+      borderRadius: BorderRadius.circular(14),
+    ),
+    child: Row(
+      mainAxisAlignment: MainAxisAlignment.start,
+      children: [
+        SvgPicture.asset(path, height: 28),
+        Gap(10),
+        Padding(
+          padding: EdgeInsets.symmetric(vertical: 17),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text(
+                data,
+                style: GoogleFonts.inter(
+                  color: Colors.white,
+                  fontSize: 18,
+                  fontWeight: FontWeight(700),
+                  height: 1,
+                ),
+              ),
+              Text(
+                helper,
+                style: GoogleFonts.inter(
+                  color: Color.fromRGBO(255, 255, 255, 0.5),
+                  fontSize: 10,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    ),
+  );
+}
+
+Widget _stat_row(Color color, String name, String data) {
+  return Padding(
+    padding: EdgeInsets.symmetric(horizontal: 10),
+    child: Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Flex(
+          spacing: 8,
+          direction: Axis.horizontal,
+          children: [
+            SvgPicture.asset(
+              'assets/profile/sphere.svg',
+              colorFilter: ColorFilter.mode(color, BlendMode.srcIn),
+            ),
+            Text(
+              name,
+              style: GoogleFonts.leagueSpartan(
+                color: Colors.white,
+                fontSize: 18,
+              ),
+            ),
+          ],
+        ),
+        Text(data, style: GoogleFonts.inter(color: Colors.white, fontSize: 14)),
+      ],
+    ),
+  );
+}
+
