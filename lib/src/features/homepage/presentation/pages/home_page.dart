@@ -18,25 +18,29 @@ const HomePage({ super.key });
         body: AppGradientBackground(
           backgroundType: 1,
           child: SafeArea(
-            child: Container(
-              width: double.infinity,
-              padding: EdgeInsets.fromLTRB(30,60,30,0),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                spacing: 40,
-                children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    crossAxisAlignment: CrossAxisAlignment.center,
+            child: Stack(
+              children: [
+                Padding(
+                  // Add extra bottom padding so content doesn't get covered by navbar
+                  padding: const EdgeInsets.fromLTRB(30, 60, 30, 110),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    spacing: 40,
                     children: [
-                      Logo(height: 70, width:70),
-                      NavigationSidebar()
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          Logo(height: 70, width: 70),
+                          NavigationSidebar(),
+                        ],
+                      ),
+                      MiniTimerContainer(),
+                      StreakPanel(),
                     ],
                   ),
-                  MiniTimerContainer(),
-                  StreakPanel(),
-                ]
-              ),
+                ),
+              ],
             ),
           ),
         ),
