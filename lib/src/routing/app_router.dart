@@ -6,6 +6,7 @@ import 'package:async/async.dart';
 import 'package:dots/src/features/authentication/authentication.dart';
 import 'package:dots/src/features/onboarding/onboarding.dart';
 import 'package:dots/src/utils/go_router_refresh.dart';
+import 'package:dots/src/common_widgets/common_widgets.dart';
 
 class AppRouter {
   final AuthBloc authBloc;
@@ -48,26 +49,53 @@ class AppRouter {
     // },
 
     routes: [
-      GoRoute(
-        //Currently the timer, change this later to homepage KUNG NAA NA 
-        path: '/',
-        builder: (context, state) => HomePage(), 
-        // BlocProvider(
-        //   create: (_) => TimerBloc(),
-        //   child: const TimerMenu(),
-        // ),
+      ShellRoute(
+        builder: (context, state, child) {
+          return Stack(
+            children: [
+              Positioned.fill(child: child),
+              const SafeArea(
+                child: Align(
+                  alignment: Alignment.bottomCenter,
+                  child: Padding(
+                    padding: EdgeInsets.fromLTRB(30, 0, 30, 16),
+                    child: Navbar(),
+                  ),
+                ),
+              ),
+            ],
+          );
+        },
+        routes: [
+          GoRoute(
+            path: '/',
+            builder: (context, state) => const HomePage(),
+          ),
+          GoRoute(
+            path: '/calendar',
+            builder: (context, state) => const HomePage(), // replace later
+          ),
+          GoRoute(
+            path: '/socials',
+            builder: (context, state) => const HomePage(), // replace later
+          ),
+          GoRoute(
+            path: '/profile',
+            builder: (context, state) => const HomePage(), // replace later
+          ),
+        ],
       ),
       GoRoute(
         path: '/onboarding',
-        builder: (context, state) => const OnboardingFlow() 
+        builder: (context, state) => const OnboardingFlow(),
       ),
       GoRoute(
         path: '/login',
-        builder: (context, state) => const LoginPage(), 
+        builder: (context, state) => const LoginPage(),
       ),
       GoRoute(
         path: '/signup',
-        builder: (context, state) => const SignUpPage(), 
+        builder: (context, state) => const SignUpPage(),
       ),
     ],
 
