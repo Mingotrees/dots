@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:dots/src/common_widgets/common_widgets.dart';
-import 'package:flutter/rendering.dart';
 import 'package:gap/gap.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class ProfilePage extends StatelessWidget {
@@ -117,6 +117,7 @@ class ProfilePage extends StatelessWidget {
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 40),
               child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
                     'Summary',
@@ -127,23 +128,36 @@ class ProfilePage extends StatelessWidget {
                     ),
                   ),
                   GridView.count(
+                    padding: EdgeInsets.all(0),
+                    shrinkWrap: true,
+                    physics: NeverScrollableScrollPhysics(),
                     crossAxisCount: 2,
                     crossAxisSpacing: 10,
                     mainAxisSpacing: 10,
+                    childAspectRatio: 2.2,
                     children: [
                       Container(
-                        height: 20,
-                        width: 45,
+                        padding: EdgeInsets.symmetric(horizontal: 10),
                         decoration: BoxDecoration(
                           color: Color.fromRGBO(0, 0, 0, 0.5),
+                          borderRadius: BorderRadius.circular(14)
                         ),
-                        child: Row(children: [
-                          Text('data',
-                          style: GoogleFonts.inter(
-                            color: Colors.white,
-                            
-                          ),)
-                        ],),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          children: [
+                            SvgPicture.asset(
+                            'assets/profile/planet-streak-summary.svg',
+                            height: 20,
+                           
+                            ),
+                            Text(
+                              'data',
+                              style: GoogleFonts.inter(
+                                color: Colors.white,
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
                     ],
                   ),
