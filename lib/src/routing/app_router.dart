@@ -1,4 +1,5 @@
 
+import 'package:dots/src/features/calendar/presentation/pages/calendar_page.dart';
 import 'package:dots/src/features/homepage/presentation/pages/home_page.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -73,7 +74,7 @@ class AppRouter {
           ),
           GoRoute(
             path: '/calendar',
-            builder: (context, state) => const HomePage(), // replace later
+            builder: (context, state) => const CalendarPage(), // replace later
           ),
           GoRoute(
             path: '/socials',

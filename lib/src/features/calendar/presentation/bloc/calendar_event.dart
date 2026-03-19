@@ -1,0 +1,43 @@
+import 'package:equatable/equatable.dart';
+
+abstract class CalendarEvent extends Equatable {
+  const CalendarEvent();
+
+  @override
+  List<Object?> get props => [];
+}
+
+class CalendarMonthLoadRequested extends CalendarEvent {
+  final DateTime displayedMonth;
+  final DateTime? selectedDate;
+
+  const CalendarMonthLoadRequested({
+    required this.displayedMonth,
+    this.selectedDate,
+  });
+
+  @override
+  List<Object?> get props => [displayedMonth, selectedDate];
+}
+
+class CalendarDateSelected extends CalendarEvent {
+  final DateTime date;
+
+  const CalendarDateSelected({required this.date});
+
+  @override
+  List<Object?> get props => [date];
+}
+
+class CalendarTaskCompletionToggled extends CalendarEvent {
+  final String taskId;
+  final bool isCompleted;
+
+  const CalendarTaskCompletionToggled({
+    required this.taskId,
+    required this.isCompleted,
+  });
+
+  @override
+  List<Object?> get props => [taskId, isCompleted];
+}
