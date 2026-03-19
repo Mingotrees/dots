@@ -209,7 +209,7 @@ class TimerWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       margin: EdgeInsets.all(5),
-      width: MediaQuery.of(context).size.width * 0.40,
+      width: 160,
       height: 75,
       padding: EdgeInsets.symmetric(horizontal: 10, vertical: 10),
       decoration: BoxDecoration(
@@ -230,7 +230,7 @@ class TimerWidget extends StatelessWidget {
             ),
             
             SizedBox(
-              width: 80,
+              width: 70,
               child: Text(
                 text,
                 style: GoogleFonts.inter(color: Colors.white, fontSize: 16),

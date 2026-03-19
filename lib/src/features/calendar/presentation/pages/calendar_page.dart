@@ -31,7 +31,7 @@ class CalendarPage extends StatelessWidget {
                 return ListView(
                   padding: const EdgeInsets.fromLTRB(30, 10, 30, 110),
                   children: [
-                    const CalendarTopBarWidget(),
+                    // const CalendarTopBarWidget(),
                     const SizedBox(height: 22),
                     CalendarWidget(
                       displayedMonth: state.displayedMonth,
@@ -52,6 +52,15 @@ class CalendarPage extends StatelessWidget {
                           isCompleted: isCompleted,
                         ),
                       ),
+                      onAddTask: (title, subtitle) async {
+                        context.read<CalendarBloc>().add(
+                          CalendarTaskAddRequested(
+                            date: state.selectedDate,
+                            title: title,
+                            subtitle: subtitle,
+                          ),
+                        );
+                      },
                     ),
                     if (state.status == CalendarStatus.failure && state.errorMessage != null)
                       Padding(

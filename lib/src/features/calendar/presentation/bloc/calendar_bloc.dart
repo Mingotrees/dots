@@ -1,4 +1,5 @@
 import 'package:bloc/bloc.dart';
+import 'package:dots/src/features/calendar/domain/entities/calendar_task.dart';
 import 'package:dots/src/features/calendar/domain/repositories/calendar_repository.dart';
 import 'package:dots/src/features/calendar/domain/usecases/get_tasks_for_month.dart';
 
@@ -18,9 +19,41 @@ class CalendarBloc extends Bloc<CalendarEvent, CalendarState> {
     on<CalendarMonthLoadRequested>(_onMonthLoadRequested);
     on<CalendarDateSelected>(_onDateSelected);
     on<CalendarTaskCompletionToggled>(_onTaskCompletionToggled);
+     on<CalendarTaskAddRequested>(_onTaskAddRequested);
   }
 
   DateTime _dateOnly(DateTime value) => DateTime(value.year, value.month, value.day);
+
+  static const _weekdays = [
+    'Monday',
+    'Tuesday',
+    'Wednesday',
+    'Thursday',
+    'Friday',
+    'Saturday',
+    'Sunday',
+  ];
+
+  static const _months = [
+    'January',
+    'February',
+    'March',
+    'April',
+    'May',
+    'June',
+    'July',
+    'August',
+    'September',
+    'October',
+    'November',
+    'December',
+  ];
+
+  String _defaultSubtitle(DateTime date) {
+    final weekday = _weekdays[date.weekday - 1];
+    final month = _months[date.month - 1];
+    return '$weekday $month ${date.day}, ${date.year}';
+  }
 
   Future<void> _onMonthLoadRequested(
     CalendarMonthLoadRequested event,
@@ -100,6 +133,38 @@ class CalendarBloc extends Bloc<CalendarEvent, CalendarState> {
       );
     } catch (_) {
       emit(state.copyWith(status: CalendarStatus.failure, errorMessage: 'Could not update task.'));
+    }
+  }
+
+  Future<void> _onTaskAddRequested(
+    CalendarTaskAddRequested event,
+    Emitter<CalendarState> emit,
+  ) async {
+    final selectedDate = _dateOnly(event.date);
+    final title = event.title.trim();
+    final subtitle = event.subtitle.trim();
+    if (title.isEmpty) return;
+
+    final createdAt = DateTime.now();
+    final dateKey = CalendarTask.dateKeyFromDate(selectedDate);
+    final task = CalendarTask(
+      id: 't-${createdAt.microsecondsSinceEpoch}',
+      title: title,
+      subtitle: subtitle.isEmpty ? _defaultSubtitle(selectedDate) : subtitle,
+      dateKey: dateKey,
+      createdAt: createdAt,
+    );
+
+    try {
+      await _repository.upsertTask(task);
+      add(
+        CalendarMonthLoadRequested(
+          displayedMonth: DateTime(selectedDate.year, selectedDate.month, 1),
+          selectedDate: selectedDate,
+        ),
+      );
+    } catch (_) {
+      emit(state.copyWith(status: CalendarStatus.failure, errorMessage: 'Could not add task.'));
     }
   }
 }

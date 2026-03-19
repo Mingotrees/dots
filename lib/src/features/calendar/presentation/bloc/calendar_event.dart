@@ -41,3 +41,18 @@ class CalendarTaskCompletionToggled extends CalendarEvent {
   @override
   List<Object?> get props => [taskId, isCompleted];
 }
+
+class CalendarTaskAddRequested extends CalendarEvent {
+  final DateTime date;
+  final String title;
+  final String subtitle;
+
+  const CalendarTaskAddRequested({
+    required this.date,
+    required this.title,
+    required this.subtitle,
+  });
+
+  @override
+  List<Object?> get props => [date, title, subtitle];
+}

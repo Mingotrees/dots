@@ -149,9 +149,8 @@ class CalendarWidget extends StatelessWidget {
           physics: const NeverScrollableScrollPhysics(),
           gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: 7,
-            mainAxisSpacing: 10,
-            crossAxisSpacing: 10,
-            childAspectRatio: 0.9,
+
+            mainAxisExtent: 56,
           ),
           itemBuilder: (context, index) {
             final data = cells[index];
@@ -198,12 +197,13 @@ class _CalendarCell extends StatelessWidget {
       borderRadius: const BorderRadius.all(Radius.circular(20)),
       onTap: onTap,
       child: Column(
+        mainAxisSize: MainAxisSize.min,
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           AnimatedContainer(
             duration: const Duration(milliseconds: 200),
-            width: 50,
-            height: 40,
+            width: 46,
+            height: 34,
             decoration: BoxDecoration(
               color: isSelected ? const Color(0xFF1E69D2) : Colors.transparent,
               borderRadius: const BorderRadius.all(Radius.circular(20)),
@@ -213,7 +213,7 @@ class _CalendarCell extends StatelessWidget {
               '${data.date.day}',
               style: GoogleFonts.inter(
                 color: textColor,
-                fontSize: 20,
+                fontSize: 19,
                 fontWeight: FontWeight.w700,
                 height: 1,
               ),
