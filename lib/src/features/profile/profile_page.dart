@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:dots/src/common_widgets/common_widgets.dart';
-import 'package:flutter/services.dart';
 import 'package:gap/gap.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:lucide_icons/lucide_icons.dart';
+
 
 class ProfilePage extends StatelessWidget {
   const ProfilePage({super.key});
@@ -13,239 +14,292 @@ class ProfilePage extends StatelessWidget {
     return Scaffold(
       body: AppGradientBackground(
         backgroundType: 2,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Gap(110),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.start,
-              children: [
-                Gap(25),
-                Container(
-                  height: 74,
-                  width: 74,
+        child: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Gap(110),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.start,
+                children: [
+                  Gap(25),
+                  Container(
+                    height: 74,
+                    width: 74,
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(50),
+                    ),
+                  ),
+                  Gap(17),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'John Doe',
+                        style: GoogleFonts.inter(
+                          color: Colors.white,
+                          fontSize: 28,
+                          fontWeight: FontWeight(800),
+                        ),
+                      ),
+                      Row(
+                        children: [
+                          Text(
+                            '12 followers',
+                            style: GoogleFonts.inter(color: Colors.white),
+                          ),
+                          Gap(10),
+                          Text(
+                            '·',
+                            style: GoogleFonts.inter(color: Colors.white),
+                          ),
+                          Gap(10),
+                          Text(
+                            '3 following',
+                            style: GoogleFonts.inter(color: Colors.white),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+              Gap(28),
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: 40),
+                child: Container(
                   decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(50),
+                    border: Border(
+                      bottom: BorderSide(
+                        color: Color.fromRGBO(255, 255, 255, 0.5),
+                        width: 2,
+                      ),
+                    ),
+                  ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Activies',
+                        style: GoogleFonts.inter(
+                          color: Color.fromRGBO(255, 255, 255, 0.5),
+                          fontSize: 14,
+                        ),
+                      ),
+                      Gap(15),
+                      Container(
+                        height: 27,
+                        decoration: BoxDecoration(
+                          border: Border(
+                            bottom: BorderSide(color: Colors.white, width: 2.0),
+                          ),
+                        ),
+                        child: Text(
+                          'Statistics',
+                          style: GoogleFonts.inter(
+                            color: Colors.white,
+                            fontSize: 14,
+                          ),
+                        ),
+                      ),
+                      Gap(15),
+                      Text(
+                        'Friends',
+                        style: GoogleFonts.inter(
+                          color: Color.fromRGBO(255, 255, 255, 0.5),
+                          fontSize: 14,
+                        ),
+                      ),
+                      Gap(50),
+                    ],
                   ),
                 ),
-                Gap(17),
-                Column(
+              ),
+              Gap(15),
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: 40),
+                child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'John Doe',
-                      style: GoogleFonts.inter(
+                      'Summary',
+                      style: GoogleFonts.leagueSpartan(
                         color: Colors.white,
-                        fontSize: 28,
                         fontWeight: FontWeight(800),
+                        fontSize: 30,
                       ),
                     ),
-                    Row(
+                    Gap(10),
+                    GridView.count(
+                      padding: EdgeInsets.all(0),
+                      shrinkWrap: true,
+                      physics: NeverScrollableScrollPhysics(),
+                      crossAxisCount: 2,
+                      crossAxisSpacing: 10,
+                      mainAxisSpacing: 10,
+                      childAspectRatio: 2.2,
                       children: [
-                        Text(
-                          '12 followers',
-                          style: GoogleFonts.inter(color: Colors.white),
+                        _summary_modal(
+                          "65",
+                          "day streak",
+                          "assets/profile/planet-streak-summary.svg",
                         ),
-                        Gap(10),
-                        Text(
-                          '·',
-                          style: GoogleFonts.inter(color: Colors.white),
+                        _summary_modal(
+                          "Exercise",
+                          "most used timer",
+                          "assets/profile/planet-streak-summary.svg",
                         ),
-                        Gap(10),
-                        Text(
-                          '3 following',
-                          style: GoogleFonts.inter(color: Colors.white),
+                        _summary_modal(
+                          "42 Hours",
+                          "total time",
+                          "assets/profile/planet-streak-summary.svg",
+                        ),
+                        _summary_modal(
+                          "32",
+                          "total sessions",
+                          "assets/profile/planet-streak-summary.svg",
                         ),
                       ],
                     ),
                   ],
                 ),
-              ],
-            ),
-            Gap(28),
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: 40),
-              child: Container(
-                decoration: BoxDecoration(
-                  border: Border(
-                    bottom: BorderSide(
-                      color: Color.fromRGBO(255, 255, 255, 0.5),
-                      width: 2,
-                    ),
-                  ),
-                ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.start,
+              ),
+
+              Gap(20),
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: 39),
+                child: Flex(
+                  direction: Axis.horizontal,
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      'Activies',
-                      style: GoogleFonts.inter(
-                        color: Color.fromRGBO(255, 255, 255, 0.5),
-                        fontSize: 14,
+                      'Monthly',
+                      style: GoogleFonts.leagueSpartan(
+                        color: Colors.white,
+                        fontSize: 27,
+                        fontWeight: FontWeight(700),
                       ),
                     ),
-                    Gap(15),
-                    Container(
-                      height: 27,
-                      decoration: BoxDecoration(
-                        border: Border(
-                          bottom: BorderSide(color: Colors.white, width: 2.0),
+                    Row(
+                      spacing: 10,
+                      children: [
+                        Text(
+                          'all time',
+                          style: GoogleFonts.leagueSpartan(
+                            color: Color.fromRGBO(255, 255, 255, 0.5),
+                            fontSize: 15,
+                          ),
                         ),
-                      ),
-                      child: Text(
-                        'Statistics',
-                        style: GoogleFonts.inter(
-                          color: Colors.white,
-                          fontSize: 14,
+                        Text(
+                          'yearly',
+                          style: GoogleFonts.leagueSpartan(
+                            color: Color.fromRGBO(255, 255, 255, 0.5),
+                            fontSize: 15,
+                          ),
                         ),
-                      ),
+                        Text(
+                          'monthly',
+                          style: GoogleFonts.leagueSpartan(
+                            color: Colors.white,
+                            fontSize: 15,
+                          ),
+                        ),
+                      ],
                     ),
-                    Gap(15),
-                    Text(
-                      'Friends',
-                      style: GoogleFonts.inter(
-                        color: Color.fromRGBO(255, 255, 255, 0.5),
-                        fontSize: 14,
-                      ),
-                    ),
-                    Gap(50),
                   ],
                 ),
               ),
-            ),
-            Gap(15),
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: 40),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'Summary',
-                    style: GoogleFonts.leagueSpartan(
-                      color: Colors.white,
-                      fontWeight: FontWeight(800),
-                      fontSize: 30,
-                    ),
-                  ),
-                  Gap(10),
-                  GridView.count(
-                    padding: EdgeInsets.all(0),
-                    shrinkWrap: true,
-                    physics: NeverScrollableScrollPhysics(),
-                    crossAxisCount: 2,
-                    crossAxisSpacing: 10,
-                    mainAxisSpacing: 10,
-                    childAspectRatio: 2.2,
-                    children: [
-                      _summary_modal(
-                        "65",
-                        "day streak",
-                        "assets/profile/planet-streak-summary.svg",
-                      ),
-                      _summary_modal(
-                        "Exercise",
-                        "most used timer",
-                        "assets/profile/planet-streak-summary.svg",
-                      ),
-                      _summary_modal(
-                        "42 Hours",
-                        "total time",
-                        "assets/profile/planet-streak-summary.svg",
-                      ),
-                      _summary_modal(
-                        "32",
-                        "total sessions",
-                        "assets/profile/planet-streak-summary.svg",
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
 
-            Gap(20),
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: 39),
-              child: Flex(
-                direction: Axis.horizontal,
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    'Monthly',
-                    style: GoogleFonts.leagueSpartan(
-                      color: Colors.white,
-                      fontSize: 27,
-                      fontWeight: FontWeight(700),
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: 45),
+                child: Column(
+                  spacing: 10,
+                  children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          'Timers',
+                          style: GoogleFonts.inter(
+                            color: Colors.white,
+                            fontSize: 20,
+                          ),
+                        ),
+                        Text(
+                          '32 sessions',
+                          style: GoogleFonts.inter(
+                            color: Colors.white,
+                            fontSize: 15,
+                            fontWeight: FontWeight(300),
+                          ),
+                        ),
+                      ],
                     ),
-                  ),
-                  Row(
-                    spacing: 10,
-                    children: [
-                      Text(
-                        'all time',
-                        style: GoogleFonts.leagueSpartan(
-                          color: Color.fromRGBO(255, 255, 255, 0.5),
-                          fontSize: 15,
+                    Column(
+                      spacing: 10,
+                      children: [
+                        _stat_row(Colors.green, 'Exercise', '10 sessions'),
+                        _stat_row(Colors.red, 'Study Sesh', '4 sessions'),
+                        _stat_row(Colors.yellow, 'Meditate', '3 sessions'),
+                      ],
+                    ),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          'View More',
+                          style: GoogleFonts.inter(color: Colors.white),
                         ),
-                      ),
-                      Text(
-                        'yearly',
-                        style: GoogleFonts.leagueSpartan(
-                          color: Color.fromRGBO(255, 255, 255, 0.5),
-                          fontSize: 15,
+                        Gap(10),
+                        Icon(
+                          LucideIcons.chevronDown, color: Colors.white, size: 17
+                        )
+                      ],
+                    ),
+                    Gap(6),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          'Total Time',
+                          style: GoogleFonts.inter(
+                            color: Colors.white,
+                            fontSize: 20,
+                          ),
                         ),
-                      ),
-                      Text(
-                        'monthly',
-                        style: GoogleFonts.leagueSpartan(
-                          color: Colors.white,
-                          fontSize: 15,
+                        Text(
+                          '32 Hours 3 Minutes',
+                          style: GoogleFonts.inter(color: Colors.white),
                         ),
-                      ),
-                    ],
-                  ),
-                ],
+                      ],
+                    ),
+                    Column(
+                      spacing: 10,
+                      children: [
+                        _stat_row(Colors.green, 'Exercise', '24 hours 10 minutes'),
+                        _stat_row(Colors.red, 'Study Sesh', '4 hours 8 minutes'),
+                        _stat_row(Colors.yellow, 'Meditate', '10 minutes'),
+                      ],
+                    ),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          'View More',
+                          style: GoogleFonts.inter(color: Colors.white),
+                        ),
+                        Gap(10),
+                        Icon(
+                          LucideIcons.chevronDown, color: Colors.white, size: 17
+                        )
+                      ],
+                    ),
+                  ],
+                ),
               ),
-            ),
-
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: 45),
-              child: Column(
-                spacing: 10,
-                children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        'Timers',
-                        style: GoogleFonts.inter(
-                          color: Colors.white,
-                          fontSize: 20,
-                        ),
-                      ),
-                      Text(
-                        '32 sessions',
-                        style: GoogleFonts.inter(
-                          color: Colors.white,
-                          fontSize: 15,
-                          fontWeight: FontWeight(300),
-                        ),
-                      ),
-                    ],
-                  ),
-                  Column(
-                    spacing: 10,
-                    children: [
-                      _stat_row(Colors.green, 'Exercise', '10 sessions'),
-                      _stat_row(Colors.red, 'Study Sesh', '4 sessions'),
-                      _stat_row(Colors.yellow, 'Meditate', '3 sessions'),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
