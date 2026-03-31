@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:dots/src/routing/app_router.dart';
 
 import 'package:dots/src/features/calendar/domain/entities/calendar_task.dart';
 
@@ -29,98 +30,100 @@ class _TasksWidgetState extends State<TasksWidget> {
   _TaskTab _selectedTab = _TaskTab.all;
 
   Future<void> _showAddTaskModal() async {
-    final titleController = TextEditingController();
-    final subtitleController = TextEditingController();
+    var title = '';
+    var subtitle = '';
+    AppRouter.showNavbar.value = false;
 
-    await showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: const Color(0xFF0C357E),
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(18)),
-      ),
-      builder: (context) {
-        return Padding(
-          padding: EdgeInsets.only(
-            left: 16,
-            right: 16,
-            top: 16,
-            bottom: MediaQuery.of(context).viewInsets.bottom + 16,
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                'Add Task',
-                style: GoogleFonts.inter(
-                  color: Colors.white,
-                  fontSize: 20,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-              const SizedBox(height: 12),
-              TextField(
-                controller: titleController,
-                textInputAction: TextInputAction.next,
-                style: GoogleFonts.inter(color: Colors.white),
-                decoration: InputDecoration(
-                  labelText: 'Title',
-                  labelStyle: GoogleFonts.inter(color: const Color(0xFFD4E2F5)),
-                  filled: true,
-                  fillColor: const Color(0xFF134FAF),
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(10),
-                    borderSide: BorderSide.none,
+    try {
+      await showModalBottomSheet<void>(
+        context: context,
+        isScrollControlled: true,
+        backgroundColor: const Color(0xFF0C357E),
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(18)),
+        ),
+        builder: (modalContext) {
+          return Padding(
+            padding: EdgeInsets.only(
+              left: 16,
+              right: 16,
+              top: 16,
+              bottom: MediaQuery.of(modalContext).viewInsets.bottom + 16,
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Add Task',
+                  style: GoogleFonts.inter(
+                    color: Colors.white,
+                    fontSize: 20,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
-              ),
-              const SizedBox(height: 10),
-              TextField(
-                controller: subtitleController,
-                style: GoogleFonts.inter(color: Colors.white),
-                decoration: InputDecoration(
-                  labelText: 'Subtitle (optional)',
-                  labelStyle: GoogleFonts.inter(color: const Color(0xFFD4E2F5)),
-                  filled: true,
-                  fillColor: const Color(0xFF134FAF),
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(10),
-                    borderSide: BorderSide.none,
+                const SizedBox(height: 12),
+                TextField(
+                  textInputAction: TextInputAction.next,
+                  onChanged: (value)  => title = value,
+                  style: GoogleFonts.inter(color: Colors.white),
+                  decoration: InputDecoration(
+                    labelText: 'Title',
+                    labelStyle: GoogleFonts.inter(color: const Color(0xFFD4E2F5)),
+                    filled: true,
+                    fillColor: const Color(0xFF134FAF),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(10),
+                      borderSide: BorderSide.none,
+                    ),
                   ),
                 ),
-              ),
-              const SizedBox(height: 14),
-              SizedBox(
-                width: double.infinity,
-                child: ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF1E69D2),
-                    foregroundColor: Colors.white,
-                  ),
-                  onPressed: () async {
-                    final title = titleController.text.trim();
-                    if (title.isEmpty) return;
-
-                    await widget.onAddTask?.call(title, subtitleController.text.trim());
-
-                    if (!mounted) return;
-                    Navigator.of(context).pop();
-                  },
-                  child: Text(
-                    'Add Task',
-                    style: GoogleFonts.inter(fontWeight: FontWeight.w600),
+                const SizedBox(height: 10),
+                TextField(
+                  onChanged: (value) => subtitle = value,
+                  style: GoogleFonts.inter(color: Colors.white),
+                  decoration: InputDecoration(
+                    labelText: 'Subtitle (optional)',
+                    labelStyle: GoogleFonts.inter(color: const Color(0xFFD4E2F5)),
+                    filled: true,
+                    fillColor: const Color(0xFF134FAF),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(10),
+                      borderSide: BorderSide.none,
+                    ),
                   ),
                 ),
-              ),
-            ],
-          ),
-        );
-      },
-    );
+                const SizedBox(height: 14),
+                SizedBox(
+                  width: double.infinity,
+                  child: ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: const Color(0xFF1E69D2),
+                      foregroundColor: Colors.white,
+                    ),
+                    onPressed: () async {
+                      final trimmedTitle = title.trim();
+                      if (trimmedTitle.isEmpty) return;
 
-    titleController.dispose();
-    subtitleController.dispose();
+                      await widget.onAddTask?.call(trimmedTitle, subtitle.trim());
+
+                      if (!mounted) return;
+                      Navigator.of(modalContext).pop();
+                    },
+                    child: Text(
+                      'Add Task',
+                      style: GoogleFonts.inter(fontWeight: FontWeight.w600),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          );
+        } 
+      );
+    }finally{
+      AppRouter.showNavbar.value = true;
+    }
   }
 
   @override

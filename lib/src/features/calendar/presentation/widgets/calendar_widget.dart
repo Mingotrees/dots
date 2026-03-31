@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:gap/gap.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class CalendarWidget extends StatelessWidget {
@@ -122,7 +123,7 @@ class CalendarWidget extends StatelessWidget {
             ],
           ),
         ),
-        const SizedBox(height: 12),
+        Gap(12),
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: _weekdays
@@ -142,7 +143,7 @@ class CalendarWidget extends StatelessWidget {
               )
               .toList(),
         ),
-        const SizedBox(height: 8),
+        Gap(8),
         GridView.builder(
           itemCount: cells.length,
           shrinkWrap: true,

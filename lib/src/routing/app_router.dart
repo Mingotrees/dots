@@ -10,6 +10,7 @@ import 'package:dots/src/utils/go_router_refresh.dart';
 import 'package:dots/src/common_widgets/common_widgets.dart';
 
 class AppRouter {
+  static final ValueNotifier<bool> showNavbar = ValueNotifier(true);
   final AuthBloc authBloc;
   final OnboardingBloc onboardingBloc;
 
@@ -55,15 +56,20 @@ class AppRouter {
           return Stack(
             children: [
               Positioned.fill(child: child),
-              const SafeArea(
-                child: Align(
-                  alignment: Alignment.bottomCenter,
-                  child: Padding(
-                    padding: EdgeInsets.fromLTRB(30, 0, 30, 16),
-                    child: Navbar(),
-                  ),
-                ),
-              ),
+              ValueListenableBuilder(
+                valueListenable: AppRouter.showNavbar, 
+                builder: (context, isVisible, _){
+                  if(!isVisible) return const SizedBox.shrink();
+                  return const SafeArea(
+                    child: Align(
+                      alignment: Alignment.bottomCenter,
+                      child: Padding(
+                        padding: EdgeInsets.fromLTRB(30, 0, 30, 16),
+                        child: Navbar(),
+                      ),
+                    ),
+                  );
+                })
             ],
           );
         },

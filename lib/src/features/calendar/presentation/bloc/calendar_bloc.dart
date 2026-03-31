@@ -1,4 +1,6 @@
 import 'package:bloc/bloc.dart';
+import 'dart:developer' as developer;
+import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:dots/src/features/calendar/domain/entities/calendar_task.dart';
 import 'package:dots/src/features/calendar/domain/repositories/calendar_repository.dart';
 import 'package:dots/src/features/calendar/domain/usecases/get_tasks_for_month.dart';
@@ -16,10 +18,10 @@ class CalendarBloc extends Bloc<CalendarEvent, CalendarState> {
   }) : _getTasksForMonth = getTasksForMonth,
        _repository = repository,
        super(CalendarState.initial()) {
-    on<CalendarMonthLoadRequested>(_onMonthLoadRequested);
-    on<CalendarDateSelected>(_onDateSelected);
-    on<CalendarTaskCompletionToggled>(_onTaskCompletionToggled);
-     on<CalendarTaskAddRequested>(_onTaskAddRequested);
+    on<CalendarMonthLoadRequested>(_onMonthLoadRequested, transformer: sequential());
+    on<CalendarDateSelected>(_onDateSelected, transformer: sequential());
+    on<CalendarTaskCompletionToggled>(_onTaskCompletionToggled, transformer: sequential());
+     on<CalendarTaskAddRequested>(_onTaskAddRequested, transformer: sequential());
   }
 
   DateTime _dateOnly(DateTime value) => DateTime(value.year, value.month, value.day);
@@ -82,12 +84,16 @@ class CalendarBloc extends Bloc<CalendarEvent, CalendarState> {
           errorMessage: null,
         ),
       );
-    } catch (_) {
+    } catch (error, stackTrace) {
+      developer.log(
+        'Failed to load calendar data',
+        name:'CalendarBloc',
+        error: error,
+        stackTrace: stackTrace
+      );
       emit(
         state.copyWith(
           status: CalendarStatus.failure,
-          displayedMonth: month,
-          selectedDate: selected,
           errorMessage: 'Failed to load calendar data.',
         ),
       );
@@ -131,7 +137,13 @@ class CalendarBloc extends Bloc<CalendarEvent, CalendarState> {
           selectedDate: state.selectedDate,
         ),
       );
-    } catch (_) {
+    } catch (error, stackTrace) {
+      developer.log(
+        'Failed to toggle complete',
+        name:'CalendarBloc',
+        error: error,
+        stackTrace: stackTrace
+      );
       emit(state.copyWith(status: CalendarStatus.failure, errorMessage: 'Could not update task.'));
     }
   }
@@ -163,8 +175,19 @@ class CalendarBloc extends Bloc<CalendarEvent, CalendarState> {
           selectedDate: selectedDate,
         ),
       );
-    } catch (_) {
-      emit(state.copyWith(status: CalendarStatus.failure, errorMessage: 'Could not add task.'));
+    } catch (error, stackTrace) {
+      developer.log(
+        'Failed to add task',
+        name:'CalendarBloc',
+        error: error,
+        stackTrace: stackTrace
+      );
+      emit(
+        state.copyWith(
+          status: CalendarStatus.failure, 
+          errorMessage: 'Could not add task.'
+        )
+      );
     }
   }
 }
