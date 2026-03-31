@@ -111,7 +111,7 @@ class CalendarWidget extends StatelessWidget {
       barrierColor: Colors.black54,
       builder: (dialogContext) {
         return Dialog(
-          backgroundColor: const Color(0xFF0C357E),
+          backgroundColor: const Color.fromARGB(0, 12, 54, 126),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
           child: StatefulBuilder(
             builder: (context, setState) {
@@ -122,14 +122,14 @@ class CalendarWidget extends StatelessWidget {
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Text(
-                        'Select month and year',
-                        style: GoogleFonts.inter(
-                          color: Colors.white,
-                          fontSize: 16,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
+                      // Text(
+                      //   'Select month and year',
+                      //   style: GoogleFonts.inter(
+                      //     color: Colors.white,
+                      //     fontSize: 16,
+                      //     fontWeight: FontWeight.w600,
+                      //   ),
+                      // ),
                       const SizedBox(height: 16),
                       Row(
                         children: [
@@ -306,7 +306,7 @@ class _PickerWheel extends StatelessWidget {
                 itemBuilder(index),
                 style: GoogleFonts.inter(
                   color: Colors.white,
-                  fontSize: 16,
+                  fontSize: 20,
                   fontWeight: FontWeight.w600,
                 ),
               ),
