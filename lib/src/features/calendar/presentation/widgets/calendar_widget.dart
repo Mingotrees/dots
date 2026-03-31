@@ -9,12 +9,14 @@ class CalendarWidget extends StatelessWidget {
     required this.selectedDate,
     required this.taskDateKeys,
     required this.onDateSelected,
+    required this.onMonthChanged,
   });
 
   final DateTime displayedMonth;
   final DateTime selectedDate;
   final Set<String> taskDateKeys;
   final ValueChanged<DateTime> onDateSelected;
+  final ValueChanged<DateTime> onMonthChanged;
 
   static const _weekdays = ['S', 'M', 'T', 'W', 'TH', 'F', 'S'];
 
@@ -92,6 +94,107 @@ class CalendarWidget extends StatelessWidget {
     return cells;
   }
 
+  Future<void> _showMonthYearPicker(BuildContext context) async {
+    final initialYear = displayedMonth.year;
+    final initialMonth = displayedMonth.month;
+    final years = List<int>.generate(101, (i) => initialYear - 50 + i);
+    var selectedYear = initialYear;
+    var selectedMonth = initialMonth;
+    final monthController = FixedExtentScrollController(initialItem: initialMonth - 1);
+    final yearController = FixedExtentScrollController(
+      initialItem: years.indexOf(initialYear),
+    );
+
+    await showDialog<void>(
+      context: context,
+      barrierDismissible: true,
+      barrierColor: Colors.black54,
+      builder: (dialogContext) {
+        return Dialog(
+          backgroundColor: const Color(0xFF0C357E),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+          child: StatefulBuilder(
+            builder: (context, setState) {
+              return SizedBox(
+                width: 320,
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        'Select month and year',
+                        style: GoogleFonts.inter(
+                          color: Colors.white,
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      const SizedBox(height: 16),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: _PickerWheel(
+                              controller: monthController,
+                              itemCount: 12,
+                              onSelectedItemChanged: (index) {
+                                setState(() => selectedMonth = index + 1);
+                              },
+                              itemBuilder: (index) => _months[index + 1],
+                            ),
+                          ),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: _PickerWheel(
+                              controller: yearController,
+                              itemCount: years.length,
+                              onSelectedItemChanged: (index) {
+                                setState(() => selectedYear = years[index]);
+                              },
+                              itemBuilder: (index) => years[index].toString(),
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 16),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.end,
+                        children: [
+                          TextButton(
+                            onPressed: () => Navigator.of(dialogContext).pop(),
+                            child: Text(
+                              'Cancel',
+                              style: GoogleFonts.inter(color: Colors.white70),
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          ElevatedButton(
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: const Color(0xFF1E69D2),
+                              foregroundColor: Colors.white,
+                            ),
+                            onPressed: () {
+                              Navigator.of(dialogContext).pop();
+                              onMonthChanged(DateTime(selectedYear, selectedMonth, 1));
+                            },
+                            child: Text(
+                              'Done',
+                              style: GoogleFonts.inter(fontWeight: FontWeight.w600),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              );
+            },
+          ),
+        );
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final cells = _buildCells(displayedMonth);
@@ -99,11 +202,12 @@ class CalendarWidget extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        RichText(
-          text: TextSpan(
-            children: [
-              TextSpan(
-                text: '${displayedMonth.year} ',
+        Row(
+          children: [
+            InkWell(
+              onTap: () => _showMonthYearPicker(context),
+              child: Text(
+                '${displayedMonth.year}',
                 style: GoogleFonts.inter(
                   color: Colors.white,
                   fontSize: 30,
@@ -111,8 +215,12 @@ class CalendarWidget extends StatelessWidget {
                   letterSpacing: -1.2,
                 ),
               ),
-              TextSpan(
-                text: _months[displayedMonth.month],
+            ),
+            const SizedBox(width: 8),
+            InkWell(
+              onTap: () => _showMonthYearPicker(context),
+              child: Text(
+                _months[displayedMonth.month],
                 style: GoogleFonts.inter(
                   color: const Color(0xFF7C8FA8),
                   fontSize: 30,
@@ -120,8 +228,8 @@ class CalendarWidget extends StatelessWidget {
                   letterSpacing: 1.0,
                 ),
               ),
-            ],
-          ),
+            ),
+          ],
         ),
         Gap(12),
         Row(
@@ -163,6 +271,49 @@ class CalendarWidget extends StatelessWidget {
           },
         ),
       ],
+    );
+  }
+}
+
+class _PickerWheel extends StatelessWidget {
+  const _PickerWheel({
+    required this.controller,
+    required this.itemCount,
+    required this.onSelectedItemChanged,
+    required this.itemBuilder,
+  });
+
+  final FixedExtentScrollController controller;
+  final int itemCount;
+  final ValueChanged<int> onSelectedItemChanged;
+  final String Function(int index) itemBuilder;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      height: 180,
+      child: ListWheelScrollView.useDelegate(
+        controller: controller,
+        itemExtent: 36,
+        physics: const FixedExtentScrollPhysics(),
+        onSelectedItemChanged: onSelectedItemChanged,
+        perspective: 0.003,
+        childDelegate: ListWheelChildBuilderDelegate(
+          childCount: itemCount,
+          builder: (context, index) {
+            return Center(
+              child: Text(
+                itemBuilder(index),
+                style: GoogleFonts.inter(
+                  color: Colors.white,
+                  fontSize: 16,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            );
+          },
+        ),
+      ),
     );
   }
 }

@@ -40,6 +40,20 @@ class CalendarPage extends StatelessWidget {
                       onDateSelected: (date) => context.read<CalendarBloc>().add(
                         CalendarDateSelected(date: date),
                       ),
+                      onMonthChanged: (monthDate) {
+                        final daysInMonth =
+                            DateTime(monthDate.year, monthDate.month + 1, 0).day;
+                        final safeDay = state.selectedDate.day.clamp(1, daysInMonth);
+                        final selected = DateTime(monthDate.year, monthDate.month, safeDay);
+
+                        context.read<CalendarBloc>().add(
+                              CalendarMonthLoadRequested(
+                                displayedMonth:
+                                    DateTime(monthDate.year, monthDate.month, 1),
+                                selectedDate: selected,
+                              ),
+                            );
+                      },
                     ),
                     const SizedBox(height: 26),
                     TasksWidget(
