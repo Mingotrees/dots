@@ -18,7 +18,6 @@ class TaskListPanel extends StatelessWidget {
 	final String emptyText;
 	final bool isInCompletedSection;
 	final void Function(CalendarTask task, bool isCompleted)? onToggle;
-  final ScrollController _controller = ScrollController();
 
 	@override
 	Widget build(BuildContext context) {
