@@ -3,6 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:dots/src/routing/app_router.dart';
 import '../../calendar.dart';
 import 'task_tab_item.dart';
+import 'package:gap/gap.dart';
 
 class TasksWidget extends StatefulWidget {
   const TasksWidget({
@@ -120,15 +121,15 @@ class _TasksWidgetState extends State<TasksWidget> {
             fontWeight: FontWeight.w700,
           ),
         ),
-        const SizedBox(height: 12),
+        Gap(12),
         TaskTabs(
           tabs: _tabs,
           selectedTabId: _selectedTabId,
           onTabSelected: (tabId) => setState(() => _selectedTabId = tabId),
           onCreateTab: _createTab,
         ),
-        const SizedBox(height: 6),
-        const SizedBox(height: 10),
+        Gap(6),
+        Gap(10),
         SizedBox(
           height: 300,
           child: Stack(
