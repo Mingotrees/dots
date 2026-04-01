@@ -4,7 +4,7 @@ import 'package:google_fonts/google_fonts.dart';
 import '../../calendar.dart';
 
 class TaskListPanel extends StatelessWidget {
-	const TaskListPanel({
+	TaskListPanel({
 		super.key,
 		required this.tasks,
 		required this.isLoading,
@@ -18,6 +18,7 @@ class TaskListPanel extends StatelessWidget {
 	final String emptyText;
 	final bool isInCompletedSection;
 	final void Function(CalendarTask task, bool isCompleted)? onToggle;
+  final ScrollController _controller = ScrollController();
 
 	@override
 	Widget build(BuildContext context) {
@@ -40,36 +41,38 @@ class TaskListPanel extends StatelessWidget {
 					),
 				],
 			),
-			child: SingleChildScrollView(
-				child: Column(
-					children: [
-						if (isLoading)
-							const Padding(
-								padding: EdgeInsets.symmetric(vertical: 24),
-								child: CircularProgressIndicator(strokeWidth: 2.2, color: Colors.white),
-							),
-						if (!isLoading && tasks.isEmpty)
-							Padding(
-								padding: const EdgeInsets.symmetric(vertical: 24),
-								child: Text(
-									emptyText,
-									style: GoogleFonts.inter(
-										color: const Color(0xFFD4E2F5),
-										fontSize: 15,
-										fontWeight: FontWeight.w500,
-									),
-								),
-							),
-						for (final task in tasks)
-							_TaskRow(
-								item: task,
-								onToggle: onToggle,
-								isInCompletedSection: isInCompletedSection,
-							),
-					],
-				),
-			),
-		);
+			child: Scrollbar(
+        child: SingleChildScrollView(
+          child: Column(
+            children: [
+              if (isLoading)
+                const Padding(
+                  padding: EdgeInsets.symmetric(vertical: 24),
+                  child: CircularProgressIndicator(strokeWidth: 2.2, color: Colors.white),
+                ),
+              if (!isLoading && tasks.isEmpty)
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 24),
+                  child: Text(
+                    emptyText,
+                    style: GoogleFonts.inter(
+                      color: const Color(0xFFD4E2F5),
+                      fontSize: 15,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                ),
+              for (final task in tasks)
+                _TaskRow(
+                  item: task,
+                  onToggle: onToggle,
+                  isInCompletedSection: isInCompletedSection,
+                ),
+            ],
+          )	
+        ),
+      ) 
+    );
 	}
 }
 
@@ -121,6 +124,7 @@ class _TaskRow extends StatelessWidget {
 						onTap: onToggle == null ? null : () => onToggle!(item, !item.isCompleted),
 						borderRadius: BorderRadius.circular(20),
 						child: Container(
+              margin: EdgeInsets.only(right: 20),
 							width: 20,
 							height: 20,
 							decoration: BoxDecoration(

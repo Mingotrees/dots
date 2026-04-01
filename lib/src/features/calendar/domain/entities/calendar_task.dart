@@ -5,6 +5,7 @@ class CalendarTask extends Equatable {
   final String title;
   final String subtitle;
   final String dateKey;
+  final String tabId;
   final bool isCompleted;
   final DateTime createdAt;
 
@@ -13,6 +14,7 @@ class CalendarTask extends Equatable {
     required this.title,
     required this.subtitle,
     required this.dateKey,
+    this.tabId = 'all',
     this.isCompleted = false,
     required this.createdAt,
   });
@@ -32,6 +34,7 @@ class CalendarTask extends Equatable {
     String? title,
     String? subtitle,
     String? dateKey,
+    String? tabId,
     bool? isCompleted,
     DateTime? createdAt,
   }) {
@@ -40,11 +43,20 @@ class CalendarTask extends Equatable {
       title: title ?? this.title,
       subtitle: subtitle ?? this.subtitle,
       dateKey: dateKey ?? this.dateKey,
+      tabId: tabId ?? this.tabId,
       isCompleted: isCompleted ?? this.isCompleted,
       createdAt: createdAt ?? this.createdAt,
     );
   }
 
   @override
-  List<Object?> get props => [id, title, subtitle, dateKey, isCompleted, createdAt];
+  List<Object?> get props => [
+    id,
+    title,
+    subtitle,
+    dateKey,
+    tabId,
+    isCompleted,
+    createdAt,
+  ];
 }

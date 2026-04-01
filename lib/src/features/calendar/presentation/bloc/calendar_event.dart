@@ -46,13 +46,15 @@ class CalendarTaskAddRequested extends CalendarEvent {
   final DateTime date;
   final String title;
   final String subtitle;
+  final String tabId;
 
   const CalendarTaskAddRequested({
     required this.date,
     required this.title,
     required this.subtitle,
+    required this.tabId,
   });
 
   @override
-  List<Object?> get props => [date, title, subtitle];
+  List<Object?> get props => [date, title, subtitle, tabId];
 }

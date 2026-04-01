@@ -37,22 +37,35 @@ class CalendarPage extends StatelessWidget {
                       displayedMonth: state.displayedMonth,
                       selectedDate: state.selectedDate,
                       taskDateKeys: state.taskDateKeys,
-                      onDateSelected: (date) => context.read<CalendarBloc>().add(
-                        CalendarDateSelected(date: date),
-                      ),
+                      onDateSelected: (date) => context
+                          .read<CalendarBloc>()
+                          .add(CalendarDateSelected(date: date)),
                       onMonthChanged: (monthDate) {
-                        final daysInMonth =
-                            DateTime(monthDate.year, monthDate.month + 1, 0).day;
-                        final safeDay = state.selectedDate.day.clamp(1, daysInMonth);
-                        final selected = DateTime(monthDate.year, monthDate.month, safeDay);
+                        final daysInMonth = DateTime(
+                          monthDate.year,
+                          monthDate.month + 1,
+                          0,
+                        ).day;
+                        final safeDay = state.selectedDate.day.clamp(
+                          1,
+                          daysInMonth,
+                        );
+                        final selected = DateTime(
+                          monthDate.year,
+                          monthDate.month,
+                          safeDay,
+                        );
 
                         context.read<CalendarBloc>().add(
-                              CalendarMonthLoadRequested(
-                                displayedMonth:
-                                    DateTime(monthDate.year, monthDate.month, 1),
-                                selectedDate: selected,
-                              ),
-                            );
+                          CalendarMonthLoadRequested(
+                            displayedMonth: DateTime(
+                              monthDate.year,
+                              monthDate.month,
+                              1,
+                            ),
+                            selectedDate: selected,
+                          ),
+                        );
                       },
                     ),
                     Gap(26),
@@ -60,23 +73,26 @@ class CalendarPage extends StatelessWidget {
                       selectedDate: state.selectedDate,
                       tasks: state.selectedTasks,
                       isLoading: state.status == CalendarStatus.loading,
-                      onToggleTask: (task, isCompleted) => context.read<CalendarBloc>().add(
-                        CalendarTaskCompletionToggled(
-                          taskId: task.id,
-                          isCompleted: isCompleted,
-                        ),
-                      ),
-                      onAddTask: (title, subtitle) async {
+                      onToggleTask: (task, isCompleted) =>
+                          context.read<CalendarBloc>().add(
+                            CalendarTaskCompletionToggled(
+                              taskId: task.id,
+                              isCompleted: isCompleted,
+                            ),
+                          ),
+                      onAddTask: (title, subtitle, tabId) async {
                         context.read<CalendarBloc>().add(
                           CalendarTaskAddRequested(
                             date: state.selectedDate,
                             title: title,
                             subtitle: subtitle,
+                            tabId: tabId,
                           ),
                         );
                       },
                     ),
-                    if (state.status == CalendarStatus.failure && state.errorMessage != null)
+                    if (state.status == CalendarStatus.failure &&
+                        state.errorMessage != null)
                       Padding(
                         padding: const EdgeInsets.only(top: 12),
                         child: Text(

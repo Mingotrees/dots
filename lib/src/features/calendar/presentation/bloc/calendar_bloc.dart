@@ -18,13 +18,23 @@ class CalendarBloc extends Bloc<CalendarEvent, CalendarState> {
   }) : _getTasksForMonth = getTasksForMonth,
        _repository = repository,
        super(CalendarState.initial()) {
-    on<CalendarMonthLoadRequested>(_onMonthLoadRequested, transformer: sequential());
+    on<CalendarMonthLoadRequested>(
+      _onMonthLoadRequested,
+      transformer: sequential(),
+    );
     on<CalendarDateSelected>(_onDateSelected, transformer: sequential());
-    on<CalendarTaskCompletionToggled>(_onTaskCompletionToggled, transformer: sequential());
-     on<CalendarTaskAddRequested>(_onTaskAddRequested, transformer: sequential());
+    on<CalendarTaskCompletionToggled>(
+      _onTaskCompletionToggled,
+      transformer: sequential(),
+    );
+    on<CalendarTaskAddRequested>(
+      _onTaskAddRequested,
+      transformer: sequential(),
+    );
   }
 
-  DateTime _dateOnly(DateTime value) => DateTime(value.year, value.month, value.day);
+  DateTime _dateOnly(DateTime value) =>
+      DateTime(value.year, value.month, value.day);
 
   static const _weekdays = [
     'Monday',
@@ -61,7 +71,11 @@ class CalendarBloc extends Bloc<CalendarEvent, CalendarState> {
     CalendarMonthLoadRequested event,
     Emitter<CalendarState> emit,
   ) async {
-    final month = DateTime(event.displayedMonth.year, event.displayedMonth.month, 1);
+    final month = DateTime(
+      event.displayedMonth.year,
+      event.displayedMonth.month,
+      1,
+    );
     final selected = _dateOnly(event.selectedDate ?? state.selectedDate);
 
     emit(
@@ -74,7 +88,10 @@ class CalendarBloc extends Bloc<CalendarEvent, CalendarState> {
     );
 
     try {
-      final tasks = await _getTasksForMonth(year: month.year, month: month.month);
+      final tasks = await _getTasksForMonth(
+        year: month.year,
+        month: month.month,
+      );
       emit(
         state.copyWith(
           status: CalendarStatus.success,
@@ -87,9 +104,9 @@ class CalendarBloc extends Bloc<CalendarEvent, CalendarState> {
     } catch (error, stackTrace) {
       developer.log(
         'Failed to load calendar data',
-        name:'CalendarBloc',
+        name: 'CalendarBloc',
         error: error,
-        stackTrace: stackTrace
+        stackTrace: stackTrace,
       );
       emit(
         state.copyWith(
@@ -106,7 +123,8 @@ class CalendarBloc extends Bloc<CalendarEvent, CalendarState> {
   ) async {
     final selected = _dateOnly(event.date);
     final monthChanged =
-        selected.year != state.displayedMonth.year || selected.month != state.displayedMonth.month;
+        selected.year != state.displayedMonth.year ||
+        selected.month != state.displayedMonth.month;
 
     if (monthChanged) {
       add(
@@ -140,11 +158,16 @@ class CalendarBloc extends Bloc<CalendarEvent, CalendarState> {
     } catch (error, stackTrace) {
       developer.log(
         'Failed to toggle complete',
-        name:'CalendarBloc',
+        name: 'CalendarBloc',
         error: error,
-        stackTrace: stackTrace
+        stackTrace: stackTrace,
       );
-      emit(state.copyWith(status: CalendarStatus.failure, errorMessage: 'Could not update task.'));
+      emit(
+        state.copyWith(
+          status: CalendarStatus.failure,
+          errorMessage: 'Could not update task.',
+        ),
+      );
     }
   }
 
@@ -164,6 +187,7 @@ class CalendarBloc extends Bloc<CalendarEvent, CalendarState> {
       title: title,
       subtitle: subtitle.isEmpty ? _defaultSubtitle(selectedDate) : subtitle,
       dateKey: dateKey,
+      tabId: event.tabId,
       createdAt: createdAt,
     );
 
@@ -178,15 +202,15 @@ class CalendarBloc extends Bloc<CalendarEvent, CalendarState> {
     } catch (error, stackTrace) {
       developer.log(
         'Failed to add task',
-        name:'CalendarBloc',
+        name: 'CalendarBloc',
         error: error,
-        stackTrace: stackTrace
+        stackTrace: stackTrace,
       );
       emit(
         state.copyWith(
-          status: CalendarStatus.failure, 
-          errorMessage: 'Could not add task.'
-        )
+          status: CalendarStatus.failure,
+          errorMessage: 'Could not add task.',
+        ),
       );
     }
   }
