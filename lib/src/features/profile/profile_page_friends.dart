@@ -1,10 +1,8 @@
-import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:dots/src/common_widgets/common_widgets.dart';
 import 'package:gap/gap.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:lucide_icons/lucide_icons.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 class ProfilePageFriends extends StatelessWidget {
   const ProfilePageFriends({super.key});
@@ -116,7 +114,37 @@ class ProfilePageFriends extends StatelessWidget {
                 ),
               ),
               Gap(20),
-              
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: horizontalPadding),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  spacing: 10,
+                  children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          'Requests (3)',
+                          style: GoogleFonts.inter(
+                            color: Colors.white,
+                            fontSize: headerSize,
+                            fontWeight: FontWeight(700),
+                          ),
+                        ),
+                        Text(
+                          'View All',
+                          style: GoogleFonts.inter(
+                            color: Colors.white,
+                            fontSize: 13,
+                            fontWeight: FontWeight(400),
+                          ),
+                        ),
+                      ],
+                    ),
+                    _friendReq('Django', '3 days', '10 Mutual Friends'),
+                  ],
+                ),
+              ),
             ],
           ),
         ),
@@ -140,6 +168,148 @@ Widget _profileTab(String label, {required bool isActive}) {
         fontSize: 14,
         fontWeight: isActive ? FontWeight.w600 : FontWeight.w500,
       ),
+    ),
+  );
+}
+
+Widget _friendReq(String name, String date, String mutualCount) {
+  return Container(
+    height: 120,
+    width: double.infinity,
+    child: Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Container(
+          height: 70,
+          width: 70,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(35),
+            color: Colors.white,
+          ),
+        ),
+        Container(
+          padding: EdgeInsets.symmetric(vertical: 6),
+          width: 265,
+          child: Column(
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    name,
+                    style: GoogleFonts.inter(
+                      color: Colors.white,
+                      fontSize: 20,
+                      fontWeight: FontWeight(600),
+                    ),
+                  ),
+                  Text(
+                    date,
+                    style: GoogleFonts.inter(
+                      color: Colors.white.withValues(alpha: 0.7),
+                      fontSize: 10,
+                    ),
+                  ),
+                ],
+              ),
+              Row(
+                spacing: 5,
+                mainAxisAlignment: MainAxisAlignment.start,
+                children: [
+                  Text(
+                    mutualCount,
+                    style: GoogleFonts.inter(
+                      color: Colors.white.withValues(alpha: 0.7),
+                      fontSize: 11,
+                    ),
+                  ),
+
+                  // temporary mutual friends avatar
+                  Row(
+                    spacing: 1,
+                    children: [
+                      Container(
+                        height: 10,
+                        width: 10,
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(5),
+                        ),
+                      ),
+                      Container(
+                        height: 10,
+                        width: 10,
+                        decoration: BoxDecoration(
+                          color: Colors.red,
+                          borderRadius: BorderRadius.circular(5),
+                        ),
+                      ),
+                      Container(
+                        height: 10,
+                        width: 10,
+                        decoration: BoxDecoration(
+                          color: Colors.green,
+                          borderRadius: BorderRadius.circular(5),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+              Gap(7),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
+                children: [
+                  Container(
+                    height: 47,
+                    width: 110,
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        Text(
+                          'Accept',
+                          style: GoogleFonts.leagueSpartan(
+                            color: Color.fromRGBO(0, 15, 34, 1),
+                            fontSize: 20,
+                            fontWeight: FontWeight(700),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Container(
+                    height: 50,
+                    width: 110,
+                    decoration: BoxDecoration(
+                      color: Colors.black.withValues(alpha: 0.47),
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        Text(
+                          'Remove',
+                          style: GoogleFonts.leagueSpartan(
+                            color: Colors.white.withAlpha(200),
+                            fontSize: 18,
+                            fontWeight: FontWeight(700),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ],
     ),
   );
 }

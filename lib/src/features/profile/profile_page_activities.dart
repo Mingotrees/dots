@@ -264,7 +264,7 @@ Widget _activityTab(String username, String content, String date) {
                   fontWeight: FontWeight(700),
                 ),
               ),
-              Container(
+              SizedBox(
                 height: 36,
                 width: double.infinity,
                 child: Column(
