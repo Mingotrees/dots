@@ -57,7 +57,7 @@ class AppRouter {
         //   create: (_) => TimerBloc(),
         //   child: const TimerMenu(),
         // ),
-        builder : (context, state) => const ProfilePageActivities(),
+        builder : (context, state) => const ProfilePageFriends(),
       ),
       GoRoute(
         path: '/onboarding',
