@@ -22,6 +22,7 @@ class TaskListPanel extends StatelessWidget {
 	@override
 	Widget build(BuildContext context) {
 		return Container(
+      height: 270,
 			width: double.infinity,
 			padding: const EdgeInsets.fromLTRB(16, 12, 14, 62),
 			decoration: BoxDecoration(

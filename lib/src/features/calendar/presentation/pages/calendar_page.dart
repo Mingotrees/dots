@@ -1,8 +1,8 @@
 import 'package:dots/src/common_widgets/common_widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
 import '../../calendar.dart';
+import 'package:gap/gap.dart';
 
 class CalendarPage extends StatelessWidget {
   const CalendarPage({super.key});
@@ -55,7 +55,7 @@ class CalendarPage extends StatelessWidget {
                             );
                       },
                     ),
-                    const SizedBox(height: 26),
+                    Gap(26),
                     TasksWidget(
                       selectedDate: state.selectedDate,
                       tasks: state.selectedTasks,

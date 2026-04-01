@@ -87,8 +87,8 @@ class _TasksWidgetState extends State<TasksWidget> {
                 onToggle: widget.onToggleTask,
               ),
               Positioned(
-                right: 14,
-                bottom: 12,
+                right: 15,
+                bottom: 45,
                 child: AddTaskButton(
                   onTap: _showAddTaskModal,
                 ),

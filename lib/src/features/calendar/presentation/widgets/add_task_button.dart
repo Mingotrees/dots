@@ -11,8 +11,8 @@ class AddTaskButton extends StatelessWidget {
       onTap: onTap,
       borderRadius: BorderRadius.circular(20),
       child: Container(
-        width: 40,
-        height: 40,
+        width: 50,
+        height: 50,
         decoration: BoxDecoration(
           color: const Color(0xFF0C50A4),
           shape: BoxShape.circle,
