@@ -20,7 +20,8 @@ class HomePage extends StatelessWidget {
           backgroundType: 1,
           child: SafeArea(
             child: ListView(
-              padding: const EdgeInsets.fromLTRB(30, 10, 30, 110),
+
+              padding: const EdgeInsets.fromLTRB(15, 20, 15, 110),
               children: [
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -30,7 +31,7 @@ class HomePage extends StatelessWidget {
                   ],
                 ),
                 const SizedBox(height: 28),
-                const MiniTimerContainer(),
+                Center(child: MiniTimerContainer(),),
                 const SizedBox(height: 28),
                 Center(child: StreakCounter(days: 67)),
                 Center(

@@ -1,0 +1,112 @@
+import 'package:dots/src/common_widgets/common_widgets.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../calendar.dart';
+import 'package:gap/gap.dart';
+
+class CalendarPage extends StatelessWidget {
+  const CalendarPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocProvider(
+      create: (_) {
+        final repository = CalendarRepositoryImpl();
+        return CalendarBloc(
+          getTasksForMonth: GetTasksForMonth(repository),
+          repository: repository,
+        )..add(
+          CalendarMonthLoadRequested(
+            displayedMonth: DateTime(2026, 1, 1),
+            selectedDate: DateTime(2026, 1, 15),
+          ),
+        );
+      },
+      child: Scaffold(
+        body: AppGradientBackground(
+          backgroundType: 1,
+          child: SafeArea(
+            child: BlocBuilder<CalendarBloc, CalendarState>(
+              builder: (context, state) {
+                return ListView(
+                  padding: const EdgeInsets.fromLTRB(30, 10, 30, 110),
+                  children: [
+                    // const CalendarTopBarWidget(),
+                    const SizedBox(height: 22),
+                    CalendarWidget(
+                      displayedMonth: state.displayedMonth,
+                      selectedDate: state.selectedDate,
+                      taskDateKeys: state.taskDateKeys,
+                      onDateSelected: (date) => context
+                          .read<CalendarBloc>()
+                          .add(CalendarDateSelected(date: date)),
+                      onMonthChanged: (monthDate) {
+                        final daysInMonth = DateTime(
+                          monthDate.year,
+                          monthDate.month + 1,
+                          0,
+                        ).day;
+                        final safeDay = state.selectedDate.day.clamp(
+                          1,
+                          daysInMonth,
+                        );
+                        final selected = DateTime(
+                          monthDate.year,
+                          monthDate.month,
+                          safeDay,
+                        );
+
+                        context.read<CalendarBloc>().add(
+                          CalendarMonthLoadRequested(
+                            displayedMonth: DateTime(
+                              monthDate.year,
+                              monthDate.month,
+                              1,
+                            ),
+                            selectedDate: selected,
+                          ),
+                        );
+                      },
+                    ),
+                    Gap(26),
+                    TasksWidget(
+                      selectedDate: state.selectedDate,
+                      tasks: state.selectedTasks,
+                      isLoading: state.status == CalendarStatus.loading,
+                      onToggleTask: (task, isCompleted) =>
+                          context.read<CalendarBloc>().add(
+                            CalendarTaskCompletionToggled(
+                              taskId: task.id,
+                              isCompleted: isCompleted,
+                            ),
+                          ),
+                      onAddTask: (title, subtitle, tabId) async {
+                        context.read<CalendarBloc>().add(
+                          CalendarTaskAddRequested(
+                            date: state.selectedDate,
+                            title: title,
+                            subtitle: subtitle,
+                            tabId: tabId,
+                          ),
+                        );
+                      },
+                    ),
+                    if (state.status == CalendarStatus.failure &&
+                        state.errorMessage != null)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 12),
+                        child: Text(
+                          state.errorMessage!,
+                          style: const TextStyle(color: Colors.redAccent),
+                        ),
+                      ),
+                  ],
+                );
+              },
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
