@@ -101,8 +101,8 @@ class _TasksWidgetState extends State<TasksWidget> {
     final visibleTasks = isCompletedTab
         ? completedTasks
         : isAllTab
-        ? widget.tasks
-        : widget.tasks.where((task) => task.tabId == _selectedTabId).toList();
+        ? activeTasks
+        : activeTasks.where((task) => task.tabId == _selectedTabId).toList();
     final emptyText = isCompletedTab
         ? 'No completed tasks yet.'
         : isAllTab
