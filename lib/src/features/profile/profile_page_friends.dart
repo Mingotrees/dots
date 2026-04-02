@@ -3,6 +3,7 @@ import 'package:dots/src/common_widgets/common_widgets.dart';
 import 'package:gap/gap.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:skeletonizer/skeletonizer.dart';
+import 'package:lucide_icons/lucide_icons.dart';
 
 class ProfilePageFriends extends StatelessWidget {
   const ProfilePageFriends({super.key});
@@ -11,7 +12,7 @@ class ProfilePageFriends extends StatelessWidget {
   Widget build(BuildContext context) {
     const horizontalPadding = 30.0;
     const horizontalPaddingSub = 24.0;
-    const headerSize = 27.0;
+    const headerSize = 25.0;
 
     return Scaffold(
       body: AppGradientBackground(
@@ -142,6 +143,29 @@ class ProfilePageFriends extends StatelessWidget {
                       ],
                     ),
                     _friendReq('Django', '3 days', '10 Mutual Friends'),
+                  ],
+                ),
+              ),
+              Gap(10),
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: horizontalPadding),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  spacing: 10,
+                  children: [
+                    Text(
+                      'Friends',
+                      style: GoogleFonts.inter(
+                        color: Colors.white,
+                        fontSize: headerSize,
+                        fontWeight: FontWeight(700),
+                      ),
+                    ),
+                    _friendModal('Charlie', '12 mutual friends', hasBottom: true),
+                    _friendModal('NicoleCheatz', '1 mutual friend', hasBottom: true),
+                    _friendModal('Adam', '5 mutual friends', hasBottom: true),
+                    _friendModal('Charlie', '12 mutual friends', hasBottom: false),
+                    Gap(20),
                   ],
                 ),
               ),
@@ -305,6 +329,69 @@ Widget _friendReq(String name, String date, String mutualCount) {
                     ),
                   ),
                 ],
+              ),
+            ],
+          ),
+        ),
+      ],
+    ),
+  );
+}
+
+Widget _friendModal(String name, String mutualCount, {required bool hasBottom}) {
+  return Container(
+    width: double.infinity,
+    height: 115,
+    decoration: BoxDecoration(
+      border: Border(
+        bottom: BorderSide(color: Colors.white.withAlpha(150), width: hasBottom ? 1 : 0),
+      ),
+    ),
+    child: Row(
+      crossAxisAlignment: CrossAxisAlignment.center,
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Container(
+          height: 65,
+          width: 65,
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(32.5),
+          ),
+        ),
+        Container(
+          width: 190,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text(
+                name,
+                style: GoogleFonts.inter(
+                  color: Colors.white,
+                  fontSize: 20,
+                  fontWeight: FontWeight(600),
+                ),
+              ),
+              Text(
+                mutualCount,
+                style: GoogleFonts.inter(
+                  color: Colors.white.withAlpha(200),
+                  fontSize: 12,
+                ),
+              ),
+            ],
+          ),
+        ),
+        Container(
+          width: 40,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text(
+                '...',
+                style: GoogleFonts.inter(color: Colors.white, fontSize: 20),
               ),
             ],
           ),
