@@ -82,7 +82,7 @@ class Navbar extends StatelessWidget {
   static const items = [
     NavItem('/', 'assets/icons/home_icon.svg'),
     NavItem('/calendar', 'assets/icons/calendar_icon.svg'),
-    NavItem('/socials', 'assets/icons/socials_icon.svg'),
+    NavItem('/ranking', 'assets/icons/socials_icon.svg'),
     NavItem('/profile', 'assets/icons/profile_icon.svg'),
   ];
 

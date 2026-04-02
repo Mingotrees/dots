@@ -13,7 +13,8 @@ abstract class AuthRepository {
   Future<UserEntity?> signUpWithEmailAndPassword
   ({
     required String email, 
-    required String password
+    required String password,
+    required String username
   });
 
   Future<UserEntity?> signInWithGoogle();

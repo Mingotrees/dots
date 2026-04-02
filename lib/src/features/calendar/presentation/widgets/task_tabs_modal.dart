@@ -49,7 +49,7 @@ class TaskTabsModal extends StatelessWidget {
       child: ListView.separated(
         shrinkWrap: true,
         itemCount: tabs.length,
-        separatorBuilder: (_, __) =>
+        separatorBuilder: (_, _) =>
             const Divider(height: 1, color: Color(0xFF1E3E73)),
         itemBuilder: (context, index) {
           final tab = tabs[index];

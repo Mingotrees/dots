@@ -1,5 +1,9 @@
+import 'package:dots/src/features/authentication/data/datasources/user_profile_datasource.dart';
+import 'package:dots/src/features/authentication/data/repositories/user_profile_repository_impl.dart';
+import 'package:dots/src/features/authentication/domain/repositories/user_profile_repository.dart';
 import 'package:dots/src/features/authentication/presentation/bloc/auth_bloc.dart';
 import 'package:dots/src/features/authentication/presentation/bloc/auth_event.dart';
+import 'package:dots/src/features/authentication/presentation/bloc/user_profile_cubit.dart';
 import 'package:dots/src/utils/app_bloc_observer.dart';
 import 'package:dots/src/features/onboarding/bloc/onboarding_bloc.dart';
 import 'package:dots/src/features/onboarding/bloc/onboarding_event.dart';
@@ -22,6 +26,7 @@ void main() async{
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
+  
   await SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
     DeviceOrientation.portraitDown
@@ -31,6 +36,8 @@ void main() async{
 
   final firebaseDatasource = FirebaseAuthDatasource();
   final authRepository = AuthRepositoryImpl(firebaseDatasource);
+  final userProfileDatasource = UserProfileDatasource();
+  final userProfileRepository = UserProfileRepositoryImpl(userProfileDatasource);
 
   debugPaintSizeEnabled = false;
   runApp(
@@ -42,6 +49,9 @@ void main() async{
         BlocProvider(
           create: (_) => AuthBloc(authRepository)..add(const AuthStarted()),
         ),
+        BlocProvider(
+          create: (_) => UserProfileCubit(userProfileRepository)
+        )
       ],
       child: const MyApp(),
     ),

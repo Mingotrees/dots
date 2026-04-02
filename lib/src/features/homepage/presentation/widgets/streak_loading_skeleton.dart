@@ -35,7 +35,7 @@ class _StreakLoadingSkeletonState extends State<StreakLoadingSkeleton>
   Widget build(BuildContext context) {
     return AnimatedBuilder(
       animation: _anim,
-      builder: (_, __) {
+      builder: (_, _) {
         final opacity = 0.3 + 0.25 * _anim.value;
         return Row(
           children: [
@@ -49,7 +49,7 @@ class _StreakLoadingSkeletonState extends State<StreakLoadingSkeleton>
                   mainAxisSpacing: streakPanelGridSpacing,
                 ),
                 itemCount: 28,
-                itemBuilder: (_, __) => Container(
+                itemBuilder: (_, _) => Container(
                   decoration: BoxDecoration(
                     color: streakPanelCellEmpty.withOpacity(opacity),
                     borderRadius: BorderRadius.circular(streakPanelCellRadius),

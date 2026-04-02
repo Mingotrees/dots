@@ -13,5 +13,4 @@ export 'presentation/widgets/task_tabs.dart';
 export 'presentation/widgets/add_task_button.dart';
 export 'presentation/widgets/mini_dot.dart';
 export 'presentation/widgets/calendar_cell.dart';
-export 'presentation/widgets/calendar.dart';
 export 'presentation/widgets/picker_wheel.dart';

@@ -66,6 +66,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       await _repository.signUpWithEmailAndPassword(
         email: event.email,
         password: event.password,
+        username: event.username
       );
     } on SignupException catch (e) {
       emit(AuthError(e.toString()));

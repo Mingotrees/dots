@@ -39,12 +39,13 @@ class AuthRepositoryImpl implements AuthRepository {
 
   @override
   Future<UserEntity?> signUpWithEmailAndPassword({
-    required String email, required String password
+    required String email, required String password, required String username
   }) async {
     try{
     return await _dataSource.signUpWithEmailAndPassword(
       email: email, 
-      password: password
+      password: password,
+      username : username
       );
     } on firebase_auth.FirebaseAuthException catch (e){
       throw SignupException.fromCode(e.code);

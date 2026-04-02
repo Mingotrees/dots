@@ -1,6 +1,7 @@
 
 import 'package:dots/src/features/calendar/presentation/pages/calendar_page.dart';
 import 'package:dots/src/features/homepage/presentation/pages/home_page.dart';
+import 'package:dots/src/features/ranking/presentation/pages/ranking_page.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:async/async.dart';
@@ -76,15 +77,15 @@ class AppRouter {
         routes: [
           GoRoute(
             path: '/',
-            builder: (context, state) => const HomePage(),
+            builder: (context, state) => const RankingPage(),
           ),
           GoRoute(
             path: '/calendar',
-            builder: (context, state) => const CalendarPage(), // replace later
+            builder: (context, state) => const CalendarPage(),
           ),
           GoRoute(
-            path: '/socials',
-            builder: (context, state) => const HomePage(), // replace later
+            path: '/ranking',
+            builder: (context, state) => const RankingPage(), 
           ),
           GoRoute(
             path: '/profile',

@@ -44,6 +44,7 @@ class _SignUpPageState extends State<SignUpPage> {
       AuthSignUpRequested(
         email: _emailController.text.trim(),
         password: _passwordController.text.trim(),
+        username: _usernameController.text.trim()
       ),
     );
   }
