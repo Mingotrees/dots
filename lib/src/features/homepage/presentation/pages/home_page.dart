@@ -54,8 +54,6 @@ class HomePage extends StatelessWidget {
                 const MiniTimerContainer(),
                 const Gap(28),
 
-                Center(child: MiniTimerContainer()),
-
                 Center(child: StreakCounter(days: 67)),
                 Center(
                   child: SvgPicture.asset(
