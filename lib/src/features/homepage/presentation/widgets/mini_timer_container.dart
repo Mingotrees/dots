@@ -19,15 +19,14 @@ class _MiniTimerContainerState extends State<MiniTimerContainer> {
   @override
   Widget build(BuildContext context) {
     return Wrap(
-      alignment: WrapAlignment.start,
-      crossAxisAlignment: WrapCrossAlignment.start,
-      children: [
-        for(int i = 0; i < 5; i++)
-        TimerWidget(text: items[i], time: "${time[i]}hr30min", color: Colors.green),
+        alignment: WrapAlignment.start,
+        crossAxisAlignment: WrapCrossAlignment.start,
+        children: [
+          for(int i = 0; i < 5; i++)
+          TimerWidget(text: items[i], time: "${time[i]}hr30min", color: Colors.green),
+          MoreTimerButton(),
 
-        MoreTimerButton(),
-
-      ],
+        ],
     );
   }
 }
