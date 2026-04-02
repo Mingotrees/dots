@@ -48,7 +48,7 @@ class FirebaseAuthDatasource {
   }) async {
     final credential = await _auth.createUserWithEmailAndPassword(
       email: email, 
-      password: password
+      password: password,
     );
     final user = credential.user;
     if(user == null) return null;
@@ -58,6 +58,7 @@ class FirebaseAuthDatasource {
       .doc(user.uid)
       .set({
         'email': user.email,
+        'username': username.trim(),
         'profilePic': user.photoURL ?? '',
         'totalProductiveHours': 0,
         'currentStreak': 0,

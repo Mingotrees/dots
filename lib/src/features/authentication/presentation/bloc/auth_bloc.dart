@@ -69,7 +69,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         username: event.username
       );
     } on SignupException catch (e) {
-      emit(AuthError(e.toString()));
+      emit(AuthError(e.message));
       emit(const AuthUnauthenticated());
     } catch(e){
       emit(AuthError('An unexpected error occured'));

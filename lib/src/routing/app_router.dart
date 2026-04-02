@@ -22,34 +22,34 @@ class AppRouter {
       StreamGroup.merge([authBloc.stream, onboardingBloc.stream]),
     ),
 
-    // redirect: (context, state){
+    redirect: (context, state){
       // auth 
-      // final authState = authBloc.state;
-      // final isAuthenticated = authState is AuthAuthenticated;
-      // final isGoingToLogin = state.matchedLocation == '/login';
-      // final isGoingToSignup = state.matchedLocation == '/signup'; // Add this
-      // 
-      // final onboardingState = onboardingBloc.state;
-      // final isOnboardingComplete = onboardingState is OnboardingComplete;
-      // final isOnOnboarding = state.matchedLocation == '/onboarding';
-// 
+      final authState = authBloc.state;
+      final isAuthenticated = authState is AuthAuthenticated;
+      final isGoingToLogin = state.matchedLocation == '/login';
+      final isGoingToSignup = state.matchedLocation == '/signup'; // Add this
+      
+      final onboardingState = onboardingBloc.state;
+      final isOnboardingComplete = onboardingState is OnboardingComplete;
+      final isOnOnboarding = state.matchedLocation == '/onboarding';
+
       // onboarding - redirect to onboarding if not complete
-      // if (!isOnboardingComplete && !isOnOnboarding){
-        // return '/onboarding';
-      // }
-// 
+      if (!isOnboardingComplete && !isOnOnboarding){
+        return '/onboarding';
+      }
+
       // If onboarding complete but not authenticated, allow login and signup pages
-      // if (isOnboardingComplete && !isAuthenticated && !isGoingToLogin && !isGoingToSignup){r
-        // return '/login';
-      // }
-// 
+      if (isOnboardingComplete && !isAuthenticated && !isGoingToLogin && !isGoingToSignup){
+        return '/login';
+      }
+
       // If authenticated, redirect to home from login/signup/onboarding
-      // if (isAuthenticated && (isGoingToLogin || isGoingToSignup || isOnOnboarding)){
-        // return '/';
-      // }
-// 
-      // return null;
-    // },
+      if (isAuthenticated && (isGoingToLogin || isGoingToSignup || isOnOnboarding)){
+        return '/';
+      }
+
+      return null;
+    },
 
     routes: [
       ShellRoute(
