@@ -30,6 +30,7 @@ class HomePage extends StatelessWidget {
 
                   children: [Logo(height: 70, width: 70)],
                 ),
+
                 const Gap(30),
                 const Text(
                   "Welcome Back!",
@@ -52,6 +53,9 @@ class HomePage extends StatelessWidget {
                 const Gap(28),
                 const MiniTimerContainer(),
                 const Gap(28),
+
+                Center(child: MiniTimerContainer()),
+
                 Center(child: StreakCounter(days: 67)),
                 Center(
                   child: SvgPicture.asset(
