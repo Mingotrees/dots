@@ -1,5 +1,6 @@
 import 'package:dots/src/features/homepage/data/datasources/streak_datasource.dart';
 import 'package:dots/src/features/homepage/data/models/monthly_streak_model.dart';
+import 'package:dots/src/features/homepage/domain/entities/monthly_streak.dart';
 import 'package:dots/src/features/homepage/domain/entities/streak_overview_entity.dart';
 import '../../domain/entities/streak_day.dart';
 import '../../domain/repositories/streak_repository.dart';
@@ -16,11 +17,12 @@ class StreakRepositoryImpl implements StreakRepository {
   }
 
   @override
-  Future<MonthlyStreakModel?> getMonth({
+  Future<MonthlyStreak?> getMonth({
     required String userId,
     required String yearMonth,
   }) async {
-    return _datasource.getMonth(userId: userId, yearMonth: yearMonth);
+    final month = await _datasource.getMonth(userId: userId, yearMonth: yearMonth);
+    return month?.toEntity();
   }
 
   @override
@@ -38,6 +40,16 @@ class StreakRepositoryImpl implements StreakRepository {
       userId: userId,
       activeDate: activeDate,
       focusMinutes: focusMinutes,
+    );
+  }
+}
+
+extension on MonthlyStreakModel {
+  MonthlyStreak toEntity() {
+    return MonthlyStreak(
+      daysActive: daysActive,
+      streakCount: streakCount,
+      lastActiveDate: lastActiveDate,
     );
   }
 }

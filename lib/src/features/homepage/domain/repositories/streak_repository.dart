@@ -1,6 +1,6 @@
-import 'package:dots/src/features/homepage/data/models/monthly_streak_model.dart';
 import 'package:dots/src/features/homepage/domain/entities/streak_overview_entity.dart';
 
+import '../entities/monthly_streak.dart';
 import '../entities/streak_day.dart';
  
 abstract class StreakRepository {
@@ -8,7 +8,7 @@ abstract class StreakRepository {
 
   Future<StreakOverviewEntity> getOverview({required String userId});
 
-  Future<MonthlyStreakModel?> getMonth({
+  Future<MonthlyStreak?> getMonth({
     required String userId,
     required String yearMonth,
   });

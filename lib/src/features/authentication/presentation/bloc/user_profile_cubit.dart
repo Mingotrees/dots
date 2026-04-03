@@ -1,17 +1,17 @@
-import 'package:dots/src/features/authentication/domain/repositories/user_profile_repository.dart';
+import 'package:dots/src/features/authentication/domain/usecases/read_user_profile.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'user_profile_state.dart';
 
 class UserProfileCubit extends Cubit<UserProfileState> {
-  final UserProfileRepository _repo;
+  final ReadUserProfile _readUserProfile;
 
-  UserProfileCubit(this._repo) : super(const UserProfileInitial());
+  UserProfileCubit(this._readUserProfile) : super(const UserProfileInitial());
 
   Future<void> loadProfile(String uid) async {
       emit(const UserProfileLoading());
       try {
-        final profile = await _repo.readUserProfile(uid);
+        final profile = await _readUserProfile(uid);
         if (profile == null) {
           emit(const UserProfileError('Profile not found'));
           return;

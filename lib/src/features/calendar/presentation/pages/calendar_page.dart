@@ -11,10 +11,10 @@ class CalendarPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (_) {
-        final repository = CalendarRepositoryImpl();
         return CalendarBloc(
-          getTasksForMonth: GetTasksForMonth(repository),
-          repository: repository,
+          getTasksForMonth: context.read<GetTasksForMonth>(),
+          toggleTaskCompletion: context.read<ToggleTaskCompletion>(),
+          upsertTask: context.read<UpsertTask>(),
         )..add(
           CalendarMonthLoadRequested(
             displayedMonth: DateTime(2026, 1, 1),

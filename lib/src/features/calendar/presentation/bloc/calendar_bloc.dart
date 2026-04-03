@@ -2,21 +2,25 @@ import 'package:bloc/bloc.dart';
 import 'dart:developer' as developer;
 import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:dots/src/features/calendar/domain/entities/calendar_task.dart';
-import 'package:dots/src/features/calendar/domain/repositories/calendar_repository.dart';
 import 'package:dots/src/features/calendar/domain/usecases/get_tasks_for_month.dart';
+import 'package:dots/src/features/calendar/domain/usecases/toggle_task_completion.dart';
+import 'package:dots/src/features/calendar/domain/usecases/upsert_task.dart';
 
 import 'calendar_event.dart';
 import 'calendar_state.dart';
 
 class CalendarBloc extends Bloc<CalendarEvent, CalendarState> {
   final GetTasksForMonth _getTasksForMonth;
-  final CalendarRepository _repository;
+  final ToggleTaskCompletion _toggleTaskCompletion;
+  final UpsertTask _upsertTask;
 
   CalendarBloc({
     required GetTasksForMonth getTasksForMonth,
-    required CalendarRepository repository,
+    required ToggleTaskCompletion toggleTaskCompletion,
+    required UpsertTask upsertTask,
   }) : _getTasksForMonth = getTasksForMonth,
-       _repository = repository,
+       _toggleTaskCompletion = toggleTaskCompletion,
+       _upsertTask = upsertTask,
        super(CalendarState.initial()) {
     on<CalendarMonthLoadRequested>(
       _onMonthLoadRequested,
@@ -144,7 +148,7 @@ class CalendarBloc extends Bloc<CalendarEvent, CalendarState> {
     Emitter<CalendarState> emit,
   ) async {
     try {
-      await _repository.toggleTaskCompletion(
+      await _toggleTaskCompletion(
         taskId: event.taskId,
         isCompleted: event.isCompleted,
       );
@@ -192,7 +196,7 @@ class CalendarBloc extends Bloc<CalendarEvent, CalendarState> {
     );
 
     try {
-      await _repository.upsertTask(task);
+      await _upsertTask(task);
       add(
         CalendarMonthLoadRequested(
           displayedMonth: DateTime(selectedDate.year, selectedDate.month, 1),

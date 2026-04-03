@@ -3,7 +3,7 @@ import 'dart:math';
 import 'package:firebase_auth/firebase_auth.dart' as fb;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:dots/src/features/homepage/domain/repositories/streak_repository.dart';
+import 'package:dots/src/features/homepage/domain/usecases/record_active_session.dart';
 import 'package:dots/src/features/timer/bloc/timer_bloc.dart';
 import 'package:dots/src/features/timer/bloc/timer_event.dart';
 import 'package:dots/src/features/timer/bloc/timer_state.dart';
@@ -24,7 +24,7 @@ class TimerOn extends StatelessWidget {
         final uid = fb.FirebaseAuth.instance.currentUser?.uid;
         if (uid != null) {
           final focusMinutes = max(1, (plannedSeconds / 60).round());
-          await context.read<StreakRepository>().recordActiveSession(
+          await context.read<RecordActiveSession>()(
             userId: uid,
             activeDate: DateTime.now(),
             focusMinutes: focusMinutes,

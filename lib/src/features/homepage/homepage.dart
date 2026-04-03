@@ -12,3 +12,7 @@ export 'package:dots/src/features/timer/timer.dart';
 export 'presentation/bloc/home_page_bloc.dart';
 export 'presentation/bloc/home_page_event.dart';
 export 'presentation/bloc/home_page_state.dart';
+
+//Usecases
+export 'domain/usecases/get_streak_summary.dart';
+export 'domain/usecases/record_active_session.dart';
