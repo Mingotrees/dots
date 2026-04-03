@@ -1,4 +1,3 @@
-
 import 'package:dots/src/features/profile/profile_page.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -11,7 +10,6 @@ import 'package:dots/src/features/timer/timer.dart';
 class AppRouter {
   final AuthBloc authBloc;
   final OnboardingBloc onboardingBloc;
-   
 
   AppRouter(this.authBloc, this.onboardingBloc);
 
@@ -21,60 +19,52 @@ class AppRouter {
     ),
 
     // redirect: (context, state){
-      // //auth 
-      // final authState = authBloc.state;
-      // final isAuthenticated = authState is AuthAuthenticated;
-      // final isGoingToLogin = state.matchedLocation == '/login';
-      // final isGoingToSignup = state.matchedLocation == '/signup'; // Add this
-      
-      // final onboardingState = onboardingBloc.state;
-      // final isOnboardingComplete = onboardingState is OnboardingComplete;
-      // final isOnOnboarding = state.matchedLocation == '/onboarding';
+    // //auth
+    // final authState = authBloc.state;
+    // final isAuthenticated = authState is AuthAuthenticated;
+    // final isGoingToLogin = state.matchedLocation == '/login';
+    // final isGoingToSignup = state.matchedLocation == '/signup'; // Add this
 
-      // //onboarding - redirect to onboarding if not complete
-      // if (!isOnboardingComplete && !isOnOnboarding){
-      //   return '/onboarding';
-      // }
+    // final onboardingState = onboardingBloc.state;
+    // final isOnboardingComplete = onboardingState is OnboardingComplete;
+    // final isOnOnboarding = state.matchedLocation == '/onboarding';
 
-      // // If onboarding complete but not authenticated, allow login and signup pages
-      // if (isOnboardingComplete && !isAuthenticated && !isGoingToLogin && !isGoingToSignup){
-      //   return '/login';
-      // }
+    // //onboarding - redirect to onboarding if not complete
+    // if (!isOnboardingComplete && !isOnOnboarding){
+    //   return '/onboarding';
+    // }
 
-      // // If authenticated, redirect to home from login/signup/onboarding
-      // if (isAuthenticated && (isGoingToLogin || isGoingToSignup || isOnOnboarding)){
-      //   return '/';
-      // }
+    // // If onboarding complete but not authenticated, allow login and signup pages
+    // if (isOnboardingComplete && !isAuthenticated && !isGoingToLogin && !isGoingToSignup){
+    //   return '/login';
+    // }
 
-      // return null;
+    // // If authenticated, redirect to home from login/signup/onboarding
+    // if (isAuthenticated && (isGoingToLogin || isGoingToSignup || isOnOnboarding)){
+    //   return '/';
+    // }
+
+    // return null;
     // },
-
     routes: [
       GoRoute(
-        //Currently the timer, change this later to homepage KUNG NAA NA 
+        //Currently the timer, change this later to homepage KUNG NAA NA
         path: '/',
         // builder: (context, state) => BlocProvider(
         //   create: (_) => TimerBloc(),
         //   child: const TimerMenu(),
         // ),
-        builder : (context, state) => const ProfilePageFriends(),
+        builder: (context, state) => const ProfilePage(),
       ),
       GoRoute(
         path: '/onboarding',
-        builder: (context, state) => const TimerEdit(), 
+        builder: (context, state) => const TimerEdit(),
       ),
-      GoRoute(
-        path: '/login',
-        builder: (context, state) => const LoginPage(), 
-      ),
-      GoRoute(
-        path: '/signup',
-        builder: (context, state) => const SignUpPage(), 
-      ),
+      GoRoute(path: '/login', builder: (context, state) => const LoginPage()),
+      GoRoute(path: '/signup', builder: (context, state) => const SignUpPage()),
     ],
 
-    errorBuilder: (context, state) => Scaffold(
-      body: Center(child: Text('Page not found: ${state.uri}')),
-    ),
+    errorBuilder: (context, state) =>
+        Scaffold(body: Center(child: Text('Page not found: ${state.uri}'))),
   );
 }
