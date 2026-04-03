@@ -6,6 +6,8 @@ import 'package:dots/src/features/timer/bloc/timer_state.dart';
 import 'timer_edit.dart';
 import 'timer_on.dart';
 import 'package:dots/src/common_widgets/common_widgets.dart';
+import 'package:dots/src/features/homepage/presentation/bloc/home_page_bloc.dart';
+import 'package:dots/src/features/homepage/presentation/bloc/home_page_event.dart';
 import 'package:gap/gap.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -66,16 +68,25 @@ class TimerMenu extends StatelessWidget {
               ),
               Gap(33),
               GestureDetector(
-                onTap: () {
+                onTap: () async {
+                  final plannedSeconds = context.read<TimerBloc>().state.duration;
                   context.read<TimerBloc>().add(TimerStarted());
-                  Navigator.of(context).push(
+                  final completed = await Navigator.of(context).push<bool>(
                     MaterialPageRoute(
                       builder: (ctx) => BlocProvider.value(
                         value: context.read<TimerBloc>(),
-                        child: const TimerOn(),
+                        child: TimerOn(plannedSeconds: plannedSeconds),
                       ),
                     ),
                   );
+
+                  if (completed == true && context.mounted) {
+                    try {
+                      context.read<HomePageBloc>().add(LoadStreakSummary());
+                    } catch (_) {
+                      // Timer may be opened outside HomePage; skip refresh in that case.
+                    }
+                  }
                 },
                 child: Container(
                   height: 240,

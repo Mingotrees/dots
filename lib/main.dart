@@ -1,17 +1,17 @@
 import 'package:dots/src/features/authentication/data/datasources/user_profile_datasource.dart';
 import 'package:dots/src/features/authentication/data/repositories/user_profile_repository_impl.dart';
-import 'package:dots/src/features/authentication/domain/repositories/user_profile_repository.dart';
-import 'package:dots/src/features/authentication/presentation/bloc/auth_bloc.dart';
-import 'package:dots/src/features/authentication/presentation/bloc/auth_event.dart';
 import 'package:dots/src/features/authentication/presentation/bloc/user_profile_cubit.dart';
+import 'package:dots/src/features/homepage/data/datasources/streak_datasource.dart';
+import 'package:dots/src/features/homepage/data/repositories/streak_repository_impl.dart';
+import 'package:dots/src/features/homepage/domain/repositories/streak_repository.dart';
 import 'package:dots/src/utils/app_bloc_observer.dart';
+import 'package:dots/src/features/authentication/authentication.dart';
 import 'package:dots/src/features/onboarding/bloc/onboarding_bloc.dart';
 import 'package:dots/src/features/onboarding/bloc/onboarding_event.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'firebase_options.dart';
-import 'package:flutter/rendering.dart';
 import 'package:dots/app.dart';
 import 'package:dots/src/features/authentication/data/datasources/firebase_auth_datasource.dart';
 import 'package:dots/src/features/authentication/data/repositories/auth_repository_impl.dart';
@@ -38,22 +38,28 @@ void main() async{
   final authRepository = AuthRepositoryImpl(firebaseDatasource);
   final userProfileDatasource = UserProfileDatasource();
   final userProfileRepository = UserProfileRepositoryImpl(userProfileDatasource);
+  final streakDatasource = FirebaseStreakDatasource();
+  final streakRepository = StreakRepositoryImpl(streakDatasource);
 
-  debugPaintSizeEnabled = false;
   runApp(
-    MultiBlocProvider(
+    MultiRepositoryProvider(
       providers: [
-        BlocProvider(
-          create: (_) => OnboardingBloc()..add(const OnboardingCheckRequested()),
-        ),
-        BlocProvider(
-          create: (_) => AuthBloc(authRepository)..add(const AuthStarted()),
-        ),
-        BlocProvider(
-          create: (_) => UserProfileCubit(userProfileRepository)
-        )
+        RepositoryProvider<StreakRepository>.value(value: streakRepository),
       ],
-      child: const MyApp(),
-    ),
+      child: MultiBlocProvider(
+        providers: [
+          BlocProvider(
+            create: (_) => OnboardingBloc()..add(const OnboardingCheckRequested()),
+          ),
+          BlocProvider(
+            create: (_) => AuthBloc(authRepository)..add(const AuthStarted()),
+          ),
+          BlocProvider(
+            create: (_) => UserProfileCubit(userProfileRepository)
+          )
+        ],
+        child: const MyApp(),
+      ),
+    )
   );
 }

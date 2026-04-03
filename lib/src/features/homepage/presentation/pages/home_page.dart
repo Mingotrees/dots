@@ -3,7 +3,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:dots/src/common_widgets/common_widgets.dart';
 import 'package:dots/src/features/homepage/homepage.dart';
-import 'package:dots/src/features/homepage/data/repositories/streak_repository_impl.dart';
+import 'package:dots/src/features/homepage/domain/repositories/streak_repository.dart';
 import 'package:dots/src/features/homepage/domain/usecases/get_streak_summary.dart';
 
 class HomePage extends StatelessWidget {
@@ -13,7 +13,7 @@ class HomePage extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (_) =>
-          HomePageBloc(GetStreakSummary(StreakRepositoryImpl()))
+          HomePageBloc(GetStreakSummary(context.read<StreakRepository>()))
             ..add(LoadStreakSummary()),
       child: Scaffold(
         body: AppGradientBackground(

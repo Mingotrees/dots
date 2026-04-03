@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 class PodiumBar extends StatelessWidget {
 
-const PodiumBar({ Key? key }) : super(key: key);
+const PodiumBar({ super.key });
 
   @override
   Widget build(BuildContext context){
