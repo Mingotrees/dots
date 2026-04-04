@@ -1,5 +1,5 @@
-
 import 'package:dots/src/features/calendar/presentation/pages/calendar_page.dart';
+import 'package:dots/src/features/socials/presentation/pages/socials_page.dart';
 import 'package:dots/src/features/homepage/presentation/pages/home_page.dart';
 import 'package:dots/src/features/ranking/presentation/pages/ranking_page.dart';
 import 'package:flutter/material.dart';
@@ -21,36 +21,34 @@ class AppRouter {
     refreshListenable: GoRouterRefreshStream(
       StreamGroup.merge([authBloc.stream, onboardingBloc.stream]),
     ),
-
-    redirect: (context, state){
-      // auth 
-      final authState = authBloc.state;
-      final isAuthenticated = authState is AuthAuthenticated;
-      final isGoingToLogin = state.matchedLocation == '/login';
-      final isGoingToSignup = state.matchedLocation == '/signup'; // Add this
-      
-      final onboardingState = onboardingBloc.state;
-      final isOnboardingComplete = onboardingState is OnboardingComplete;
-      final isOnOnboarding = state.matchedLocation == '/onboarding';
-
-      // onboarding - redirect to onboarding if not complete
-      if (!isOnboardingComplete && !isOnOnboarding){
-        return '/onboarding';
-      }
-
-      // If onboarding complete but not authenticated, allow login and signup pages
-      if (isOnboardingComplete && !isAuthenticated && !isGoingToLogin && !isGoingToSignup){
-        return '/login';
-      }
-
-      // If authenticated, redirect to home from login/signup/onboarding
-      if (isAuthenticated && (isGoingToLogin || isGoingToSignup || isOnOnboarding)){
-        return '/';
-      }
-
-      return null;
-    },
-
+    // redirect: (context, state){
+    // auth
+    // final authState = authBloc.state;
+    // final isAuthenticated = authState is AuthAuthenticated;
+    // final isGoingToLogin = state.matchedLocation == '/login';
+    // final isGoingToSignup = state.matchedLocation == '/signup'; // Add this
+    //
+    // final onboardingState = onboardingBloc.state;
+    // final isOnboardingComplete = onboardingState is OnboardingComplete;
+    // final isOnOnboarding = state.matchedLocation == '/onboarding';
+    //
+    // onboarding - redirect to onboarding if not complete
+    // if (!isOnboardingComplete && !isOnOnboarding){
+    // return '/onboarding';
+    // }
+    //
+    // If onboarding complete but not authenticated, allow login and signup pages
+    // if (isOnboardingComplete && !isAuthenticated && !isGoingToLogin && !isGoingToSignup){r
+    // return '/login';
+    // }
+    //
+    // If authenticated, redirect to home from login/signup/onboarding
+    // if (isAuthenticated && (isGoingToLogin || isGoingToSignup || isOnOnboarding)){
+    // return '/';
+    // }
+    //
+    // return null;
+    // },
     routes: [
       ShellRoute(
         builder: (context, state, child) {
@@ -58,9 +56,9 @@ class AppRouter {
             children: [
               Positioned.fill(child: child),
               ValueListenableBuilder(
-                valueListenable: AppRouter.showNavbar, 
-                builder: (context, isVisible, _){
-                  if(!isVisible) return const SizedBox.shrink();
+                valueListenable: AppRouter.showNavbar,
+                builder: (context, isVisible, _) {
+                  if (!isVisible) return const SizedBox.shrink();
                   return const SafeArea(
                     child: Align(
                       alignment: Alignment.bottomCenter,
@@ -70,22 +68,20 @@ class AppRouter {
                       ),
                     ),
                   );
-                })
+                },
+              ),
             ],
           );
         },
         routes: [
-          GoRoute(
-            path: '/',
-            builder: (context, state) => const RankingPage(),
-          ),
+          GoRoute(path: '/', builder: (context, state) => const HomePage()),
           GoRoute(
             path: '/calendar',
             builder: (context, state) => const CalendarPage(),
           ),
           GoRoute(
-            path: '/ranking',
-            builder: (context, state) => const RankingPage(), 
+            path: '/socials',
+            builder: (context, state) => const SocialsPage(),
           ),
           GoRoute(
             path: '/profile',
@@ -97,18 +93,12 @@ class AppRouter {
         path: '/onboarding',
         builder: (context, state) => const OnboardingFlow(),
       ),
-      GoRoute(
-        path: '/login',
-        builder: (context, state) => const LoginPage(),
-      ),
-      GoRoute(
-        path: '/signup',
-        builder: (context, state) => const SignUpPage(),
-      ),
+      GoRoute(path: '/login', builder: (context, state) => const LoginPage()),
+      GoRoute(path: '/signup', builder: (context, state) => const SignUpPage()),
     ],
 
-    errorBuilder: (context, state) => Scaffold(
-      body: Center(child: Text('Page not found: ${state.uri}')),
-    ),
+    errorBuilder: (context, state) =>
+        Scaffold(body: Center(child: Text('Page not found: ${state.uri}'))),
   );
 }
+
