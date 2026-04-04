@@ -1,10 +1,15 @@
 export 'presentation/widgets/calendar.dart';
 export 'presentation/widgets/tasks.dart';
 export 'domain/entities/calendar_task.dart';
+export 'domain/entities/task_tab.dart';
 export 'domain/repositories/calendar_repository.dart';
 export 'domain/usecases/get_tasks_for_month.dart';
+export 'domain/usecases/get_task_tabs.dart';
+export 'domain/usecases/create_task_tab.dart';
 export 'domain/usecases/upsert_task.dart';
 export 'domain/usecases/toggle_task_completion.dart';
+export 'data/datasources/calendar_datasource.dart';
+export 'data/datasources/firebase_calendar_task_datasource.dart';
 export 'data/repositories/calendar_repository_impl.dart';
 export 'presentation/bloc/calendar_bloc.dart';
 export 'presentation/bloc/calendar_event.dart';

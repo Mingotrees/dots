@@ -1,4 +1,3 @@
-import 'package:dots/src/features/ranking/presentation/widgets/podium_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:dots/src/common_widgets/common_widgets.dart';
 import 'package:gap/gap.dart';

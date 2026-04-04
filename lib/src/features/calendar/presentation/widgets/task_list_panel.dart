@@ -4,7 +4,7 @@ import 'package:google_fonts/google_fonts.dart';
 import '../../calendar.dart';
 
 class TaskListPanel extends StatelessWidget {
-	TaskListPanel({
+	const TaskListPanel({
 		super.key,
 		required this.tasks,
 		required this.isLoading,
