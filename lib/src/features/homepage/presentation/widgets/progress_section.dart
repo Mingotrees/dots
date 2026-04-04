@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'stats_card.dart';
 
 class ProgressSection extends StatelessWidget {
   final String title;

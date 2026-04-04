@@ -1,4 +1,5 @@
 import '../entities/calendar_task.dart';
+import '../entities/task_tab.dart';
 
 abstract class CalendarRepository {
   Future<List<CalendarTask>> getTasksForMonth({
@@ -14,4 +15,8 @@ abstract class CalendarRepository {
     required String taskId,
     required bool isCompleted,
   });
+
+  Future<List<TaskTab>> getTabs();
+
+  Future<void> createTab({required String label});
 }

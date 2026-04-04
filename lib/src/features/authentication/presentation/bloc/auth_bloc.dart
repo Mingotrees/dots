@@ -2,16 +2,33 @@ import 'dart:async';
 import 'package:dots/src/features/features.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../domain/entities/user.dart';
-import '../../domain/repositories/auth_repository.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:firebase_auth/firebase_auth.dart' as fb;
 
 
 class AuthBloc extends Bloc<AuthEvent, AuthState> {
-  final AuthRepository _repository;
+  final WatchAuthState _watchAuthState;
+  final SignInWithEmailAndPassword _signInWithEmailAndPassword;
+  final SignUpWithEmailAndPassword _signUpWithEmailAndPassword;
+  final SignInWithGoogle _signInWithGoogle;
+  final SignInWithFacebook _signInWithFacebook;
+  final SignOut _signOut;
   StreamSubscription<UserEntity?>? _sub;
 
-  AuthBloc(this._repository) : super(const AuthInitial()) {
+  AuthBloc({
+    required WatchAuthState watchAuthState,
+    required SignInWithEmailAndPassword signInWithEmailAndPassword,
+    required SignUpWithEmailAndPassword signUpWithEmailAndPassword,
+    required SignInWithGoogle signInWithGoogle,
+    required SignInWithFacebook signInWithFacebook,
+    required SignOut signOut,
+  }) : _watchAuthState = watchAuthState,
+       _signInWithEmailAndPassword = signInWithEmailAndPassword,
+       _signUpWithEmailAndPassword = signUpWithEmailAndPassword,
+       _signInWithGoogle = signInWithGoogle,
+       _signInWithFacebook = signInWithFacebook,
+       _signOut = signOut,
+       super(const AuthInitial()) {
     on<AuthStarted>(_onStarted);
     on<AuthUserChanged>(_onUserChanged);
     on<AuthSignInRequested>(_onSignInRequested);
@@ -24,7 +41,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   void _onStarted(AuthStarted event, Emitter<AuthState> emit) {
     emit(const AuthLoading());
     _sub?.cancel();
-    _sub = _repository.authStateChanges().listen((user) {
+    _sub = _watchAuthState().listen((user) {
       add(AuthUserChanged(user));
     });
   }
@@ -44,7 +61,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   ) async {
     emit(const AuthLoading());
     try {
-      await _repository.signInWithEmailAndPassword(
+      await _signInWithEmailAndPassword(
         email: event.email,
         password: event.password,
       );
@@ -63,12 +80,13 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   ) async {
     emit(const AuthLoading());
     try {
-      await _repository.signUpWithEmailAndPassword(
+      await _signUpWithEmailAndPassword(
         email: event.email,
         password: event.password,
+        username: event.username
       );
     } on SignupException catch (e) {
-      emit(AuthError(e.toString()));
+      emit(AuthError(e.message));
       emit(const AuthUnauthenticated());
     } catch(e){
       emit(AuthError('An unexpected error occured'));
@@ -82,7 +100,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   ) async {
     emit(const AuthLoading());
     try {
-      await _repository.signInWithGoogle();      
+      await _signInWithGoogle();
     } on GoogleSignInException catch (e) {
       if (e.code != GoogleSignInExceptionCode.canceled) {
         emit(AuthError(e.toString()));
@@ -100,7 +118,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   ) async {
     emit(const AuthLoading());
     try {
-      await _repository.signInWithFacebook();
+      await _signInWithFacebook();
     } on LoginException catch (e) {
       emit(AuthError(e.toString()));
       emit(const AuthUnauthenticated());
@@ -122,7 +140,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   ) async {
     emit(const AuthLoading());
     try{
-      await _repository.signOut();
+      await _signOut();
     } on SignOutException catch (e){
       emit(AuthError(e.message));
     } catch(e) {

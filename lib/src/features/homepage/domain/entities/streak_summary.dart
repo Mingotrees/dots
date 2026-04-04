@@ -16,7 +16,7 @@ class StreakSummary {
   String get formattedTotal {
     final h = totalFocusMinutes ~/ 60;
     final m = totalFocusMinutes % 60;
-    return '${h} Hrs ${m} Min';
+    return '$h Hrs $m Min';
   }
 
   int get activeDays => days.where((d) => d.isActive).length;

@@ -58,3 +58,21 @@ class CalendarTaskAddRequested extends CalendarEvent {
   @override
   List<Object?> get props => [date, title, subtitle, tabId];
 }
+
+class CalendarTabSelected extends CalendarEvent {
+  const CalendarTabSelected({required this.tabId});
+
+  final String tabId;
+
+  @override
+  List<Object?> get props => [tabId];
+}
+
+class CalendarTabCreateRequested extends CalendarEvent {
+  const CalendarTabCreateRequested({required this.label});
+
+  final String label;
+
+  @override
+  List<Object?> get props => [label];
+}

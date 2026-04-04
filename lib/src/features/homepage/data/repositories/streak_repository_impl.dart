@@ -1,48 +1,55 @@
-// Swap the stub datasource below with your real local DB (Isar / sqflite / Drift)
-// or remote API call — the domain layer stays untouched either way.
-
+import 'package:dots/src/features/homepage/data/datasources/streak_datasource.dart';
+import 'package:dots/src/features/homepage/data/models/monthly_streak_model.dart';
+import 'package:dots/src/features/homepage/domain/entities/monthly_streak.dart';
+import 'package:dots/src/features/homepage/domain/entities/streak_overview_entity.dart';
 import '../../domain/entities/streak_day.dart';
 import '../../domain/repositories/streak_repository.dart';
 
+
 class StreakRepositoryImpl implements StreakRepository {
-  // Inject your real datasource here via constructor
-  // final StreakLocalDataSource _local;
-  // StreakRepositoryImpl(this._local);
+  StreakRepositoryImpl(this._datasource);
+
+  final StreakDatasource _datasource;
 
   @override
   Future<List<StreakDay>> getRecentDays({required int days}) async {
-    // ── Replace with real datasource call ────────────────────────────
-    // final records = await _local.fetchSessions(from: DateTime.now().subtract(Duration(days: days)));
-    // return records.map(_toEntity).toList();
-    // ─────────────────────────────────────────────────────────────────
+    return _datasource.getRecentDays(days: days);
+  }
 
-    // Stub data for UI development
-    final now = DateTime.now();
-    final rawMinutes = [
-      120, 120, 90, 45, 0, 200, 150,
-      60,  0, 0,  80, 180, 30, 110,
-      0, 240, 95,  0,  70, 130, 20,
-      160, 0,  0,  50, 210, 90, 180,
-    ];
+  @override
+  Future<MonthlyStreak?> getMonth({
+    required String userId,
+    required String yearMonth,
+  }) async {
+    final month = await _datasource.getMonth(userId: userId, yearMonth: yearMonth);
+    return month?.toEntity();
+  }
 
-    return List.generate(days, (i) {
-      final date = now.subtract(Duration(days: days - 1 - i));
-      final total = i < rawMinutes.length ? rawMinutes[i] : 0;
+  @override
+  Future<StreakOverviewEntity> getOverview({required String userId}) async {
+    return _datasource.getOverview(userId: userId);
+  }
 
-      // Distribute minutes across categories proportionally for the stub
-      final Map<TimerCategory, int> breakdown = {};
-      if (total > 0) {
-        breakdown[TimerCategory.deepWork]    = (total * 0.5).round();
-        breakdown[TimerCategory.shallowWork] = (total * 0.2).round();
-        breakdown[TimerCategory.breakTime]   = (total * 0.2).round();
-        breakdown[TimerCategory.exercise]    = (total * 0.1).round();
-      }
+  @override
+  Future<void> recordActiveSession({
+    required String userId,
+    required DateTime activeDate,
+    required int focusMinutes,
+  }) async {
+    await _datasource.recordActiveSession(
+      userId: userId,
+      activeDate: activeDate,
+      focusMinutes: focusMinutes,
+    );
+  }
+}
 
-      return StreakDay(
-        date: date,
-        totalFocusMinutes: total,
-        minutesByCategory: breakdown,
-      );
-    });
+extension on MonthlyStreakModel {
+  MonthlyStreak toEntity() {
+    return MonthlyStreak(
+      daysActive: daysActive,
+      streakCount: streakCount,
+      lastActiveDate: lastActiveDate,
+    );
   }
 }

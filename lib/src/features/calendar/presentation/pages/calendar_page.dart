@@ -11,10 +11,12 @@ class CalendarPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (_) {
-        final repository = CalendarRepositoryImpl();
         return CalendarBloc(
-          getTasksForMonth: GetTasksForMonth(repository),
-          repository: repository,
+          getTasksForMonth: context.read<GetTasksForMonth>(),
+          getTaskTabs: context.read<GetTaskTabs>(),
+          createTaskTab: context.read<CreateTaskTab>(),
+          toggleTaskCompletion: context.read<ToggleTaskCompletion>(),
+          upsertTask: context.read<UpsertTask>(),
         )..add(
           CalendarMonthLoadRequested(
             displayedMonth: DateTime(2026, 1, 1),
@@ -72,6 +74,8 @@ class CalendarPage extends StatelessWidget {
                     TasksWidget(
                       selectedDate: state.selectedDate,
                       tasks: state.selectedTasks,
+                      tabs: state.tabs,
+                      selectedTabId: state.selectedTabId,
                       isLoading: state.status == CalendarStatus.loading,
                       onToggleTask: (task, isCompleted) =>
                           context.read<CalendarBloc>().add(
@@ -88,6 +92,16 @@ class CalendarPage extends StatelessWidget {
                             subtitle: subtitle,
                             tabId: tabId,
                           ),
+                        );
+                      },
+                      onTabSelected: (tabId) {
+                        context.read<CalendarBloc>().add(
+                          CalendarTabSelected(tabId: tabId),
+                        );
+                      },
+                      onCreateTab: (label) {
+                        context.read<CalendarBloc>().add(
+                          CalendarTabCreateRequested(label: label),
                         );
                       },
                     ),

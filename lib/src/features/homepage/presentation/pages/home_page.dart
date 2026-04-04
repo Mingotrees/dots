@@ -13,9 +13,8 @@ class HomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (_) =>
-          HomePageBloc(GetStreakSummary(StreakRepositoryImpl()))
-            ..add(LoadStreakSummary()),
+      create: (_) => HomePageBloc(context.read<GetStreakSummary>())
+        ..add(LoadStreakSummary()),
       child: Scaffold(
         body: AppGradientBackground(
           backgroundType: 1,

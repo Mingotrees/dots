@@ -82,7 +82,7 @@ class Navbar extends StatelessWidget {
   static const items = [
     NavItem('/', 'assets/icons/home_icon.svg'),
     NavItem('/calendar', 'assets/icons/calendar_icon.svg'),
-    NavItem('/socials', 'assets/icons/socials_icon.svg'),
+    NavItem('/ranking', 'assets/icons/socials_icon.svg'),
     NavItem('/profile', 'assets/icons/profile_icon.svg'),
   ];
 
@@ -196,70 +196,75 @@ class TimerWidget extends StatelessWidget {
   final String text;
   final String time;
   final Color color;
+  final VoidCallback? onTap;
 
   const TimerWidget({
     super.key,
     required this.text,
     required this.time,
     required this.color,
+    this.onTap,
   });
 
 // ...existing code...
   @override
   Widget build(BuildContext context) {
-    return Container(
-      margin: EdgeInsets.all(5),
-      width: 160,
-      height: 75,
-      padding: EdgeInsets.symmetric(horizontal: 10, vertical: 10),
-      decoration: BoxDecoration(
-        color: Color(0xff000F22),
-        borderRadius: BorderRadius.circular(16),
-      ),
-      child: Row(
-          spacing: 5,
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Container(
-              width: 10,
-              height: 10,
-              decoration: BoxDecoration(
-                color: color,
-                borderRadius: BorderRadius.circular(20),
-              ),
-            ),
-            
-            SizedBox(
-              width: 70,
-              child: Text(
-                text,
-                style: GoogleFonts.inter(color: Colors.white, fontSize: 16),
-                softWrap: true,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-              ),
-            ),
-
-            Text(
-              '|',
-              style: GoogleFonts.inter(color: Colors.white, fontSize: 30),
-            ),
-
-            Expanded(
-              child: Text(
-                softWrap: true,
-                time,
-                textAlign: TextAlign.center,
-                style: GoogleFonts.leagueSpartan(
-                  color: Colors.white,
-                  fontSize: 15,
-                  fontWeight: FontWeight.w800,
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        margin: EdgeInsets.all(5),
+        width: 160,
+        height: 75,
+        padding: EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+        decoration: BoxDecoration(
+          color: Color(0xff000F22),
+          borderRadius: BorderRadius.circular(16),
+        ),
+        child: Row(
+            spacing: 5,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Container(
+                width: 10,
+                height: 10,
+                decoration: BoxDecoration(
+                  color: color,
+                  borderRadius: BorderRadius.circular(20),
                 ),
               ),
-            ),
-          ],
-        ),
-      );
+
+              SizedBox(
+                width: 70,
+                child: Text(
+                  text,
+                  style: GoogleFonts.inter(color: Colors.white, fontSize: 16),
+                  softWrap: true,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+
+              Text(
+                '|',
+                style: GoogleFonts.inter(color: Colors.white, fontSize: 30),
+              ),
+
+              Expanded(
+                child: Text(
+                  softWrap: true,
+                  time,
+                  textAlign: TextAlign.center,
+                  style: GoogleFonts.leagueSpartan(
+                    color: Colors.white,
+                    fontSize: 15,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+              ),
+            ],
+          ),
+      ),
+    );
   }
 }
 

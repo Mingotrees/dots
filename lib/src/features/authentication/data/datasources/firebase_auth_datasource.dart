@@ -1,3 +1,4 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart' as fb;
 import '../models/user_model.dart';
 import 'package:google_sign_in/google_sign_in.dart';
@@ -43,13 +44,29 @@ class FirebaseAuthDatasource {
   Future<UserModel?> signUpWithEmailAndPassword({
     required String email,
     required String password,
+    required String username
   }) async {
     final credential = await _auth.createUserWithEmailAndPassword(
       email: email, 
-      password: password
+      password: password,
     );
     final user = credential.user;
-    return user == null ?  null : UserModel.fromFirebase(user);
+    if(user == null) return null;
+
+    await FirebaseFirestore.instance
+      .collection('users')
+      .doc(user.uid)
+      .set({
+        'email': user.email,
+        'username': username.trim(),
+        'profilePic': user.photoURL ?? '',
+        'totalProductiveHours': 0,
+        'currentStreak': 0,
+        'longestStreak': 0,
+        'friendsCount': 0,
+      });
+    
+    return UserModel.fromFirebase(user);
   }
 
   
@@ -66,7 +83,11 @@ class FirebaseAuthDatasource {
       final userCredential = await _auth.signInWithCredential(credential);
       
       final user = userCredential.user;
-      return user == null ? null : UserModel.fromFirebase(user);
+      if(user == null) return null;
+
+      await ensureUserDoc(user: user);
+      
+      return UserModel.fromFirebase(user);
 
     } on GoogleSignInException catch (e) {
       if (e.code == GoogleSignInExceptionCode.canceled) return null;
@@ -90,7 +111,10 @@ class FirebaseAuthDatasource {
     final userCredential = await _auth.signInWithCredential(credential);
 
     final user = userCredential.user;
-    return user == null ? null : UserModel.fromFirebase(user);
+    if(user == null) return null;
+
+    await ensureUserDoc(user: user);      
+    return UserModel.fromFirebase(user);
   }
 
 
@@ -99,4 +123,23 @@ class FirebaseAuthDatasource {
     _googleSignIn.signOut();
   }
 
+  Future<void> ensureUserDoc({
+    required fb.User user,
+  }) async {
+    final doc = FirebaseFirestore.instance.collection('users').doc(user.uid);
+    final snap = await doc.get();
+    
+    if (!snap.exists) {
+      await doc.set({
+        'username': user.displayName ?? '',
+        'email': user.email ?? '',
+        'profilePic': user.photoURL ?? '',
+        'createdAt': FieldValue.serverTimestamp(),
+        'totalProductiveHours': 0,
+        'currentStreak': 0,
+        'longestStreak': 0,
+        'friendsCount': 0,
+      });
+    }
+  }
 }

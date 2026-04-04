@@ -1,6 +1,7 @@
 import 'package:dots/src/features/calendar/presentation/pages/calendar_page.dart';
 import 'package:dots/src/features/socials/presentation/pages/socials_page.dart';
 import 'package:dots/src/features/homepage/presentation/pages/home_page.dart';
+import 'package:dots/src/features/ranking/presentation/pages/ranking_page.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:async/async.dart';
@@ -20,7 +21,6 @@ class AppRouter {
     refreshListenable: GoRouterRefreshStream(
       StreamGroup.merge([authBloc.stream, onboardingBloc.stream]),
     ),
-
     // redirect: (context, state){
     // auth
     // final authState = authBloc.state;
@@ -77,7 +77,7 @@ class AppRouter {
           GoRoute(path: '/', builder: (context, state) => const HomePage()),
           GoRoute(
             path: '/calendar',
-            builder: (context, state) => const CalendarPage(), // replace later
+            builder: (context, state) => const CalendarPage(),
           ),
           GoRoute(
             path: '/socials',
