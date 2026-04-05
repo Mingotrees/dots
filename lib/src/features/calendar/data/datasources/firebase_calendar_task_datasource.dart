@@ -45,7 +45,7 @@ class FirebaseCalendarTaskDatasource implements CalendarDatasource {
     return [
       TaskTabModel(
         id: 'all',
-        label: 'All',
+        tabName: 'All',
         sortOrder: 0,
         isSystem: true,
         createdAt: now,
@@ -53,7 +53,7 @@ class FirebaseCalendarTaskDatasource implements CalendarDatasource {
       ),
       TaskTabModel(
         id: 'completed',
-        label: 'Completed',
+        tabName: 'Completed',
         sortOrder: 1,
         isSystem: true,
         createdAt: now,
@@ -185,13 +185,15 @@ class FirebaseCalendarTaskDatasource implements CalendarDatasource {
     if (userId == null) return;
 
     final now = DateTime.now();
+    final tabId = tab.id.isEmpty ? _tabsRef(userId).doc().id : tab.id;
     final payload = {
       ...tab.toMap(),
+      'id': tabId,
       'createdAt': Timestamp.fromDate(tab.createdAt ?? now),
       'updatedAt': Timestamp.fromDate(now),
     };
 
-    await _tabsRef(userId).doc(tab.id).set(payload, SetOptions(merge: true));
+    await _tabsRef(userId).doc(tabId).set(payload, SetOptions(merge: true));
   }
 
   @override

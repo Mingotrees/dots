@@ -25,7 +25,7 @@ service cloud.firestore {
     function isTabData() {
       return request.resource.data.keys().hasOnly([
         'id',
-        'label',
+        'tabName',
         'sortOrder',
         'isSystem',
         'createdAt',
