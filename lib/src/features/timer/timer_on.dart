@@ -1,5 +1,9 @@
+import 'dart:math';
+
+import 'package:firebase_auth/firebase_auth.dart' as fb;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:dots/src/features/homepage/domain/usecases/record_active_session.dart';
 import 'package:dots/src/features/timer/bloc/timer_bloc.dart';
 import 'package:dots/src/features/timer/bloc/timer_event.dart';
 import 'package:dots/src/features/timer/bloc/timer_state.dart';
@@ -8,14 +12,28 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:gap/gap.dart';
 
 class TimerOn extends StatelessWidget {
-  const TimerOn({super.key});
+  final int plannedSeconds;
+
+  const TimerOn({super.key, required this.plannedSeconds});
 
   @override
   Widget build(BuildContext context) {
     return BlocListener<TimerBloc, TimerState>(
       listenWhen: (previous, current) => current.status == TimerStatus.completed,
-      listener: (context, state) {
-        Navigator.of(context).pop();
+      listener: (context, state) async {
+        final uid = fb.FirebaseAuth.instance.currentUser?.uid;
+        if (uid != null) {
+          final focusMinutes = max(1, (plannedSeconds / 60).round());
+          await context.read<RecordActiveSession>()(
+            userId: uid,
+            activeDate: DateTime.now(),
+            focusMinutes: focusMinutes,
+          );
+        }
+
+        if (context.mounted) {
+          Navigator.of(context).pop(true);
+        }
       },
       child: Scaffold(
         body: AppGradientBackground(
@@ -24,7 +42,7 @@ class TimerOn extends StatelessWidget {
             behavior: HitTestBehavior.opaque,
             onLongPress: () {
               context.read<TimerBloc>().add(TimerStopped());
-              Navigator.of(context).pop();
+              Navigator.of(context).pop(false);
             },
             child: SizedBox.expand(
               child: Column(

@@ -39,12 +39,13 @@ class AuthRepositoryImpl implements AuthRepository {
 
   @override
   Future<UserEntity?> signUpWithEmailAndPassword({
-    required String email, required String password
+    required String email, required String password, required String username
   }) async {
     try{
     return await _dataSource.signUpWithEmailAndPassword(
       email: email, 
-      password: password
+      password: password,
+      username : username
       );
     } on firebase_auth.FirebaseAuthException catch (e){
       throw SignupException.fromCode(e.code);
@@ -57,9 +58,9 @@ class AuthRepositoryImpl implements AuthRepository {
   UserEntity? getCurrentUser() => _dataSource.getCurrentUser();
   
   @override
-  Future<UserEntity?> signInWithGoogle() {
+  Future<UserEntity?> signInWithGoogle() async {
     try{
-      return _dataSource.signInWithGoogle();
+      return await _dataSource.signInWithGoogle();
     } on firebase_auth.FirebaseAuthException catch (e){
       throw LoginException.fromCode(e.code);
     } catch(_){
@@ -68,9 +69,9 @@ class AuthRepositoryImpl implements AuthRepository {
   }
   
   @override
-  Future<UserEntity?> signInWithFacebook() {
+  Future<UserEntity?> signInWithFacebook() async {
     try{
-      return _dataSource.signInWithFacebook();
+      return await _dataSource.signInWithFacebook();
     } on firebase_auth.FirebaseAuthException catch (e){
       throw LoginException.fromCode(e.code);
     } catch(_){

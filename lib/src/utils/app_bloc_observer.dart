@@ -5,26 +5,26 @@ class AppBlocObserver extends BlocObserver{
   @override
   void onCreate(BlocBase bloc){
     super.onCreate(bloc);
-    debugPrint('   onCreate -- ${bloc.runtimeType}');
+    debugPrint(' 🟡 onCreate -- ${bloc.runtimeType}');
   }
 
   @override
   void onEvent(Bloc bloc, Object? event){
     super.onEvent(bloc, event);
-    debugPrint('   onEvent -- ${bloc.runtimeType}, $event');
+    debugPrint(' 🟣 onEvent -- ${bloc.runtimeType}, $event');
   }
 
   @override
   void onChange(BlocBase bloc, Change change){
     super.onChange(bloc, change);
-    debugPrint('   onChange -- ${bloc.runtimeType}');
-    debugPrint('   Current: ${change.currentState}');
-    debugPrint('   Next: ${change.nextState}');
+    debugPrint(' 🔴 onChange -- ${bloc.runtimeType}');
+    debugPrint(' 🟢 Current: ${change.currentState}');
+    debugPrint(' 🔵 Next: ${change.nextState}');
   }
 
   @override
   void onError(BlocBase bloc, Object error, StackTrace stackTrace) {
-    debugPrint('   onError -- ${bloc.runtimeType}, $error');
+    debugPrint(' ⚫ onError -- ${bloc.runtimeType}, $error');
     super.onError(bloc, error, stackTrace);
   }
 
@@ -32,7 +32,7 @@ class AppBlocObserver extends BlocObserver{
   @override
   void onClose(BlocBase bloc) {
     super.onClose(bloc);
-    debugPrint('   onClose -- ${bloc.runtimeType}');
+    debugPrint(' ⚪ onClose -- ${bloc.runtimeType}');
   }
 
 }

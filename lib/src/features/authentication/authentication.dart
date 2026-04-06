@@ -22,3 +22,12 @@ export 'presentation/pages/signup_page.dart';
 export 'package:dots/src/exceptions/login_exception.dart';
 export 'package:dots/src/exceptions/signup_exception.dart';
 export 'package:dots/src/exceptions/signout_exception.dart';
+
+//usecases
+export 'domain/usecases/watch_auth_state.dart';
+export 'domain/usecases/sign_in_with_email_and_password.dart';
+export 'domain/usecases/sign_up_with_email_and_password.dart';
+export 'domain/usecases/sign_in_with_google.dart';
+export 'domain/usecases/sign_in_with_facebook.dart';
+export 'domain/usecases/sign_out.dart';
+export 'domain/usecases/read_user_profile.dart';
