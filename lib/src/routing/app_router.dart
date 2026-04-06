@@ -1,3 +1,4 @@
+import 'package:dots/src/features/profile/profile_page.dart';
 import 'package:dots/src/features/calendar/presentation/pages/calendar_page.dart';
 import 'package:dots/src/features/socials/presentation/pages/socials_page.dart';
 import 'package:dots/src/features/homepage/presentation/pages/home_page.dart';
@@ -8,6 +9,7 @@ import 'package:async/async.dart';
 import 'package:dots/src/features/authentication/authentication.dart';
 import 'package:dots/src/features/onboarding/onboarding.dart';
 import 'package:dots/src/utils/go_router_refresh.dart';
+import 'package:dots/src/features/timer/timer.dart';
 import 'package:dots/src/common_widgets/common_widgets.dart';
 
 class AppRouter {
@@ -22,6 +24,7 @@ class AppRouter {
       StreamGroup.merge([authBloc.stream, onboardingBloc.stream]),
     ),
     // redirect: (context, state){
+    // //auth
     // auth
     // final authState = authBloc.state;
     // final isAuthenticated = authState is AuthAuthenticated;
