@@ -21,7 +21,7 @@ class TaskTabs extends StatelessWidget {
 
   static const _tabHorizontalPadding = 18.0;
   static const _tabVerticalPadding = 8.0;
-  static const _tabSpacing = 14.0;
+  static const _tabSpacing = 0.0;
   static const _listSpacing = 16.0;
 
   double _measureTextWidth(String text, TextStyle style) {
@@ -201,28 +201,38 @@ class TaskTabs extends StatelessWidget {
           }
         }
 
+        // On very narrow widths, keep one tab visible and allow horizontal
+        // scroll so the overflow action stays reachable.
+        if (displayTabs.isNotEmpty && visibleCount == 0) {
+          visibleCount = 1;
+          needsMore = true;
+        }
+
         final visibleTabs = displayTabs.take(visibleCount).toList();
 
         return Row(
           children: [
             Expanded(
-              child: Row(
-                children: [
-                  for (int i = 0; i < visibleTabs.length; i++) ...[
-                    _buildTabButton(
-                      context,
-                      tab: visibleTabs[i],
-                      isSelected: visibleTabs[i].id == selectedTabId,
-                    ),
-                    if (i != visibleTabs.length - 1)
-                      const SizedBox(width: _tabSpacing),
+              child: SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: Row(
+                  children: [
+                    for (int i = 0; i < visibleTabs.length; i++) ...[
+                      _buildTabButton(
+                        context,
+                        tab: visibleTabs[i],
+                        isSelected: visibleTabs[i].id == selectedTabId,
+                      ),
+                      if (i != visibleTabs.length - 1)
+                        const SizedBox(width: _tabSpacing),
+                    ],
+                    if (needsMore) ...[
+                      if (visibleTabs.isNotEmpty)
+                        const SizedBox(width: _tabSpacing),
+                      _buildMoreButton(context),
+                    ],
                   ],
-                  if (needsMore) ...[
-                    if (visibleTabs.isNotEmpty)
-                      const SizedBox(width: _tabSpacing),
-                    _buildMoreButton(context),
-                  ],
-                ],
+                ),
               ),
             ),
             const SizedBox(width: _listSpacing),

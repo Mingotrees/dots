@@ -61,7 +61,8 @@ class SocialsPageView extends StatelessWidget {
                 return ListView(
                   padding: const EdgeInsets.fromLTRB(24, 12, 24, 110),
                   children: [
-                    const SocialsHeader(),
+                    Header(),
+                    // const SocialsHeader(),
                     const Gap(26),
                     SocialsPodium(topThree: state.leaderboard.take(3).toList()),
                     const Gap(22),

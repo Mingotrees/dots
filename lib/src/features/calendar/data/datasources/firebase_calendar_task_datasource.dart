@@ -1,4 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'dart:developer' as developer;
 import 'package:dots/src/features/calendar/data/datasources/calendar_datasource.dart';
 import 'package:dots/src/features/calendar/data/models/calendar_task_model.dart';
 import 'package:dots/src/features/calendar/data/models/task_tab_model.dart';
@@ -65,14 +66,26 @@ class FirebaseCalendarTaskDatasource implements CalendarDatasource {
   Future<void> _ensureDefaultTabs(String userId) async {
     final now = DateTime.now();
     final defaults = _defaultTabs(now);
+    final batch = _firestore.batch();
 
-    final existing = await Future.wait(
-      defaults.map((tab) => _tabsRef(userId).doc(tab.id).get()),
-    );
+    for (final tab in defaults) {
+      batch.set(
+        _tabsRef(userId).doc(tab.id),
+        tab.toMap(),
+        SetOptions(merge: true),
+      );
+    }
 
-    for (var i = 0; i < defaults.length; i++) {
-      if (existing[i].exists) continue;
-      await _tabsRef(userId).doc(defaults[i].id).set(defaults[i].toMap());
+    try {
+      await batch.commit();
+    } on FirebaseException catch (error, stackTrace) {
+      if (error.code != 'permission-denied') rethrow;
+      developer.log(
+        'Skipping default tab initialization due to Firestore permission-denied.',
+        name: 'FirebaseCalendarTaskDatasource',
+        error: error,
+        stackTrace: stackTrace,
+      );
     }
   }
 
