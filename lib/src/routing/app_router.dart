@@ -1,4 +1,3 @@
-import 'package:dots/src/features/profile/profile_page.dart';
 import 'package:dots/src/features/calendar/presentation/pages/calendar_page.dart';
 import 'package:dots/src/features/socials/presentation/pages/socials_page.dart';
 import 'package:dots/src/features/homepage/presentation/pages/home_page.dart';
@@ -8,7 +7,6 @@ import 'package:async/async.dart';
 import 'package:dots/src/features/authentication/authentication.dart';
 import 'package:dots/src/features/onboarding/onboarding.dart';
 import 'package:dots/src/utils/go_router_refresh.dart';
-import 'package:dots/src/features/timer/timer.dart';
 import 'package:dots/src/common_widgets/common_widgets.dart';
 
 class AppRouter {
@@ -22,41 +20,77 @@ class AppRouter {
     refreshListenable: GoRouterRefreshStream(
       StreamGroup.merge([authBloc.stream, onboardingBloc.stream]),
     ),
-    
-    redirect: (context, state){
-    // auth
-    final authState = authBloc.state;
-    final isAuthenticated = authState is AuthAuthenticated;
-    final isGoingToLogin = state.matchedLocation == '/login';
-    final isGoingToSignup = state.matchedLocation == '/signup'; // Add this
-    
-    final onboardingState = onboardingBloc.state;
-    final isOnboardingComplete = onboardingState is OnboardingComplete;
-    final isOnOnboarding = state.matchedLocation == '/onboarding';
-    
-    // onboarding - redirect to onboarding if not complete
-    if (!isOnboardingComplete && !isOnOnboarding){
-    return '/onboarding';
-    }
-    
-    // If onboarding complete but not authenticated, allow login and signup pages
-    if (isOnboardingComplete && !isAuthenticated && !isGoingToLogin && !isGoingToSignup){
-    return '/login';
-    }
-    
-    // If authenticated, redirect to home from login/signup/onboarding
-    if (isAuthenticated && (isGoingToLogin || isGoingToSignup || isOnOnboarding)){
-    return '/';
-    }
-    
-    return null;
-    },
+
+    // redirect: (context, state){
+    // // auth
+    // final authState = authBloc.state;
+    // final isAuthenticated = authState is AuthAuthenticated;
+    // final isGoingToLogin = state.matchedLocation == '/login';
+    // final isGoingToSignup = state.matchedLocation == '/signup'; // Add this
+
+    // final onboardingState = onboardingBloc.state;
+    // final isOnboardingComplete = onboardingState is OnboardingComplete;
+    // final isOnOnboarding = state.matchedLocation == '/onboarding';
+
+    // // onboarding - redirect to onboarding if not complete
+    // if (!isOnboardingComplete && !isOnOnboarding){
+    // return '/onboarding';
+    // }
+
+    // // If onboarding complete but not authenticated, allow login and signup pages
+    // if (isOnboardingComplete && !isAuthenticated && !isGoingToLogin && !isGoingToSignup){
+    // return '/login';
+    // }
+
+    // // If authenticated, redirect to home from login/signup/onboarding
+    // if (isAuthenticated && (isGoingToLogin || isGoingToSignup || isOnOnboarding)){
+    // return '/';
+    // }
+
+    // return null;
+    // },
     routes: [
       ShellRoute(
         builder: (context, state, child) {
           return Stack(
             children: [
-              Positioned.fill(child: child),
+              Positioned.fill(
+                child: ColoredBox(
+                  color: const Color(0xFF000F22),
+                  child: AnimatedSwitcher(
+                    duration: const Duration(milliseconds: 600),
+                    switchInCurve: Curves.easeOutCubic,
+                    switchOutCurve: Curves.easeInToLinear,
+                    layoutBuilder: (currentChild, previousChildren) {
+                      return Stack(
+                        fit: StackFit.expand,
+                        children: [
+                          ...previousChildren,
+                          if (currentChild != null) currentChild,
+                        ],
+                      );
+                    },
+                    transitionBuilder: (widget, animation) {
+                      final slide = Tween<Offset>(
+                        begin: const Offset(0.06, 0),
+                        end: Offset.zero,
+                      ).animate(animation);
+                      final fade = CurvedAnimation(
+                        parent: animation,
+                        curve: Curves.easeOut,
+                      );
+                      return FadeTransition(
+                        opacity: fade,
+                        child: SlideTransition(position: slide, child: widget),
+                      );
+                    },
+                    child: KeyedSubtree(
+                      key: ValueKey(state.uri.path),
+                      child: child,
+                    ),
+                  ),
+                ),
+              ),
               ValueListenableBuilder(
                 valueListenable: AppRouter.showNavbar,
                 builder: (context, isVisible, _) {
@@ -76,18 +110,31 @@ class AppRouter {
           );
         },
         routes: [
-          GoRoute(path: '/', builder: (context, state) => const HomePage()),
+          GoRoute(
+            path: '/',
+            pageBuilder: (context, state) =>
+                NoTransitionPage(key: state.pageKey, child: const HomePage()),
+          ),
           GoRoute(
             path: '/calendar',
-            builder: (context, state) => const CalendarPage(),
+            pageBuilder: (context, state) => NoTransitionPage(
+              key: state.pageKey,
+              child: const CalendarPage(),
+            ),
           ),
           GoRoute(
             path: '/socials',
-            builder: (context, state) => const SocialsPage(),
+            pageBuilder: (context, state) => NoTransitionPage(
+              key: state.pageKey,
+              child: const SocialsPage(),
+            ),
           ),
           GoRoute(
             path: '/profile',
-            builder: (context, state) => const HomePage(), // replace later
+            pageBuilder: (context, state) => NoTransitionPage(
+              key: state.pageKey,
+              child: const HomePage(),
+            ), // replace later
           ),
         ],
       ),
@@ -103,4 +150,3 @@ class AppRouter {
         Scaffold(body: Center(child: Text('Page not found: ${state.uri}'))),
   );
 }
-
