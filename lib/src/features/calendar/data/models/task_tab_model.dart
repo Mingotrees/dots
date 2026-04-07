@@ -2,6 +2,13 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:dots/src/features/calendar/domain/entities/task_tab.dart';
 
 class TaskTabModel {
+  final String id;
+  final String tabName;
+  final int sortOrder;
+  final bool isSystem;
+  final DateTime? createdAt;
+  final DateTime? updatedAt;
+
   const TaskTabModel({
     required this.id,
     required this.tabName,
@@ -10,13 +17,6 @@ class TaskTabModel {
     this.createdAt,
     this.updatedAt,
   });
-
-  final String id;
-  final String tabName;
-  final int sortOrder;
-  final bool isSystem;
-  final DateTime? createdAt;
-  final DateTime? updatedAt;
 
   factory TaskTabModel.fromMap(Map<String, dynamic> map) {
     final createdTs = map['createdAt'];
