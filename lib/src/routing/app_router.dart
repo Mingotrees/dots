@@ -88,7 +88,7 @@ class AppRouter {
           ),
           GoRoute(
             path: '/profile',
-            builder: (context, state) => const HomePage(), // replace later
+            builder: (context, state) => const ProfilePage(),
           ),
         ],
       ),
@@ -104,4 +104,3 @@ class AppRouter {
         Scaffold(body: Center(child: Text('Page not found: ${state.uri}'))),
   );
 }
-
