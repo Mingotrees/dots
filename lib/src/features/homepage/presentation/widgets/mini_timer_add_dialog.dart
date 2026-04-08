@@ -1,5 +1,5 @@
 import 'package:dots/src/features/homepage/presentation/widgets/mini_timer_models.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:dots/src/features/homepage/presentation/widgets/mini_timer_duration_picker.dart';
 import 'package:flutter/material.dart';
 
 class MiniTimerAddDialog extends StatefulWidget {
@@ -18,25 +18,50 @@ class MiniTimerAddDialog extends StatefulWidget {
 
 class _MiniTimerAddDialogState extends State<MiniTimerAddDialog> {
   final TextEditingController _nameController = TextEditingController();
-  late Duration _pickedDuration;
+  late int _pickedHours;
+  late int _pickedMinutes;
+  late int _pickedSeconds;
   late Color _pickedColor;
+
+  late final FixedExtentScrollController _hoursController;
+  late final FixedExtentScrollController _minutesController;
+  late final FixedExtentScrollController _secondsController;
 
   @override
   void initState() {
     super.initState();
-    _pickedDuration = const Duration(minutes: 30);
+    const initialDuration = Duration(minutes: 30);
+    _pickedHours = initialDuration.inHours;
+    _pickedMinutes = initialDuration.inMinutes % 60;
+    _pickedSeconds = initialDuration.inSeconds % 60;
     _pickedColor = widget.defaultColor;
+
+    _hoursController = FixedExtentScrollController(initialItem: _pickedHours);
+    _minutesController = FixedExtentScrollController(initialItem: _pickedMinutes);
+    _secondsController = FixedExtentScrollController(initialItem: _pickedSeconds);
   }
 
   @override
   void dispose() {
     _nameController.dispose();
+    _hoursController.dispose();
+    _minutesController.dispose();
+    _secondsController.dispose();
     super.dispose();
   }
+
+  Duration get _pickedDuration => Duration(
+    hours: _pickedHours,
+    minutes: _pickedMinutes,
+    seconds: _pickedSeconds,
+  );
 
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
+      backgroundColor: Colors.black87,
+      contentTextStyle: TextStyle(color: Colors.white),
+      titleTextStyle: TextStyle(color: Colors.white),
       title: const Text('Add Timer'),
       content: SizedBox(
         width: 340,
@@ -54,17 +79,25 @@ class _MiniTimerAddDialogState extends State<MiniTimerAddDialog> {
               child: Text('Duration (hr:min:sec)'),
             ),
             const SizedBox(height: 8),
-            SizedBox(
-              height: 160,
-              child: CupertinoTimerPicker(
-                mode: CupertinoTimerPickerMode.hms,
-                initialTimerDuration: _pickedDuration,
-                onTimerDurationChanged: (duration) {
-                  setState(() {
-                    _pickedDuration = duration;
-                  });
-                },
-              ),
+            MiniTimerDurationPicker(
+              hoursController: _hoursController,
+              minutesController: _minutesController,
+              secondsController: _secondsController,
+              onHoursChanged: (value) {
+                setState(() {
+                  _pickedHours = value;
+                });
+              },
+              onMinutesChanged: (value) {
+                setState(() {
+                  _pickedMinutes = value;
+                });
+              },
+              onSecondsChanged: (value) {
+                setState(() {
+                  _pickedSeconds = value;
+                });
+              },
             ),
             const SizedBox(height: 12),
             const Align(alignment: Alignment.centerLeft, child: Text('Color')),
