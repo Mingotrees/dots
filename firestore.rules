@@ -33,6 +33,24 @@ service cloud.firestore {
       ]);
     }
 
+    function isTimerRootData() {
+      return request.resource.data.keys().hasOnly([
+        'timerSeeded'
+      ]);
+    }
+
+    function isTimerData() {
+      return request.resource.data.keys().hasOnly([
+        'id',
+        'title',
+        'durationSeconds',
+        'colorHex',
+        'isDefault',
+        'createdAt',
+        'updatedAt'
+      ]);
+    }
+
     match /users/{uid} {
       allow read: if isOwner(uid);
 
@@ -86,6 +104,26 @@ service cloud.firestore {
         allow create, update: if isOwner(uid)
           && isTabData()
           && request.resource.data.id == tabId;
+
+        allow delete: if isOwner(uid);
+      }
+    }
+
+    // Timer feature data
+    match /timers/{uid} {
+      allow read: if isOwner(uid);
+
+      allow create, update: if isOwner(uid)
+        && isTimerRootData();
+
+      allow delete: if false;
+
+      match /items/{timerId} {
+        allow read: if isOwner(uid);
+
+        allow create, update: if isOwner(uid)
+          && isTimerData()
+          && request.resource.data.id == timerId;
 
         allow delete: if isOwner(uid);
       }

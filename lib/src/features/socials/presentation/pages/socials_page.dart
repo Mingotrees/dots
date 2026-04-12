@@ -1,20 +1,8 @@
 import 'package:dots/src/common_widgets/common_widgets.dart';
+import 'package:dots/src/features/socials/presentation/presentation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
-
-//Widgets
-import '../widgets/socials_header.dart';
-import '../widgets/socials_podium.dart';
-import '../widgets/socials_you_card.dart';
-import '../widgets/socials_rank_list.dart';
-
-import 'package:dots/src/features/socials/data/datasources/social_fake_datasource.dart'; //Change soon
-import 'package:dots/src/features/socials/domain/usecases/get_leaderboard.dart';
-import 'package:dots/src/features/socials/domain/usecases/get_current_user_rank.dart';
-import 'package:dots/src/features/socials/presentation/bloc/socials_bloc.dart';
-import 'package:dots/src/features/socials/presentation/bloc/socials_event.dart';
-import 'package:dots/src/features/socials/presentation/bloc/socials_state.dart';
 
 class SocialsPage extends StatelessWidget {
   const SocialsPage({super.key});
