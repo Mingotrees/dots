@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:dots/src/features/authentication/authentication.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:dots/src/common_widgets/common_widgets.dart';
-import 'package:dots/src/features/authentication/presentation/widgets/or_divider.dart';
 
 class SignUpPage extends StatefulWidget {
   const SignUpPage({super.key});

@@ -7,9 +7,12 @@ import 'package:dots/src/features/authentication/data/repositories/user_profile_
 import 'package:dots/src/features/authentication/presentation/bloc/user_profile_cubit.dart';
 import 'package:dots/src/features/calendar/calendar.dart';
 import 'package:dots/src/features/homepage/data/datasources/firebase_streak_datasource.dart';
+import 'package:dots/src/features/homepage/data/datasources/firebase_timer_datasource.dart';
 import 'package:dots/src/features/homepage/data/repositories/streak_repository_impl.dart';
+import 'package:dots/src/features/homepage/data/repositories/timer_repository_impl.dart';
 import 'package:dots/src/features/homepage/homepage.dart';
 import 'package:dots/src/features/homepage/domain/repositories/streak_repository.dart';
+import 'package:dots/src/features/homepage/domain/repositories/timer_repository.dart';
 import 'package:dots/src/features/onboarding/bloc/onboarding_bloc.dart';
 import 'package:dots/src/features/onboarding/bloc/onboarding_event.dart';
 import 'package:flutter/widgets.dart';
@@ -27,6 +30,12 @@ class AppBootstrap {
     required this.streakRepository,
     required this.getStreakSummary,
     required this.recordActiveSession,
+    required this.timerRepository,
+    required this.getTimers,
+    required this.upsertTimer,
+    required this.deleteTimer,
+    required this.setDefaultTimer,
+    required this.unsetDefaultTimer,
     required this.calendarRepository,
     required this.getTasksForMonth,
     required this.getTaskTabs,
@@ -46,6 +55,12 @@ class AppBootstrap {
   final StreakRepository streakRepository;
   final GetStreakSummary getStreakSummary;
   final RecordActiveSession recordActiveSession;
+  final TimerRepository timerRepository;
+  final GetTimers getTimers;
+  final UpsertTimer upsertTimer;
+  final DeleteTimer deleteTimer;
+  final SetDefaultTimer setDefaultTimer;
+  final UnsetDefaultTimer unsetDefaultTimer;
 
   final CalendarRepository calendarRepository;
   final GetTasksForMonth getTasksForMonth;
@@ -80,6 +95,14 @@ class AppBootstrap {
     final getStreakSummary = GetStreakSummary(streakRepository);
     final recordActiveSession = RecordActiveSession(streakRepository);
 
+    final timerDatasource = FirebaseTimerDatasource();
+    final timerRepository = TimerRepositoryImpl(timerDatasource);
+    final getTimers = GetTimers(timerRepository);
+    final upsertTimer = UpsertTimer(timerRepository);
+    final deleteTimer = DeleteTimer(timerRepository);
+    final setDefaultTimer = SetDefaultTimer(timerRepository);
+    final unsetDefaultTimer = UnsetDefaultTimer(timerRepository);
+
     final calendarDatasource = FirebaseCalendarTaskDatasource();
     final calendarRepository = CalendarRepositoryImpl(calendarDatasource);
     final getTasksForMonth = GetTasksForMonth(calendarRepository);
@@ -99,6 +122,12 @@ class AppBootstrap {
       streakRepository: streakRepository,
       getStreakSummary: getStreakSummary,
       recordActiveSession: recordActiveSession,
+      timerRepository: timerRepository,
+      getTimers: getTimers,
+      upsertTimer: upsertTimer,
+      deleteTimer: deleteTimer,
+      setDefaultTimer: setDefaultTimer,
+      unsetDefaultTimer: unsetDefaultTimer,
       calendarRepository: calendarRepository,
       getTasksForMonth: getTasksForMonth,
       getTaskTabs: getTaskTabs,
@@ -113,6 +142,7 @@ class AppBootstrap {
       providers: [
         RepositoryProvider<CalendarRepository>.value(value: calendarRepository),
         RepositoryProvider<StreakRepository>.value(value: streakRepository),
+        RepositoryProvider<TimerRepository>.value(value: timerRepository),
         RepositoryProvider<GetTasksForMonth>.value(value: getTasksForMonth),
         RepositoryProvider<GetTaskTabs>.value(value: getTaskTabs),
         RepositoryProvider<CreateTaskTab>.value(value: createTaskTab),
@@ -124,6 +154,11 @@ class AppBootstrap {
         RepositoryProvider<RecordActiveSession>.value(
           value: recordActiveSession,
         ),
+        RepositoryProvider<GetTimers>.value(value: getTimers),
+        RepositoryProvider<UpsertTimer>.value(value: upsertTimer),
+        RepositoryProvider<DeleteTimer>.value(value: deleteTimer),
+        RepositoryProvider<SetDefaultTimer>.value(value: setDefaultTimer),
+        RepositoryProvider<UnsetDefaultTimer>.value(value: unsetDefaultTimer),
       ],
       child: MultiBlocProvider(
         providers: [

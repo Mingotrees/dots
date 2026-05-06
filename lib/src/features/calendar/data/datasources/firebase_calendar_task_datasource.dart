@@ -1,4 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'dart:developer' as developer;
 import 'package:dots/src/features/calendar/data/datasources/calendar_datasource.dart';
 import 'package:dots/src/features/calendar/data/models/calendar_task_model.dart';
 import 'package:dots/src/features/calendar/data/models/task_tab_model.dart';
@@ -45,7 +46,7 @@ class FirebaseCalendarTaskDatasource implements CalendarDatasource {
     return [
       TaskTabModel(
         id: 'all',
-        label: 'All',
+        tabName: 'All',
         sortOrder: 0,
         isSystem: true,
         createdAt: now,
@@ -53,7 +54,7 @@ class FirebaseCalendarTaskDatasource implements CalendarDatasource {
       ),
       TaskTabModel(
         id: 'completed',
-        label: 'Completed',
+        tabName: 'Completed',
         sortOrder: 1,
         isSystem: true,
         createdAt: now,
@@ -65,14 +66,26 @@ class FirebaseCalendarTaskDatasource implements CalendarDatasource {
   Future<void> _ensureDefaultTabs(String userId) async {
     final now = DateTime.now();
     final defaults = _defaultTabs(now);
+    final batch = _firestore.batch();
 
-    final existing = await Future.wait(
-      defaults.map((tab) => _tabsRef(userId).doc(tab.id).get()),
-    );
+    for (final tab in defaults) {
+      batch.set(
+        _tabsRef(userId).doc(tab.id),
+        tab.toMap(),
+        SetOptions(merge: true),
+      );
+    }
 
-    for (var i = 0; i < defaults.length; i++) {
-      if (existing[i].exists) continue;
-      await _tabsRef(userId).doc(defaults[i].id).set(defaults[i].toMap());
+    try {
+      await batch.commit();
+    } on FirebaseException catch (error, stackTrace) {
+      if (error.code != 'permission-denied') rethrow;
+      developer.log(
+        'Skipping default tab initialization due to Firestore permission-denied.',
+        name: 'FirebaseCalendarTaskDatasource',
+        error: error,
+        stackTrace: stackTrace,
+      );
     }
   }
 
@@ -185,13 +198,15 @@ class FirebaseCalendarTaskDatasource implements CalendarDatasource {
     if (userId == null) return;
 
     final now = DateTime.now();
+    final tabId = tab.id.isEmpty ? _tabsRef(userId).doc().id : tab.id;
     final payload = {
       ...tab.toMap(),
+      'id': tabId,
       'createdAt': Timestamp.fromDate(tab.createdAt ?? now),
       'updatedAt': Timestamp.fromDate(now),
     };
 
-    await _tabsRef(userId).doc(tab.id).set(payload, SetOptions(merge: true));
+    await _tabsRef(userId).doc(tabId).set(payload, SetOptions(merge: true));
   }
 
   @override

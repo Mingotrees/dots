@@ -10,16 +10,6 @@ class CalendarRepositoryImpl implements CalendarRepository {
 
   final CalendarDatasource _datasource;
 
-  static const _reservedTabIds = {'all', 'completed'};
-
-  String _slugify(String value) {
-    final lower = value.toLowerCase();
-    final normalized = lower
-        .replaceAll(RegExp(r'[^a-z0-9]+'), '-')
-        .replaceAll(RegExp(r'^-|-$'), '');
-    return normalized.isEmpty ? 'list' : normalized;
-  }
-
   @override
   Future<List<CalendarTask>> getTasksForMonth({
     required int year,
@@ -73,20 +63,12 @@ class CalendarRepositoryImpl implements CalendarRepository {
     if (trimmed.isEmpty) return;
 
     final existing = await _datasource.getTabs();
-    final existingIds = existing.map((tab) => tab.id).toSet();
-    var id = _slugify(trimmed);
-    var suffix = 2;
-
-    while (_reservedTabIds.contains(id) || existingIds.contains(id)) {
-      id = '${_slugify(trimmed)}-$suffix';
-      suffix += 1;
-    }
 
     final now = DateTime.now();
     await _datasource.createTab(
       TaskTabModel(
-        id: id,
-        label: trimmed,
+        id: '',
+        tabName: trimmed,
         sortOrder: existing.length,
         createdAt: now,
         updatedAt: now,

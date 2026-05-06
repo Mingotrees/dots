@@ -1,4 +1,3 @@
-import 'package:dots/src/features/authentication/presentation/widgets/or_divider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:dots/src/common_widgets/common_widgets.dart';

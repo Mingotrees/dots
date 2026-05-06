@@ -1,5 +1,4 @@
 import 'package:bloc/bloc.dart';
-import 'package:dots/src/features/homepage/domain/usecases/get_streak_summary.dart';
 import '../../homepage.dart';
 
 class HomePageBloc extends Bloc<HomePageEvent, HomePageState> {

@@ -1,15 +1,9 @@
 import 'package:dots/src/common_widgets/common_widgets.dart';
-import 'package:dots/src/features/profile/presentation/bloc/profile_tab_bloc.dart';
-import 'package:dots/src/features/profile/presentation/bloc/profile_tab_event.dart';
-import 'package:dots/src/features/profile/presentation/bloc/profile_tab_state.dart';
+import 'package:dots/src/features/profile/presentation/presentation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 import 'package:google_fonts/google_fonts.dart';
-
-import 'profile_page_activities.dart';
-import 'profile_page_friends.dart';
-import 'profile_page_statistics.dart';
 
 class ProfilePage extends StatelessWidget {
   const ProfilePage({super.key});

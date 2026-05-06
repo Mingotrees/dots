@@ -3,8 +3,6 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:dots/src/common_widgets/common_widgets.dart';
 import 'package:dots/src/features/homepage/homepage.dart';
-import 'package:dots/src/features/homepage/data/repositories/streak_repository_impl.dart';
-import 'package:dots/src/features/homepage/domain/usecases/get_streak_summary.dart';
 import 'package:gap/gap.dart';
 
 class HomePage extends StatelessWidget {
@@ -24,12 +22,13 @@ class HomePage extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(30, 10, 30, 110),
 
               children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  crossAxisAlignment: CrossAxisAlignment.center,
+                Header(),
+                // Row(
+                //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                //   crossAxisAlignment: CrossAxisAlignment.center,
 
-                  children: [Logo(height: 70, width: 70)],
-                ),
+                //   children: [Logo(height: 70, width: 70)],
+                // ),
 
                 const Gap(30),
                 const Text(
