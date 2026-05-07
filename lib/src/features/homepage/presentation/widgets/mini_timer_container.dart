@@ -1,8 +1,9 @@
 import 'package:dots/src/features/homepage/presentation/widgets/more_timer_button.dart';
-import 'package:dots/src/features/homepage/presentation/widgets/mini_timer_add_dialog.dart';
+import 'package:dots/src/features/homepage/presentation/widgets/add_timer_page.dart';
 import 'package:dots/src/features/homepage/presentation/widgets/mini_timer_manage_sheet.dart';
 import 'package:dots/src/features/homepage/presentation/widgets/mini_timer_models.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:dots/src/common_widgets/common_widgets.dart';
 import 'package:dots/src/features/homepage/domain/entities/timer_entity.dart';
@@ -91,18 +92,55 @@ class _MiniTimerContainerState extends State<MiniTimerContainer> {
     }
   }
 
-  void _openTimerMenu(HomepageTimerItem timer) {
+  void _openTimerMenu(HomepageTimerItem timer) async {
     final durationSeconds = timer.durationSeconds;
 
-    Navigator.of(context).push(
+    final previousNavbarVisibility = AppRouter.showNavbar.value;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      AppRouter.showNavbar.value = false;
+    });
+
+    final result = await Navigator.of(context).push<AddTimerFormResult>(
       MaterialPageRoute(
         builder: (_) => BlocProvider(
           create: (_) =>
               TimerBloc()..add(TimerDurationChanged(durationSeconds)),
-          child: const TimerMenu(),
+          child: TimerMenu(
+            timerId: timer.id,
+            timerName: timer.name,
+            timerColor: timer.color,
+            timerDurationSeconds: durationSeconds,
+            timerColors: _timerColors,
+          ),
         ),
       ),
     );
+
+    if (mounted) {
+      AppRouter.showNavbar.value = previousNavbarVisibility;
+    }
+
+    if (result != null && mounted) {
+      try {
+        await _upsertTimer(
+          TimerEntity(
+            id: timer.id,
+            title: result.name,
+            durationSeconds: result.durationSeconds,
+            colorHex: result.color.value,
+            isDefault: timer.isDefault,
+            createdAt: DateTime.now(),
+            updatedAt: DateTime.now(),
+          ),
+        );
+        await _loadTimers();
+      } catch (_) {
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Unable to save changes.')),
+        );
+      }
+    }
   }
 
   String _formatDurationLabel(int totalSeconds) {
@@ -118,14 +156,27 @@ class _MiniTimerContainerState extends State<MiniTimerContainer> {
 
   Future<void> _showAddTimerDialog() async {
     final defaultColor =
-        _timerColors[(_allTimers.length - 1) % _timerColors.length];
-    final result = await showDialog<AddTimerFormResult>(
-      context: context,
-      builder: (_) => MiniTimerAddDialog(
-        timerColors: _timerColors,
-        defaultColor: defaultColor,
+        _timerColors[(_allTimers.length) % _timerColors.length];
+    final defaultName = 'Timer ${_allTimers.length + 1}';
+
+    final previousNavbarVisibility = AppRouter.showNavbar.value;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      AppRouter.showNavbar.value = false;
+    });
+
+    final result = await Navigator.of(context).push<AddTimerFormResult>(
+      MaterialPageRoute(
+        builder: (_) => AddTimerPage(
+          timerColors: _timerColors,
+          defaultColor: defaultColor,
+          defaultName: defaultName,
+        ),
       ),
     );
+
+    if (mounted) {
+      AppRouter.showNavbar.value = previousNavbarVisibility;
+    }
 
     if (result == null) return;
 

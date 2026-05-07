@@ -3,7 +3,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:dots/src/features/timer/bloc/timer_bloc.dart';
 import 'package:dots/src/features/timer/bloc/timer_event.dart';
 import 'package:dots/src/features/timer/bloc/timer_state.dart';
-import 'timer_edit.dart';
+import 'package:dots/src/features/homepage/presentation/widgets/add_timer_page.dart';
+import 'package:dots/src/features/homepage/presentation/widgets/mini_timer_models.dart';
 import 'timer_on.dart';
 import 'package:dots/src/common_widgets/common_widgets.dart';
 import 'package:dots/src/features/homepage/presentation/bloc/home_page_bloc.dart';
@@ -11,8 +12,59 @@ import 'package:dots/src/features/homepage/presentation/bloc/home_page_event.dar
 import 'package:gap/gap.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-class TimerMenu extends StatelessWidget {
-  const TimerMenu({super.key});
+class TimerMenu extends StatefulWidget {
+  const TimerMenu({
+    super.key,
+    required this.timerId,
+    required this.timerName,
+    required this.timerColor,
+    required this.timerDurationSeconds,
+    required this.timerColors,
+  });
+
+  final String timerId;
+  final String timerName;
+  final Color timerColor;
+  final int timerDurationSeconds;
+  final List<Color> timerColors;
+
+  @override
+  State<TimerMenu> createState() => _TimerMenuState();
+}
+
+class _TimerMenuState extends State<TimerMenu> {
+  late String _name;
+  late Color _color;
+
+  @override
+  void initState() {
+    super.initState();
+    _name = widget.timerName;
+    _color = widget.timerColor;
+  }
+
+  void _onEditPressed() async {
+    final result = await Navigator.of(context).push<AddTimerFormResult>(
+      MaterialPageRoute(
+        builder: (_) => AddTimerPage(
+          timerColors: widget.timerColors,
+          defaultColor: _color,
+          defaultName: _name,
+          initialDuration: context.read<TimerBloc>().state.duration,
+        ),
+      ),
+    );
+
+    if (result != null && mounted) {
+      setState(() {
+        _name = result.name;
+        _color = result.color;
+      });
+      context.read<TimerBloc>().add(TimerDurationChanged(result.durationSeconds));
+      // Pop back with the edit result so the parent can persist changes
+      Navigator.of(context).pop(result);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -24,20 +76,18 @@ class TimerMenu extends StatelessWidget {
             children: [
               BlocBuilder<TimerBloc, TimerState>(
                 builder: (context, state) {
-                  final minutes = (state.duration ~/ 60).toString().padLeft(
-                    2,
-                    '0',
-                  );
-                  final seconds = (state.duration % 60).toString().padLeft(
-                    2,
-                    '0',
-                  );
-                  return Text(
-                    '$minutes:$seconds',
-                    style: GoogleFonts.leagueSpartan(
-                      color: Colors.white,
-                      fontWeight: FontWeight.w700,
-                      fontSize: 114,
+                  final hours = (state.duration ~/ 3600).toString().padLeft(2, '0');
+                  final minutes = ((state.duration % 3600) ~/ 60).toString().padLeft(2, '0');
+                  final seconds = (state.duration % 60).toString().padLeft(2, '0');
+                  return FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      '$hours:$minutes:$seconds',
+                      style: GoogleFonts.leagueSpartan(
+                        color: Colors.white,
+                        fontWeight: FontWeight.w700,
+                        fontSize: 90,
+                      ),
                     ),
                   );
                 },
@@ -51,13 +101,13 @@ class TimerMenu extends StatelessWidget {
                     height: 20,
                     width: 20,
                     decoration: BoxDecoration(
-                      color: Colors.green,
+                      color: _color,
                       borderRadius: BorderRadius.circular(20),
                     ),
                   ),
                   Gap(16),
                   Text(
-                    'Study Sesh',
+                    _name,
                     style: GoogleFonts.leagueSpartan(
                       color: Colors.white,
                       fontSize: 32,
@@ -112,16 +162,7 @@ class TimerMenu extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   GestureDetector(
-                    onTap: () {
-                      Navigator.of(context).push(
-                        MaterialPageRoute(
-                          builder: (ctx) => BlocProvider.value(
-                            value: context.read<TimerBloc>(),
-                            child: TimerEdit(),
-                          ),
-                        ),
-                      );
-                    },
+                    onTap: _onEditPressed,
                     child: _button('edit'),
                   ),
                   Gap(160),

@@ -51,14 +51,18 @@ class TimerOn extends StatelessWidget {
                   Gap(10),
                   BlocBuilder<TimerBloc, TimerState>(
                     builder: (context, state) {
-                      final minutes = (state.duration ~/ 60).toString().padLeft(2, '0');
+                      final hours = (state.duration ~/ 3600).toString().padLeft(2, '0');
+                      final minutes = ((state.duration % 3600) ~/ 60).toString().padLeft(2, '0');
                       final seconds = (state.duration % 60).toString().padLeft(2, '0');
-                      return Text(
-                        '$minutes:$seconds',
-                        style: GoogleFonts.leagueSpartan(
-                          color: Colors.white,
-                          fontWeight: FontWeight.w700,
-                          fontSize: 114,
+                      return FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          '$hours:$minutes:$seconds',
+                          style: GoogleFonts.leagueSpartan(
+                            color: Colors.white,
+                            fontWeight: FontWeight.w700,
+                            fontSize: 90,
+                          ),
                         ),
                       );
                     },

@@ -21,34 +21,38 @@ class AppRouter {
       StreamGroup.merge([authBloc.stream, onboardingBloc.stream]),
     ),
 
-    // redirect: (context, state){
-    // // auth
-    // final authState = authBloc.state;
-    // final isAuthenticated = authState is AuthAuthenticated;
-    // final isGoingToLogin = state.matchedLocation == '/login';
-    // final isGoingToSignup = state.matchedLocation == '/signup'; // Add this
+    redirect: (context, state) {
+      // auth
+      final authState = authBloc.state;
+      final isAuthenticated = authState is AuthAuthenticated;
+      final isGoingToLogin = state.matchedLocation == '/login';
+      final isGoingToSignup = state.matchedLocation == '/signup'; // Add this
 
-    // final onboardingState = onboardingBloc.state;
-    // final isOnboardingComplete = onboardingState is OnboardingComplete;
-    // final isOnOnboarding = state.matchedLocation == '/onboarding';
+      final onboardingState = onboardingBloc.state;
+      final isOnboardingComplete = onboardingState is OnboardingComplete;
+      final isOnOnboarding = state.matchedLocation == '/onboarding';
 
-    // // onboarding - redirect to onboarding if not complete
-    // if (!isOnboardingComplete && !isOnOnboarding){
-    // return '/onboarding';
-    // }
+      // onboarding - redirect to onboarding if not complete
+      if (!isOnboardingComplete && !isOnOnboarding) {
+        return '/onboarding';
+      }
 
-    // // If onboarding complete but not authenticated, allow login and signup pages
-    // if (isOnboardingComplete && !isAuthenticated && !isGoingToLogin && !isGoingToSignup){
-    // return '/login';
-    // }
+      // If onboarding complete but not authenticated, allow login and signup pages
+      if (isOnboardingComplete &&
+          !isAuthenticated &&
+          !isGoingToLogin &&
+          !isGoingToSignup) {
+        return '/login';
+      }
 
-    // // If authenticated, redirect to home from login/signup/onboarding
-    // if (isAuthenticated && (isGoingToLogin || isGoingToSignup || isOnOnboarding)){
-    // return '/';
-    // }
+      // If authenticated, redirect to home from login/signup/onboarding
+      if (isAuthenticated &&
+          (isGoingToLogin || isGoingToSignup || isOnOnboarding)) {
+        return '/';
+      }
 
-    // return null;
-    // },
+      return null;
+    },
     routes: [
       ShellRoute(
         builder: (context, state, child) {
@@ -64,10 +68,7 @@ class AppRouter {
                     layoutBuilder: (currentChild, previousChildren) {
                       return Stack(
                         fit: StackFit.expand,
-                        children: [
-                          ...previousChildren,
-                          ?currentChild,
-                        ],
+                        children: [...previousChildren, ?currentChild],
                       );
                     },
                     transitionBuilder: (widget, animation) {
