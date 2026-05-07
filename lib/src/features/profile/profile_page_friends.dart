@@ -86,7 +86,7 @@ class ProfilePageFriends extends StatelessWidget {
 }
 
 Widget _friendReq(String name, String date, String mutualCount) {
-  return Container(
+  return SizedBox(
     height: 120,
     width: double.infinity,
     child: Row(
@@ -255,7 +255,7 @@ Widget _friendModal(
             borderRadius: BorderRadius.circular(32.5),
           ),
         ),
-        Container(
+        SizedBox(
           width: 190,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -279,7 +279,7 @@ Widget _friendModal(
             ],
           ),
         ),
-        Container(
+        SizedBox(
           width: 40,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,

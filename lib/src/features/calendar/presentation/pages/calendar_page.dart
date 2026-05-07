@@ -33,6 +33,7 @@ class CalendarPage extends StatelessWidget {
                 return ListView(
                   padding: const EdgeInsets.fromLTRB(30, 10, 30, 110),
                   children: [
+                    const Header(),
                     // const CalendarTopBarWidget(),
                     const SizedBox(height: 22),
                     CalendarWidget(

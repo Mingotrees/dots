@@ -199,17 +199,27 @@ class CalendarBloc extends Bloc<CalendarEvent, CalendarState> {
     CalendarTaskCompletionToggled event,
     Emitter<CalendarState> emit,
   ) async {
+    final previousTasks = state.monthTasks;
+    final updatedTasks = previousTasks
+        .map(
+          (task) => task.id == event.taskId
+              ? task.copyWith(isCompleted: event.isCompleted)
+              : task,
+        )
+        .toList();
+
+    emit(
+      state.copyWith(
+        status: CalendarStatus.success,
+        monthTasks: updatedTasks,
+        errorMessage: null,
+      ),
+    );
+
     try {
       await _toggleTaskCompletion(
         taskId: event.taskId,
         isCompleted: event.isCompleted,
-      );
-
-      add(
-        CalendarMonthLoadRequested(
-          displayedMonth: state.displayedMonth,
-          selectedDate: state.selectedDate,
-        ),
       );
     } catch (error, stackTrace) {
       developer.log(
@@ -220,6 +230,7 @@ class CalendarBloc extends Bloc<CalendarEvent, CalendarState> {
       );
       emit(
         state.copyWith(
+          monthTasks: previousTasks,
           status: CalendarStatus.failure,
           errorMessage: 'Could not update task.',
         ),
