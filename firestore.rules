@@ -68,6 +68,36 @@ service cloud.firestore {
 
       allow update: if isOwner(uid);
       allow delete: if false;
+
+      match /friends/{friendUid} {
+        allow read: if isOwner(uid);
+
+        allow create, update: if isOwner(uid)
+          && request.resource.data.keys().hasOnly([
+            'uid',
+            'username',
+            'profilePic',
+            'addedAt'
+          ])
+          && request.resource.data.uid == friendUid;
+
+        allow delete: if isOwner(uid);
+      }
+    }
+
+    match /publicUsers/{uid} {
+      allow read: if isSignedIn();
+
+      allow create, update: if isOwner(uid)
+        && request.resource.data.keys().hasOnly([
+          'username',
+          'profilePic',
+          'currentStreak',
+          'totalProductiveHours',
+          'updatedAt'
+        ]);
+
+      allow delete: if false;
     }
 
     // Streak feature data

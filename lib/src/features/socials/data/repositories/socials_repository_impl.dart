@@ -10,7 +10,6 @@ class SocialsRepositoryImpl implements SocialsRepository {
   @override
   Future<List<LeaderboardEntry>> getLeaderboard() async {
     final models = await dataSource.getLeaderboard();
-
     return models.map((model) => model.toEntity()).toList();
   }
 
