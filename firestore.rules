@@ -91,6 +91,7 @@ service cloud.firestore {
       allow create, update: if isOwner(uid)
         && request.resource.data.keys().hasOnly([
           'username',
+          'usernameLower',
           'profilePic',
           'currentStreak',
           'totalProductiveHours',
