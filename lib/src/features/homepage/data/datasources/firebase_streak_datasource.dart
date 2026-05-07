@@ -123,6 +123,34 @@ class FirebaseStreakDatasource implements StreakDatasource {
 	}
 
 	@override
+	Future<void> validateStreakOnAppOpen({DateTime? now}) async {
+		final userId = _auth.currentUser?.uid;
+		if (userId == null) return;
+
+		final snap = await _overviewRef(userId).get();
+		if (!snap.exists) return;
+
+		final overview = StreakOverviewModel.fromMap(
+			snap.data() ?? <String, dynamic>{},
+		);
+		final lastActive = overview.lastActiveDate;
+		if (lastActive == null) return;
+
+		final today = _dateOnly(now ?? DateTime.now());
+		final lastActiveDay = _dateOnly(lastActive);
+		final diffDays = today.difference(lastActiveDay).inDays;
+		if (diffDays <= 1) return;
+
+		await _overviewRef(userId).set(
+			{
+				'currentStreak': 0,
+				'updatedAt': Timestamp.fromDate(now ?? DateTime.now()),
+			},
+			SetOptions(merge: true),
+		);
+	}
+
+	@override
 	Future<void> recordActiveSession({
 		required String userId,
 		required DateTime activeDate,

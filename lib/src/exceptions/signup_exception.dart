@@ -5,6 +5,9 @@ class SignupException implements Exception{
     this.message = 'An unknown exception occured.',
   ]);
 
+  @override
+  String toString() => message;
+
   factory SignupException.fromCode(String code){
     switch (code) {
       case 'invalid-email':

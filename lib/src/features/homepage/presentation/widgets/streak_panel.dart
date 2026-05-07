@@ -2,11 +2,10 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
+import 'package:skeletonizer/skeletonizer.dart';
 import '../bloc/home_page_bloc.dart';
 import '../bloc/home_page_state.dart';
 import 'streak_content.dart';
-import 'streak_loading_skeleton.dart';
 import 'streak_panel_shell.dart';
 import 'streak_panel_theme.dart';
 
@@ -19,7 +18,18 @@ class StreakPanel extends StatelessWidget {
     return BlocBuilder<HomePageBloc, HomePageState>(
       builder: (context, state) {
         if (state is HomePageLoading || state is HomePageInitial) {
-          return const StreakPanelShell(child: StreakLoadingSkeleton());
+          return StreakPanelShell(
+            child: Skeletonizer(
+              enabled: true,
+              child: Container(
+                height: 190,
+                decoration: BoxDecoration(
+                  color: streakPanelCellEmpty.withOpacity(0.35),
+                  borderRadius: BorderRadius.circular(16),
+                ),
+              ),
+            ),
+          );
         }
         if (state is HomePageError) {
           return StreakPanelShell(

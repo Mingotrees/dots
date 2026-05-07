@@ -8,6 +8,8 @@ abstract class StreakRepository {
 
   Future<StreakOverviewEntity> getOverview({required String userId});
 
+  Future<void> validateStreakOnAppOpen({DateTime? now});
+
   Future<MonthlyStreak?> getMonth({
     required String userId,
     required String yearMonth,

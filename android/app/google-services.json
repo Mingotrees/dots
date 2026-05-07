@@ -31,11 +31,35 @@
           }
         },
         {
+          "client_id": "704519205094-cbc2pud2qugn9gfgjgr27v0sf5n093qg.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.dots",
+            "certificate_hash": "fbee1d9bad9f9f531b4064a169c7d0b157a6d311"
+          }
+        },
+        {
           "client_id": "704519205094-ceb54kct8vs50jmmfr7hr95bl66tbcqe.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
             "package_name": "com.example.dots",
             "certificate_hash": "bcbb9ac23ed106a80b02946429ade53dc922086f"
+          }
+        },
+        {
+          "client_id": "704519205094-q2l63a6e3bl46230mks3rc4dqj4b4tpl.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.dots",
+            "certificate_hash": "13bc8251965a10317f1a62783311b7659e8007bc"
+          }
+        },
+        {
+          "client_id": "704519205094-skce4ntk5olla7po5hl3e0685n5a1djh.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.dots",
+            "certificate_hash": "b4d202a2fa50d369c7529e357136133e074e8150"
           }
         },
         {

@@ -1,6 +1,7 @@
 import 'package:dots/src/common_widgets/common_widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 import '../../calendar.dart';
 import 'package:gap/gap.dart';
 
@@ -30,6 +31,36 @@ class CalendarPage extends StatelessWidget {
           child: SafeArea(
             child: BlocBuilder<CalendarBloc, CalendarState>(
               builder: (context, state) {
+                final isLoading = state.status == CalendarStatus.loading ||
+                    state.status == CalendarStatus.initial;
+                if (isLoading) {
+                  return Skeletonizer(
+                    enabled: true,
+                    child: ListView(
+                      padding: const EdgeInsets.fromLTRB(30, 10, 30, 110),
+                      children: [
+                        const Header(),
+                        const SizedBox(height: 22),
+                        Container(
+                          height: 420,
+                          decoration: BoxDecoration(
+                            color: const Color(0xff000F22),
+                            borderRadius: BorderRadius.circular(20),
+                          ),
+                        ),
+                        Gap(26),
+                        Container(
+                          height: 270,
+                          decoration: BoxDecoration(
+                            color: const Color(0xff000F22),
+                            borderRadius: BorderRadius.circular(20),
+                          ),
+                        ),
+                      ],
+                    ),
+                  );
+                }
+
                 return ListView(
                   padding: const EdgeInsets.fromLTRB(30, 10, 30, 110),
                   children: [
@@ -77,7 +108,7 @@ class CalendarPage extends StatelessWidget {
                       tasks: state.selectedTasks,
                       tabs: state.tabs,
                       selectedTabId: state.selectedTabId,
-                      isLoading: state.status == CalendarStatus.loading,
+                      isLoading: false,
                       onToggleTask: (task, isCompleted) =>
                           context.read<CalendarBloc>().add(
                             CalendarTaskCompletionToggled(

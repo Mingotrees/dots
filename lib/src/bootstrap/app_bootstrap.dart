@@ -29,6 +29,7 @@ class AppBootstrap {
     required this.readUserProfile,
     required this.streakRepository,
     required this.getStreakSummary,
+    required this.validateStreakOnAppOpen,
     required this.recordActiveSession,
     required this.timerRepository,
     required this.getTimers,
@@ -54,6 +55,7 @@ class AppBootstrap {
 
   final StreakRepository streakRepository;
   final GetStreakSummary getStreakSummary;
+  final ValidateStreakOnAppOpen validateStreakOnAppOpen;
   final RecordActiveSession recordActiveSession;
   final TimerRepository timerRepository;
   final GetTimers getTimers;
@@ -93,6 +95,7 @@ class AppBootstrap {
     final streakDatasource = FirebaseStreakDatasource();
     final streakRepository = StreakRepositoryImpl(streakDatasource);
     final getStreakSummary = GetStreakSummary(streakRepository);
+    final validateStreakOnAppOpen = ValidateStreakOnAppOpen(streakRepository);
     final recordActiveSession = RecordActiveSession(streakRepository);
 
     final timerDatasource = FirebaseTimerDatasource();
@@ -121,6 +124,7 @@ class AppBootstrap {
       readUserProfile: readUserProfile,
       streakRepository: streakRepository,
       getStreakSummary: getStreakSummary,
+      validateStreakOnAppOpen: validateStreakOnAppOpen,
       recordActiveSession: recordActiveSession,
       timerRepository: timerRepository,
       getTimers: getTimers,
@@ -151,6 +155,9 @@ class AppBootstrap {
         ),
         RepositoryProvider<UpsertTask>.value(value: upsertTask),
         RepositoryProvider<GetStreakSummary>.value(value: getStreakSummary),
+        RepositoryProvider<ValidateStreakOnAppOpen>.value(
+          value: validateStreakOnAppOpen,
+        ),
         RepositoryProvider<RecordActiveSession>.value(
           value: recordActiveSession,
         ),

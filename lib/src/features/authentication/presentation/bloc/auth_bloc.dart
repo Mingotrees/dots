@@ -66,7 +66,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         password: event.password,
       );
     } on LoginException catch (e) {
-      emit(AuthError(e.toString()));
+      emit(AuthError(e.message));
       emit(const AuthUnauthenticated());
     } catch (e){
       emit(AuthError('An unexpected error occured'));

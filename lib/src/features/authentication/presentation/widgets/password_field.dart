@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 enum PasswordStrength { weak, moderate, strong }
 
@@ -86,28 +87,35 @@ class _PasswordFieldState extends State<PasswordField> {
         children: [
           Text(
             widget.label,
-            style: const TextStyle(fontSize: 12.0, color: Colors.white),
+            style: GoogleFonts.inter(fontSize: 12.0, color: Colors.white),
           ),
 
-          TextField(
+          TextFormField(
+            validator: (value) {
+              if (value == null || value.isEmpty) {
+                return 'This field is required';
+              }
+              return null;
+            },
             controller: widget.controller,
-            style: const TextStyle(color: Colors.white),
+            style: GoogleFonts.inter(color: Colors.white, fontSize: 12.0),
             obscureText: _obscure,
             onChanged: (_) {
               if (widget.showStrength) setState(() {});
             },
             decoration: InputDecoration(
+              errorStyle: GoogleFonts.inter(color: Colors.red), 
               hintText: widget.hintText,
-              hintStyle: TextStyle(
-                fontSize: 13,
-                color: Colors.white.withOpacity(0.4),
+              hintStyle: GoogleFonts.inter(
+                fontSize: 12,
+                color: Colors.white.withAlpha(140),
               ),
 
               enabledBorder: UnderlineInputBorder(
                 borderSide: BorderSide(
                   color: shouldShowStrength
                       ? color
-                      : Colors.white.withOpacity(0.6),
+                      : Colors.white.withAlpha(140),
                 ),
               ),
 
@@ -140,7 +148,7 @@ class _PasswordFieldState extends State<PasswordField> {
                 const SizedBox(width: 8),
                 Text(
                   "Password strength: ${strengthLabel(strength)}",
-                  style: TextStyle(color: color, fontSize: 12),
+                  style: GoogleFonts.inter(color: color, fontSize: 12),
                 ),
               ],
             ),

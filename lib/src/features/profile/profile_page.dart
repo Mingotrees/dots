@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 class ProfilePage extends StatelessWidget {
   const ProfilePage({super.key});
@@ -26,6 +27,36 @@ class _ProfilePageView extends StatelessWidget {
 
     return BlocBuilder<ProfileTabBloc, ProfileTabState>(
       builder: (context, state) {
+        if (state.isLoading) {
+          return Scaffold(
+            body: AppGradientBackground(
+              backgroundType: 2,
+              child: Skeletonizer(
+                enabled: true,
+                child: SingleChildScrollView(
+                  child: Column(
+                    children: [
+                      const Gap(96),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: horizontalPadding,
+                        ),
+                        child: Container(
+                          height: 520,
+                          decoration: BoxDecoration(
+                            color: const Color(0xff000F22),
+                            borderRadius: BorderRadius.circular(24),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          );
+        }
+
         return Scaffold(
           body: AppGradientBackground(
             backgroundType: 2,
@@ -124,7 +155,12 @@ class _ProfilePageView extends StatelessWidget {
                             bottom: 0,
                             child: Container(
                               height: 1,
-                              color: const Color.fromRGBO(255, 255, 255, 0.5),
+                              color: const Color.fromRGBO(
+                                255,
+                                255,
+                                255,
+                                0.5,
+                              ),
                             ),
                           ),
                           Row(
@@ -167,9 +203,9 @@ class _ProfilePageView extends StatelessWidget {
                   IndexedStack(
                     index: state.selectedTab.index,
                     children: [
-                      ProfilePageActivities(isLoading: state.isLoading),
-                      ProfilePageStatistics(isLoading: state.isLoading),
-                      ProfilePageFriends(isLoading: state.isLoading),
+                      ProfilePageActivities(isLoading: false),
+                      ProfilePageStatistics(isLoading: false),
+                      ProfilePageFriends(isLoading: false),
                     ],
                   ),
                 ],

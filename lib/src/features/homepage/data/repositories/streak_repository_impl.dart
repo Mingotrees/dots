@@ -31,6 +31,11 @@ class StreakRepositoryImpl implements StreakRepository {
   }
 
   @override
+  Future<void> validateStreakOnAppOpen({DateTime? now}) async {
+    await _datasource.validateStreakOnAppOpen(now: now);
+  }
+
+  @override
   Future<void> recordActiveSession({
     required String userId,
     required DateTime activeDate,

@@ -5,8 +5,15 @@ class LoginException implements Exception{
     this.message = 'An unknown exception occured.',
   ]);
 
+ @override
+  String toString() => message;
+
   factory LoginException.fromCode(String code){
     switch (code) {
+      case 'invalid-credential':
+        return const LoginException(
+          'Incorrect email or password, please try again.',
+      );
       case 'invalid-email':
         return const LoginException(
           'Email is not valid or badly formatted.',
