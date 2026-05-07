@@ -144,4 +144,41 @@ class FirebaseSocialsDatasource implements SocialsDataSource {
       rethrow;
     }
   }
+
+  @override
+  Future<List<LeaderboardEntryModel>> searchUsers(String query) async {
+    try {
+      final trimmed = query.trim().toLowerCase();
+
+      if (trimmed.isEmpty) return [];
+
+      final currentUser = _auth.currentUser;
+      if (currentUser == null) {
+        throw Exception('User not signed in');
+      }
+
+      final snap = await _publicUsers
+          .where('usernameLower', isGreaterThanOrEqualTo: trimmed)
+          .where('usernameLower', isLessThanOrEqualTo: '$trimmed\uf8ff')
+          .limit(20)
+          .get();
+
+      final currentUid = currentUser.uid;
+
+      return snap.docs.where((doc) => doc.id != currentUid).map((doc) {
+        final data = doc.data();
+        return LeaderboardEntryModel.fromMap({
+          'id': doc.id,
+          'name': data['username'] ?? '',
+          'rank': 0,
+          'streakDays': (data['currentStreak'] ?? 0) as int,
+          'totalHours': (data['totalProductiveHours'] ?? 0) as int,
+          'avatarUrl': data['profilePic'] ?? '',
+        });
+      }).toList();
+    } catch (e) {
+      debugPrint('searchUsers failed: $e');
+      rethrow;
+    }
+  }
 }

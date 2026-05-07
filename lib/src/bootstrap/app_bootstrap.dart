@@ -15,8 +15,15 @@ import 'package:dots/src/features/homepage/domain/repositories/streak_repository
 import 'package:dots/src/features/homepage/domain/repositories/timer_repository.dart';
 import 'package:dots/src/features/onboarding/bloc/onboarding_bloc.dart';
 import 'package:dots/src/features/onboarding/bloc/onboarding_event.dart';
+import 'package:dots/src/features/socials/domain/usecases/search_users.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:dots/src/features/socials/data/datasources/firebase_socials_datasource.dart';
+import 'package:dots/src/features/socials/data/repositories/socials_repository_impl.dart';
+import 'package:dots/src/features/socials/domain/usecases/get_leaderboard.dart';
+import 'package:dots/src/features/socials/domain/usecases/get_current_user_rank.dart';
+import 'package:dots/src/features/socials/domain/usecases/search_users.dart';
+import 'package:dots/src/features/socials/domain/repositories/socials_repository.dart';
 
 class AppBootstrap {
   AppBootstrap._({
@@ -42,6 +49,10 @@ class AppBootstrap {
     required this.createTaskTab,
     required this.toggleTaskCompletion,
     required this.upsertTask,
+    required this.socialsRepository,
+    required this.getLeaderboard,
+    required this.getCurrentUserRank,
+    required this.searchUsers,
   });
 
   final WatchAuthState watchAuthState;
@@ -68,6 +79,11 @@ class AppBootstrap {
   final CreateTaskTab createTaskTab;
   final ToggleTaskCompletion toggleTaskCompletion;
   final UpsertTask upsertTask;
+
+  final SocialsRepository socialsRepository;
+  final GetLeaderboard getLeaderboard;
+  final GetCurrentUserRank getCurrentUserRank;
+  final SearchUsers searchUsers;
 
   static Future<AppBootstrap> create() async {
     final firebaseDatasource = FirebaseAuthDatasource();
@@ -111,6 +127,12 @@ class AppBootstrap {
     final toggleTaskCompletion = ToggleTaskCompletion(calendarRepository);
     final upsertTask = UpsertTask(calendarRepository);
 
+    final socialsDatasource = FirebaseSocialsDatasource();
+    final socialsRepository = SocialsRepositoryImpl(socialsDatasource);
+    final getLeaderboard = GetLeaderboard(socialsRepository);
+    final getCurrentUserRank = GetCurrentUserRank(socialsRepository);
+    final searchUsers = SearchUsers(socialsRepository);
+
     return AppBootstrap._(
       watchAuthState: watchAuthState,
       signInWithEmailAndPassword: signInWithEmailAndPassword,
@@ -134,6 +156,10 @@ class AppBootstrap {
       createTaskTab: createTaskTab,
       toggleTaskCompletion: toggleTaskCompletion,
       upsertTask: upsertTask,
+      socialsRepository: socialsRepository,
+      getLeaderboard: getLeaderboard,
+      getCurrentUserRank: getCurrentUserRank,
+      searchUsers: searchUsers,
     );
   }
 
@@ -154,11 +180,16 @@ class AppBootstrap {
         RepositoryProvider<RecordActiveSession>.value(
           value: recordActiveSession,
         ),
+
         RepositoryProvider<GetTimers>.value(value: getTimers),
         RepositoryProvider<UpsertTimer>.value(value: upsertTimer),
         RepositoryProvider<DeleteTimer>.value(value: deleteTimer),
         RepositoryProvider<SetDefaultTimer>.value(value: setDefaultTimer),
         RepositoryProvider<UnsetDefaultTimer>.value(value: unsetDefaultTimer),
+        RepositoryProvider<SocialsRepository>.value(value: socialsRepository),
+        RepositoryProvider<GetLeaderboard>.value(value: getLeaderboard),
+        RepositoryProvider<GetCurrentUserRank>.value(value: getCurrentUserRank),
+        RepositoryProvider<SearchUsers>.value(value: searchUsers),
       ],
       child: MultiBlocProvider(
         providers: [

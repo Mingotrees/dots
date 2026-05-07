@@ -18,4 +18,10 @@ class SocialsRepositoryImpl implements SocialsRepository {
     final model = await dataSource.getCurrentUserRank();
     return model.toEntity();
   }
+
+  @override
+  Future<List<LeaderboardEntry>> searchUsers(String query) async {
+    final models = await dataSource.searchUsers(query);
+    return models.map((model) => model.toEntity()).toList();
+  }
 }
