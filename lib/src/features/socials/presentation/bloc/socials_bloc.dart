@@ -23,9 +23,17 @@ class SocialsBloc extends Bloc<SocialsEvent, SocialsState> {
       final leaderboard = await getLeaderboard();
       final currentUser = await getCurrentUserRank();
 
-      emit(SocialsLoaded(leaderboard: leaderboard, currentUser: currentUser));
+      final friendsCount = leaderboard.isEmpty ? 0 : leaderboard.length - 1;
+
+      emit(
+        SocialsLoaded(
+          leaderboard: leaderboard,
+          currentUser: currentUser,
+          friendsCount: friendsCount,
+        ),
+      );
     } catch (e) {
-      emit(SocialsError(e.toString()));
+      //emit(SocialsError(message: e.toString()));
     }
   }
 }

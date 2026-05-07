@@ -15,8 +15,13 @@ class SocialsLoading extends SocialsState {
 class SocialsLoaded extends SocialsState {
   final List<LeaderboardEntry> leaderboard;
   final LeaderboardEntry currentUser;
+  final int friendsCount;
 
-  const SocialsLoaded({required this.leaderboard, required this.currentUser});
+  const SocialsLoaded({
+    required this.leaderboard,
+    required this.currentUser,
+    required this.friendsCount,
+  });
 }
 
 class SocialsError extends SocialsState {
