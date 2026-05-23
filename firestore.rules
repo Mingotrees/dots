@@ -69,6 +69,17 @@ service cloud.firestore {
       allow update: if isOwner(uid);
       allow delete: if false;
 
+    match /sentRequests/{targetUid} {
+      allow read: if isOwner(uid);
+      allow create, update: if isOwner(uid)
+        && request.resource.data.keys().hasOnly([
+        'uid',
+        'createdAt'
+      ])
+    && request.resource.data.uid == targetUid;
+    allow delete: if isOwner(uid);
+    }
+
       match /friends/{friendUid} {
         allow read: if isOwner(uid);
 
@@ -77,12 +88,61 @@ service cloud.firestore {
             'uid',
             'username',
             'profilePic',
-            'addedAt'
+            'createdAt'
           ])
           && request.resource.data.uid == friendUid;
 
         allow delete: if isOwner(uid);
       }
+
+    match /friendRequests/{requestUid} {
+    allow read: if isOwner(uid);
+    allow create, update: if isSignedIn()
+      && request.resource.data.keys().hasOnly([
+      'uid',
+      'username',
+      'profilePic',
+      'createdAt'
+    ])
+    && request.resource.data.uid == requestUid;
+    allow delete: if isOwner(uid);
+  }
+
+    match /statistics/{statisticsId} {
+      allow read: if isOwner(uid);
+
+      allow create, update: if isOwner(uid)
+        && statisticsId == 'main'
+        && request.resource.data.keys().hasOnly([
+          'totalActivities',
+          'totalFriends',
+          'totalStudyTimeMinutes',
+          'currentStreak',
+          'longestStreak',
+          'completedSessions',
+          'updatedAt'
+      ]);
+
+    allow delete: if false;
+    }
+    match /activities/{activityId} {
+      allow read: if isOwner(uid);
+
+      allow create, update: if isOwner(uid)
+        && request.resource.data.keys().hasOnly([
+          'id',
+          'title',
+          'description',
+          'type',
+          'createdAt',
+          'updatedAt'
+        ])
+        && request.resource.data.id == activityId;
+
+    allow delete: if isOwner(uid);
+    }
+
+
     }
 
     match /publicUsers/{uid} {

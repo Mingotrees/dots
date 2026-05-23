@@ -21,6 +21,11 @@ class FirebaseSocialsDatasource implements SocialsDataSource {
   CollectionReference<Map<String, dynamic>> _friendsRef(String uid) =>
       _firestore.collection('users').doc(uid).collection('friends');
 
+  CollectionReference<Map<String, dynamic>> get _users =>
+      _firestore.collection('users');
+  CollectionReference<Map<String, dynamic>> _friendRequestsRef(String uid) =>
+      _users.doc(uid).collection('friendRequests');
+
   @override
   Future<List<LeaderboardEntryModel>> getLeaderboard({int limit = 100}) async {
     try {
@@ -178,6 +183,61 @@ class FirebaseSocialsDatasource implements SocialsDataSource {
       }).toList();
     } catch (e) {
       debugPrint('searchUsers failed: $e');
+      rethrow;
+    }
+  }
+
+  @override
+  Future<void> sendFriendRequest(String targetUid) async {
+    try {
+      final currentUser = _auth.currentUser;
+      if (currentUser == null) {
+        throw Exception('User not signed in');
+      }
+      final currentUid = currentUser.uid;
+      if (currentUid == targetUid) {
+        throw Exception('Cannot send friend request to yourself');
+      }
+      final alreadyFriend = await _friendsRef(currentUid).doc(targetUid).get();
+      if (alreadyFriend.exists) return;
+      final outgoingRef = _users
+          .doc(currentUid)
+          .collection('sentRequests')
+          .doc(targetUid);
+      // Prevent duplicate request sends
+      final existingOutgoing = await outgoingRef.get();
+      if (existingOutgoing.exists) return;
+      final incomingRef = _friendRequestsRef(targetUid).doc(currentUid);
+      final currentUserDoc = await _users.doc(currentUid).get();
+      final publicUserDoc = await _publicUsers.doc(currentUid).get();
+      final usersData = currentUserDoc.data() ?? const <String, dynamic>{};
+      final publicData = publicUserDoc.data() ?? const <String, dynamic>{};
+      final username =
+          usersData['username'] ??
+          publicData['username'] ??
+          currentUser.displayName ??
+          '';
+      final profilePic =
+          usersData['profilePic'] ??
+          publicData['profilePic'] ??
+          currentUser.photoURL ??
+          '';
+      final batch = _firestore.batch();
+      // Target user's inbox
+      batch.set(incomingRef, {
+        'uid': currentUid,
+        'username': username,
+        'profilePic': profilePic,
+        'createdAt': FieldValue.serverTimestamp(),
+      });
+      // Sender's outbox mirror
+      batch.set(outgoingRef, {
+        'uid': targetUid,
+        'createdAt': FieldValue.serverTimestamp(),
+      });
+      await batch.commit();
+    } catch (e) {
+      debugPrint('sendFriendRequest failed: $e');
       rethrow;
     }
   }

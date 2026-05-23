@@ -2,6 +2,6 @@
 export 'bloc/bloc.dart';
 
 // Pages
-export '../profile_page_activities.dart';
-export '../profile_page_friends.dart';
-export '../profile_page_statistics.dart';
+export 'widgets/profile_page_activities.dart';
+export 'widgets/profile_page_friends.dart';
+export 'widgets/profile_page_statistics.dart';

@@ -1,6 +1,7 @@
-import 'package:dots/src/features/calendar/calendar.dart';
-import 'package:dots/src/features/socials/socials.dart';
-import 'package:dots/src/features/homepage/homepage.dart';
+import 'package:dots/src/features/calendar/presentation/pages/calendar_page.dart';
+import 'package:dots/src/features/socials/presentation/pages/socials_page.dart';
+import 'package:dots/src/features/homepage/presentation/pages/home_page.dart';
+import 'package:dots/src/features/profile/presentation/pages/profile_page.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:async/async.dart';
@@ -134,7 +135,7 @@ class AppRouter {
             path: '/profile',
             pageBuilder: (context, state) => NoTransitionPage(
               key: state.pageKey,
-              child: const HomePage(),
+              child: const ProfilePage(),
             ), // replace later
           ),
         ],

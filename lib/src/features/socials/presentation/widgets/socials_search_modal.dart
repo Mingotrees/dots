@@ -2,26 +2,30 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:gap/gap.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
 import '../../domain/entities/leaderboard_entry.dart';
 import '../../domain/usecases/search_users.dart';
+import '../../domain/usecases/send_friend_request.dart';
 
 class SocialsSearchModal extends StatefulWidget {
   const SocialsSearchModal({super.key});
-
   @override
   State<SocialsSearchModal> createState() => _SocialsSearchModalState();
 }
 
 class _SocialsSearchModalState extends State<SocialsSearchModal> {
   final TextEditingController _searchController = TextEditingController();
-
   List<LeaderboardEntry> _results = [];
   bool _isLoading = false;
+  final Set<String> _sendingRequestIds = <String>{};
+  final Set<String> _sentRequestIds = <String>{};
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
 
   Future<void> _search(String value) async {
     final query = value.trim();
-
     if (query.isEmpty) {
       setState(() {
         _results = [];
@@ -29,28 +33,46 @@ class _SocialsSearchModalState extends State<SocialsSearchModal> {
       });
       return;
     }
-
     setState(() {
       _isLoading = true;
     });
-
     try {
       final searchUsers = context.read<SearchUsers>();
       final results = await searchUsers(query);
-      debugPrint('search query: $query');
-      debugPrint('results count: ${results.length}');
       if (!mounted) return;
-
       setState(() {
         _results = results;
         _isLoading = false;
       });
-    } catch (e) {
+    } catch (_) {
       if (!mounted) return;
-
       setState(() {
         _results = [];
         _isLoading = false;
+      });
+    }
+  }
+
+  Future<void> _sendFriendRequest(LeaderboardEntry user) async {
+    if (_sendingRequestIds.contains(user.id) ||
+        _sentRequestIds.contains(user.id)) {
+      return;
+    }
+    setState(() {
+      _sendingRequestIds.add(user.id);
+    });
+    try {
+      final sendFriendRequest = context.read<SendFriendRequest>();
+      await sendFriendRequest(user.id);
+      if (!mounted) return;
+      setState(() {
+        _sendingRequestIds.remove(user.id);
+        _sentRequestIds.add(user.id);
+      });
+    } catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _sendingRequestIds.remove(user.id);
       });
     }
   }
@@ -67,7 +89,6 @@ class _SocialsSearchModalState extends State<SocialsSearchModal> {
         ),
       );
     }
-
     return _defaultAvatar();
   }
 
@@ -85,7 +106,6 @@ class _SocialsSearchModalState extends State<SocialsSearchModal> {
 
   Widget _buildResultsContent() {
     final hasQuery = _searchController.text.trim().isNotEmpty;
-
     if (!hasQuery) {
       return Center(
         child: Text(
@@ -99,11 +119,9 @@ class _SocialsSearchModalState extends State<SocialsSearchModal> {
         ),
       );
     }
-
     if (_isLoading) {
       return const Center(child: CircularProgressIndicator());
     }
-
     if (_results.isEmpty) {
       return Center(
         child: Text(
@@ -117,14 +135,14 @@ class _SocialsSearchModalState extends State<SocialsSearchModal> {
         ),
       );
     }
-
     return ListView.separated(
       itemCount: _results.length,
       separatorBuilder: (_, _) =>
           Divider(color: Colors.white.withOpacity(0.08), height: 18),
       itemBuilder: (context, index) {
         final user = _results[index];
-
+        final isSending = _sendingRequestIds.contains(user.id);
+        final isSent = _sentRequestIds.contains(user.id);
         return Row(
           children: [
             _buildAvatar(user.avatarUrl),
@@ -141,17 +159,29 @@ class _SocialsSearchModalState extends State<SocialsSearchModal> {
             ),
             InkWell(
               borderRadius: BorderRadius.circular(20),
-              onTap: () {
-                // TODO: add friend request action
-              },
+              onTap: isSending || isSent
+                  ? null
+                  : () => _sendFriendRequest(user),
               child: Padding(
                 padding: const EdgeInsets.all(6),
-                child: SvgPicture.asset(
-                  'assets/icons/add_icon.svg',
-                  width: 22,
-                  height: 22,
-                  fit: BoxFit.contain,
-                ),
+                child: isSending
+                    ? const SizedBox(
+                        width: 22,
+                        height: 22,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : isSent
+                    ? const Icon(
+                        Icons.check_circle_outline,
+                        color: Colors.white,
+                        size: 22,
+                      )
+                    : SvgPicture.asset(
+                        'assets/icons/add_icon.svg',
+                        width: 22,
+                        height: 22,
+                        fit: BoxFit.contain,
+                      ),
               ),
             ),
           ],
@@ -163,7 +193,6 @@ class _SocialsSearchModalState extends State<SocialsSearchModal> {
   @override
   Widget build(BuildContext context) {
     final modalColor = const Color(0xFF020B18).withOpacity(0.78);
-
     return Material(
       type: MaterialType.transparency,
       child: Align(
