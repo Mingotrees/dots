@@ -1,6 +1,7 @@
-import 'package:dots/src/features/calendar/calendar.dart';
-import 'package:dots/src/features/socials/socials.dart';
-import 'package:dots/src/features/homepage/homepage.dart';
+import 'package:dots/src/features/calendar/presentation/pages/calendar_page.dart';
+import 'package:dots/src/features/socials/presentation/pages/socials_page.dart';
+import 'package:dots/src/features/homepage/presentation/pages/home_page.dart';
+import 'package:dots/src/features/profile/presentation/pages/profile_page.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:async/async.dart';
@@ -21,34 +22,41 @@ class AppRouter {
       StreamGroup.merge([authBloc.stream, onboardingBloc.stream]),
     ),
 
-    // redirect: (context, state){
-    // // auth
-    // final authState = authBloc.state;
-    // final isAuthenticated = authState is AuthAuthenticated;
-    // final isGoingToLogin = state.matchedLocation == '/login';
-    // final isGoingToSignup = state.matchedLocation == '/signup'; // Add this
+    redirect: (context, state) {
+      // //auth
+      // auth
+      final authState = authBloc.state;
+      final isAuthenticated = authState is AuthAuthenticated;
+      final isGoingToLogin = state.matchedLocation == '/login';
+      final isGoingToSignup = state.matchedLocation == '/signup'; // Add this
 
-    // final onboardingState = onboardingBloc.state;
-    // final isOnboardingComplete = onboardingState is OnboardingComplete;
-    // final isOnOnboarding = state.matchedLocation == '/onboarding';
+      final onboardingState = onboardingBloc.state;
 
-    // // onboarding - redirect to onboarding if not complete
-    // if (!isOnboardingComplete && !isOnOnboarding){
-    // return '/onboarding';
-    // }
+      final isOnboardingComplete = onboardingState is OnboardingComplete;
+      final isOnOnboarding = state.matchedLocation == '/onboarding';
 
-    // // If onboarding complete but not authenticated, allow login and signup pages
-    // if (isOnboardingComplete && !isAuthenticated && !isGoingToLogin && !isGoingToSignup){
-    // return '/login';
-    // }
+      //onboarding - redirect to onboarding if not complete
+      if (!isOnboardingComplete && !isOnOnboarding) {
+        return '/onboarding';
+      }
 
-    // // If authenticated, redirect to home from login/signup/onboarding
-    // if (isAuthenticated && (isGoingToLogin || isGoingToSignup || isOnOnboarding)){
-    // return '/';
-    // }
+      //If onboarding complete but not authenticated, allow login and signup pages
+      if (isOnboardingComplete &&
+          !isAuthenticated &&
+          !isGoingToLogin &&
+          !isGoingToSignup) {
+        return '/login';
+      }
 
-    // return null;
-    // },
+      //If authenticated, redirect to home from login/signup/onboarding
+      if (isAuthenticated &&
+          (isGoingToLogin || isGoingToSignup || isOnOnboarding)) {
+        return '/';
+      }
+
+      return null;
+    },
+
     routes: [
       ShellRoute(
         builder: (context, state, child) {
@@ -64,10 +72,7 @@ class AppRouter {
                     layoutBuilder: (currentChild, previousChildren) {
                       return Stack(
                         fit: StackFit.expand,
-                        children: [
-                          ...previousChildren,
-                          ?currentChild,
-                        ],
+                        children: [...previousChildren, ?currentChild],
                       );
                     },
                     transitionBuilder: (widget, animation) {
@@ -133,7 +138,7 @@ class AppRouter {
             path: '/profile',
             pageBuilder: (context, state) => NoTransitionPage(
               key: state.pageKey,
-              child: const HomePage(),
+              child: const ProfilePage(),
             ), // replace later
           ),
         ],

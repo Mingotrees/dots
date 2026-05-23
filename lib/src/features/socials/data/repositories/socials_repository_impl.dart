@@ -24,4 +24,9 @@ class SocialsRepositoryImpl implements SocialsRepository {
     final models = await dataSource.searchUsers(query);
     return models.map((model) => model.toEntity()).toList();
   }
+
+  @override
+  Future<void> sendFriendRequest(String targetUid) {
+    return dataSource.sendFriendRequest(targetUid);
+  }
 }
