@@ -23,7 +23,6 @@ class AppRouter {
     ),
 
     redirect: (context, state) {
-      // //auth
       // auth
       final authState = authBloc.state;
       final isAuthenticated = authState is AuthAuthenticated;
@@ -31,16 +30,15 @@ class AppRouter {
       final isGoingToSignup = state.matchedLocation == '/signup'; // Add this
 
       final onboardingState = onboardingBloc.state;
-
       final isOnboardingComplete = onboardingState is OnboardingComplete;
       final isOnOnboarding = state.matchedLocation == '/onboarding';
 
-      //onboarding - redirect to onboarding if not complete
+      // onboarding - redirect to onboarding if not complete
       if (!isOnboardingComplete && !isOnOnboarding) {
         return '/onboarding';
       }
 
-      //If onboarding complete but not authenticated, allow login and signup pages
+      // If onboarding complete but not authenticated, allow login and signup pages
       if (isOnboardingComplete &&
           !isAuthenticated &&
           !isGoingToLogin &&
@@ -48,7 +46,7 @@ class AppRouter {
         return '/login';
       }
 
-      //If authenticated, redirect to home from login/signup/onboarding
+      // If authenticated, redirect to home from login/signup/onboarding
       if (isAuthenticated &&
           (isGoingToLogin || isGoingToSignup || isOnOnboarding)) {
         return '/';
@@ -56,7 +54,6 @@ class AppRouter {
 
       return null;
     },
-
     routes: [
       ShellRoute(
         builder: (context, state, child) {

@@ -1,6 +1,7 @@
 import 'package:dots/src/features/homepage/presentation/widgets/mini_timer_models.dart';
 import 'package:dots/src/features/homepage/presentation/widgets/mini_timer_duration_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 class MiniTimerAddDialog extends StatefulWidget {
   const MiniTimerAddDialog({
@@ -134,7 +135,11 @@ class _MiniTimerAddDialogState extends State<MiniTimerAddDialog> {
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(),
-          child: const Text('Cancel'),
+          child: Text('Cancel',
+            style: GoogleFonts.inter(
+              color: Color.fromRGBO(255, 255, 255, 0.5)
+            ),  
+          ),
         ),
         FilledButton(
           onPressed: () {
@@ -151,7 +156,7 @@ class _MiniTimerAddDialogState extends State<MiniTimerAddDialog> {
               ),
             );
           },
-          child: const Text('Save'),
+          child: Text('Save'),
         ),
       ],
     );

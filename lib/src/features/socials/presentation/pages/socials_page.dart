@@ -3,11 +3,6 @@ import 'package:dots/src/features/socials/presentation/presentation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import 'package:dots/src/features/socials/domain/usecases/get_current_user_rank.dart';
-import 'package:dots/src/features/socials/domain/usecases/get_leaderboard.dart';
-import 'package:dots/src/features/socials/presentation/bloc/socials_bloc.dart';
-import 'package:dots/src/features/socials/presentation/bloc/socials_event.dart';
-import 'package:dots/src/features/socials/presentation/bloc/socials_state.dart';
 
 import '../widgets/socials_empty_view.dart';
 import '../widgets/socials_loaded_view.dart';
