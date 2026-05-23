@@ -1,5 +1,4 @@
 // Pages
-export 'profile_page.dart';
-
+export 'presentation/pages/profile_page.dart';
 // Presentation
 export 'presentation/presentation.dart';

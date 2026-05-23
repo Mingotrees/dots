@@ -1,3 +1,4 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:dots/app.dart';
 import 'package:dots/src/features/authentication/authentication.dart';
 import 'package:dots/src/features/authentication/data/datasources/firebase_auth_datasource.dart';
@@ -10,20 +11,32 @@ import 'package:dots/src/features/homepage/data/datasources/firebase_streak_data
 import 'package:dots/src/features/homepage/data/datasources/firebase_timer_datasource.dart';
 import 'package:dots/src/features/homepage/data/repositories/streak_repository_impl.dart';
 import 'package:dots/src/features/homepage/data/repositories/timer_repository_impl.dart';
-import 'package:dots/src/features/homepage/homepage.dart';
 import 'package:dots/src/features/homepage/domain/repositories/streak_repository.dart';
 import 'package:dots/src/features/homepage/domain/repositories/timer_repository.dart';
+import 'package:dots/src/features/homepage/homepage.dart';
 import 'package:dots/src/features/onboarding/bloc/onboarding_bloc.dart';
 import 'package:dots/src/features/onboarding/bloc/onboarding_event.dart';
-import 'package:dots/src/features/socials/domain/usecases/search_users.dart';
-import 'package:flutter/widgets.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:dots/src/features/profile/data/datasource/profile_firebase_datasource.dart';
+import 'package:dots/src/features/profile/data/repositories/profile_repository_impl.dart';
+import 'package:dots/src/features/profile/domain/repositories/profile_repository.dart';
+import 'package:dots/src/features/profile/domain/usecases/accept_request.dart';
+import 'package:dots/src/features/profile/domain/usecases/get_friend_requests.dart';
+import 'package:dots/src/features/profile/domain/usecases/get_friends.dart';
+import 'package:dots/src/features/profile/domain/usecases/get_people_you_may_know.dart';
+import 'package:dots/src/features/profile/domain/usecases/get_profile_activities.dart';
+import 'package:dots/src/features/profile/domain/usecases/get_profile_statistics.dart';
+import 'package:dots/src/features/profile/domain/usecases/reject_request.dart';
+import 'package:dots/src/features/profile/domain/usecases/remove_friend.dart';
 import 'package:dots/src/features/socials/data/datasources/firebase_socials_datasource.dart';
 import 'package:dots/src/features/socials/data/repositories/socials_repository_impl.dart';
-import 'package:dots/src/features/socials/domain/usecases/get_leaderboard.dart';
-import 'package:dots/src/features/socials/domain/usecases/get_current_user_rank.dart';
-import 'package:dots/src/features/socials/domain/usecases/search_users.dart';
 import 'package:dots/src/features/socials/domain/repositories/socials_repository.dart';
+import 'package:dots/src/features/socials/domain/usecases/get_current_user_rank.dart';
+import 'package:dots/src/features/socials/domain/usecases/get_leaderboard.dart';
+import 'package:dots/src/features/socials/domain/usecases/search_users.dart';
+import 'package:dots/src/features/socials/domain/usecases/send_friend_request.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class AppBootstrap {
   AppBootstrap._({
@@ -53,8 +66,17 @@ class AppBootstrap {
     required this.getLeaderboard,
     required this.getCurrentUserRank,
     required this.searchUsers,
+    required this.sendFriendRequest,
+    required this.profileRepository,
+    required this.getProfileActivities,
+    required this.getProfileStatistics,
+    required this.getPeopleYouMayKnow,
+    required this.getFriends,
+    required this.getFriendRequests,
+    required this.acceptRequest,
+    required this.rejectRequest,
+    required this.removeFriend,
   });
-
   final WatchAuthState watchAuthState;
   final SignInWithEmailAndPassword signInWithEmailAndPassword;
   final SignUpWithEmailAndPassword signUpWithEmailAndPassword;
@@ -62,33 +84,43 @@ class AppBootstrap {
   final SignInWithFacebook signInWithFacebook;
   final SignOut signOut;
   final ReadUserProfile readUserProfile;
-
+  // Streak
   final StreakRepository streakRepository;
   final GetStreakSummary getStreakSummary;
   final RecordActiveSession recordActiveSession;
+  // Timer
   final TimerRepository timerRepository;
   final GetTimers getTimers;
   final UpsertTimer upsertTimer;
   final DeleteTimer deleteTimer;
   final SetDefaultTimer setDefaultTimer;
   final UnsetDefaultTimer unsetDefaultTimer;
-
+  // Calendar
   final CalendarRepository calendarRepository;
   final GetTasksForMonth getTasksForMonth;
   final GetTaskTabs getTaskTabs;
   final CreateTaskTab createTaskTab;
   final ToggleTaskCompletion toggleTaskCompletion;
   final UpsertTask upsertTask;
-
+  // Socials
   final SocialsRepository socialsRepository;
   final GetLeaderboard getLeaderboard;
   final GetCurrentUserRank getCurrentUserRank;
   final SearchUsers searchUsers;
-
+  final SendFriendRequest sendFriendRequest;
+  // Profile
+  final ProfileRepository profileRepository;
+  final GetProfileActivities getProfileActivities;
+  final GetProfileStatistics getProfileStatistics;
+  final GetPeopleYouMayKnow getPeopleYouMayKnow;
+  final GetFriends getFriends;
+  final GetFriendRequests getFriendRequests;
+  final AcceptRequest acceptRequest;
+  final RejectRequest rejectRequest;
+  final RemoveFriend removeFriend;
   static Future<AppBootstrap> create() async {
     final firebaseDatasource = FirebaseAuthDatasource();
     final authRepository = AuthRepositoryImpl(firebaseDatasource);
-
     final watchAuthState = WatchAuthState(authRepository);
     final signInWithEmailAndPassword = SignInWithEmailAndPassword(
       authRepository,
@@ -99,18 +131,15 @@ class AppBootstrap {
     final signInWithGoogle = SignInWithGoogle(authRepository);
     final signInWithFacebook = SignInWithFacebook(authRepository);
     final signOut = SignOut(authRepository);
-
     final userProfileDatasource = UserProfileDatasource();
     final userProfileRepository = UserProfileRepositoryImpl(
       userProfileDatasource,
     );
     final readUserProfile = ReadUserProfile(userProfileRepository);
-
     final streakDatasource = FirebaseStreakDatasource();
     final streakRepository = StreakRepositoryImpl(streakDatasource);
     final getStreakSummary = GetStreakSummary(streakRepository);
     final recordActiveSession = RecordActiveSession(streakRepository);
-
     final timerDatasource = FirebaseTimerDatasource();
     final timerRepository = TimerRepositoryImpl(timerDatasource);
     final getTimers = GetTimers(timerRepository);
@@ -118,7 +147,6 @@ class AppBootstrap {
     final deleteTimer = DeleteTimer(timerRepository);
     final setDefaultTimer = SetDefaultTimer(timerRepository);
     final unsetDefaultTimer = UnsetDefaultTimer(timerRepository);
-
     final calendarDatasource = FirebaseCalendarTaskDatasource();
     final calendarRepository = CalendarRepositoryImpl(calendarDatasource);
     final getTasksForMonth = GetTasksForMonth(calendarRepository);
@@ -126,13 +154,27 @@ class AppBootstrap {
     final createTaskTab = CreateTaskTab(calendarRepository);
     final toggleTaskCompletion = ToggleTaskCompletion(calendarRepository);
     final upsertTask = UpsertTask(calendarRepository);
-
     final socialsDatasource = FirebaseSocialsDatasource();
     final socialsRepository = SocialsRepositoryImpl(socialsDatasource);
     final getLeaderboard = GetLeaderboard(socialsRepository);
     final getCurrentUserRank = GetCurrentUserRank(socialsRepository);
     final searchUsers = SearchUsers(socialsRepository);
-
+    final sendFriendRequest = SendFriendRequest(socialsRepository);
+    final profileDatasource = ProfileFirebaseDatasource(
+      firestore: FirebaseFirestore.instance,
+      auth: FirebaseAuth.instance,
+    );
+    final profileRepository = ProfileRepositoryImpl(
+      datasource: profileDatasource,
+    );
+    final getProfileActivities = GetProfileActivities(profileRepository);
+    final getProfileStatistics = GetProfileStatistics(profileRepository);
+    final getPeopleYouMayKnow = GetPeopleYouMayKnow(profileRepository);
+    final getFriends = GetFriends(profileRepository);
+    final getFriendRequests = GetFriendRequests(profileRepository);
+    final acceptRequest = AcceptRequest(profileRepository);
+    final rejectRequest = RejectRequest(profileRepository);
+    final removeFriend = RemoveFriend(profileRepository);
     return AppBootstrap._(
       watchAuthState: watchAuthState,
       signInWithEmailAndPassword: signInWithEmailAndPassword,
@@ -160,6 +202,16 @@ class AppBootstrap {
       getLeaderboard: getLeaderboard,
       getCurrentUserRank: getCurrentUserRank,
       searchUsers: searchUsers,
+      sendFriendRequest: sendFriendRequest,
+      profileRepository: profileRepository,
+      getProfileActivities: getProfileActivities,
+      getProfileStatistics: getProfileStatistics,
+      getPeopleYouMayKnow: getPeopleYouMayKnow,
+      getFriends: getFriends,
+      getFriendRequests: getFriendRequests,
+      acceptRequest: acceptRequest,
+      rejectRequest: rejectRequest,
+      removeFriend: removeFriend,
     );
   }
 
@@ -180,7 +232,6 @@ class AppBootstrap {
         RepositoryProvider<RecordActiveSession>.value(
           value: recordActiveSession,
         ),
-
         RepositoryProvider<GetTimers>.value(value: getTimers),
         RepositoryProvider<UpsertTimer>.value(value: upsertTimer),
         RepositoryProvider<DeleteTimer>.value(value: deleteTimer),
@@ -190,6 +241,22 @@ class AppBootstrap {
         RepositoryProvider<GetLeaderboard>.value(value: getLeaderboard),
         RepositoryProvider<GetCurrentUserRank>.value(value: getCurrentUserRank),
         RepositoryProvider<SearchUsers>.value(value: searchUsers),
+        RepositoryProvider<SendFriendRequest>.value(value: sendFriendRequest),
+        RepositoryProvider<ProfileRepository>.value(value: profileRepository),
+        RepositoryProvider<GetProfileActivities>.value(
+          value: getProfileActivities,
+        ),
+        RepositoryProvider<GetProfileStatistics>.value(
+          value: getProfileStatistics,
+        ),
+        RepositoryProvider<GetPeopleYouMayKnow>.value(
+          value: getPeopleYouMayKnow,
+        ),
+        RepositoryProvider<GetFriends>.value(value: getFriends),
+        RepositoryProvider<GetFriendRequests>.value(value: getFriendRequests),
+        RepositoryProvider<AcceptRequest>.value(value: acceptRequest),
+        RepositoryProvider<RejectRequest>.value(value: rejectRequest),
+        RepositoryProvider<RemoveFriend>.value(value: removeFriend),
       ],
       child: MultiBlocProvider(
         providers: [
