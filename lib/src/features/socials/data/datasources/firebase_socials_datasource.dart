@@ -200,14 +200,11 @@ class FirebaseSocialsDatasource implements SocialsDataSource {
       }
       final alreadyFriend = await _friendsRef(currentUid).doc(targetUid).get();
       if (alreadyFriend.exists) return;
-      final outgoingRef = _users
+      final incomingRef = _friendRequestsRef(targetUid).doc(currentUid);
+      final sentRef = _users
           .doc(currentUid)
           .collection('sentRequests')
           .doc(targetUid);
-      // Prevent duplicate request sends
-      final existingOutgoing = await outgoingRef.get();
-      if (existingOutgoing.exists) return;
-      final incomingRef = _friendRequestsRef(targetUid).doc(currentUid);
       final currentUserDoc = await _users.doc(currentUid).get();
       final publicUserDoc = await _publicUsers.doc(currentUid).get();
       final usersData = currentUserDoc.data() ?? const <String, dynamic>{};
@@ -222,19 +219,16 @@ class FirebaseSocialsDatasource implements SocialsDataSource {
           publicData['profilePic'] ??
           currentUser.photoURL ??
           '';
+      final now = FieldValue.serverTimestamp();
       final batch = _firestore.batch();
-      // Target user's inbox
       batch.set(incomingRef, {
         'uid': currentUid,
         'username': username,
         'profilePic': profilePic,
-        'createdAt': FieldValue.serverTimestamp(),
+        'createdAt': now,
+        'mutualCount': 0,
       });
-      // Sender's outbox mirror
-      batch.set(outgoingRef, {
-        'uid': targetUid,
-        'createdAt': FieldValue.serverTimestamp(),
-      });
+      batch.set(sentRef, {'uid': targetUid, 'createdAt': now});
       await batch.commit();
     } catch (e) {
       debugPrint('sendFriendRequest failed: $e');

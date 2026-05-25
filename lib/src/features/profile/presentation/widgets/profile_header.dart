@@ -4,22 +4,17 @@ import 'package:gap/gap.dart';
 
 class ProfileHeader extends StatelessWidget {
   final String name;
-  final String followersText;
-  final String followingText;
+  final String friendsText;
   final String? avatarUrl;
-
   const ProfileHeader({
     super.key,
     required this.name,
-    required this.followersText,
-    required this.followingText,
+    required this.friendsText,
     this.avatarUrl,
   });
-
   @override
   Widget build(BuildContext context) {
     final hasAvatar = avatarUrl != null && avatarUrl!.trim().isNotEmpty;
-
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 30),
       child: Row(
@@ -61,7 +56,7 @@ class ProfileHeader extends StatelessWidget {
                 ),
                 const Gap(8),
                 Text(
-                  '$followersText  •  $followingText',
+                  friendsText,
                   style: GoogleFonts.inter(
                     color: Colors.white.withOpacity(0.8),
                     fontSize: 16,
