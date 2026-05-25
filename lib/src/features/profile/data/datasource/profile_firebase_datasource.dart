@@ -69,7 +69,10 @@ class ProfileFirebaseDatasource {
     for (final friendDoc in friendsSnapshot.docs) {
       final friendUid = friendDoc.id;
 
-      final userDoc = await firestore.collection('users').doc(friendUid).get();
+      final userDoc = await firestore
+          .collection('publicUsers')
+          .doc(friendUid)
+          .get();
 
       if (userDoc.exists) {
         final friendData = friendDoc.data();
@@ -93,17 +96,13 @@ class ProfileFirebaseDatasource {
         .collection('friendRequests')
         .orderBy('createdAt', descending: true)
         .get();
-
     final requests = <FriendRequestModel>[];
-
     for (final requestDoc in requestsSnapshot.docs) {
       final requesterUid = requestDoc.id;
-
       final userDoc = await firestore
-          .collection('users')
+          .collection('publicUsers')
           .doc(requesterUid)
           .get();
-
       if (userDoc.exists) {
         requests.add(
           FriendRequestModel.fromUserDocument(
@@ -114,44 +113,40 @@ class ProfileFirebaseDatasource {
         );
       }
     }
-
     return requests;
   }
 
   Future<void> acceptRequest(String requesterUid) async {
     final batch = firestore.batch();
-    final currentUserFriendRef = firestore
+    // My side friend doc
+    final myFriendRef = firestore
         .collection('users')
         .doc(currentUid)
         .collection('friends')
         .doc(requesterUid);
-    final requesterFriendRef = firestore
+    // Their side mirror friend doc
+    final theirFriendRef = firestore
         .collection('users')
         .doc(requesterUid)
         .collection('friends')
         .doc(currentUid);
-    final requestRef = firestore
+    // Incoming request on my side
+    final incomingRequestRef = firestore
         .collection('users')
         .doc(currentUid)
         .collection('friendRequests')
         .doc(requesterUid);
-    final requesterSentRequestRef = firestore
+    // Outgoing request on their side (cleanup)
+    final theirSentRequestRef = firestore
         .collection('users')
         .doc(requesterUid)
         .collection('sentRequests')
         .doc(currentUid);
-    batch.set(currentUserFriendRef, {
-      'uid': requesterUid,
-      'createdAt': FieldValue.serverTimestamp(),
-      'mutualCount': 0,
-    });
-    batch.set(requesterFriendRef, {
-      'uid': currentUid,
-      'createdAt': FieldValue.serverTimestamp(),
-      'mutualCount': 0,
-    });
-    batch.delete(requestRef);
-    batch.delete(requesterSentRequestRef);
+    final now = FieldValue.serverTimestamp();
+    batch.set(myFriendRef, {'uid': requesterUid, 'createdAt': now});
+    batch.set(theirFriendRef, {'uid': currentUid, 'createdAt': now});
+    batch.delete(incomingRequestRef);
+    batch.delete(theirSentRequestRef);
     await batch.commit();
   }
 
@@ -174,22 +169,18 @@ class ProfileFirebaseDatasource {
 
   Future<void> removeFriend(String friendUid) async {
     final batch = firestore.batch();
-
     final currentUserFriendRef = firestore
         .collection('users')
         .doc(currentUid)
         .collection('friends')
         .doc(friendUid);
-
     final otherUserFriendRef = firestore
         .collection('users')
         .doc(friendUid)
         .collection('friends')
         .doc(currentUid);
-
     batch.delete(currentUserFriendRef);
     batch.delete(otherUserFriendRef);
-
     await batch.commit();
   }
 
