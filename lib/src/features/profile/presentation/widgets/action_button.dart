@@ -8,15 +8,21 @@ class ActionButton extends StatelessWidget {
   final VoidCallback? onTap;
   final double width;
   final double height;
+  final double borderRadius;
+  final FontWeight weight;
+  final double fontSize;
 
   const ActionButton({
     super.key,
+    this.fontSize = 20,
+    this.weight = FontWeight.w700,
     required this.label,
     required this.backgroundColor,
     required this.textColor,
     required this.onTap,
     required this.width,
     required this.height,
+    this.borderRadius = 10,
   });
 
   @override
@@ -28,15 +34,15 @@ class ActionButton extends StatelessWidget {
         height: height,
         decoration: BoxDecoration(
           color: backgroundColor,
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: BorderRadius.circular(borderRadius),
         ),
         child: Center(
           child: Text(
             label,
             style: GoogleFonts.leagueSpartan(
               color: textColor,
-              fontSize: 20,
-              fontWeight: FontWeight.w700,
+              fontSize: fontSize,
+              fontWeight: weight,
             ),
           ),
         ),

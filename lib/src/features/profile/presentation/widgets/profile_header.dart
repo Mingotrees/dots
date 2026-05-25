@@ -1,3 +1,4 @@
+import 'package:dots/src/features/profile/presentation/widgets/action_button.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:gap/gap.dart';
@@ -6,11 +7,15 @@ class ProfileHeader extends StatelessWidget {
   final String name;
   final String friendsText;
   final String? avatarUrl;
+  final VoidCallback? onEditProfileTap;
+  final VoidCallback? onSettingsTap;
   const ProfileHeader({
     super.key,
     required this.name,
     required this.friendsText,
     this.avatarUrl,
+    this.onEditProfileTap,
+    this.onSettingsTap,
   });
   @override
   Widget build(BuildContext context) {
@@ -21,8 +26,8 @@ class ProfileHeader extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           Container(
-            width: 105,
-            height: 105,
+            width: 80,
+            height: 80,
             decoration: BoxDecoration(
               color: Colors.white,
               shape: BoxShape.circle,
@@ -30,6 +35,7 @@ class ProfileHeader extends StatelessWidget {
                   ? DecorationImage(
                       image: NetworkImage(avatarUrl!),
                       fit: BoxFit.cover,
+                      scale: 1.0
                     )
                   : null,
             ),
@@ -50,18 +56,46 @@ class ProfileHeader extends StatelessWidget {
                   name,
                   style: GoogleFonts.inter(
                     color: Colors.white,
-                    fontSize: 32,
+                    fontSize: 28,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
-                const Gap(8),
+                const Gap(4),
                 Text(
                   friendsText,
                   style: GoogleFonts.inter(
-                    color: Colors.white.withOpacity(0.8),
+                    color: Colors.white.withAlpha(90),
                     fontSize: 16,
                     fontWeight: FontWeight.w400,
                   ),
+                ),
+                const Gap(12),
+                Row(
+                  children: [
+                    ActionButton(
+                      weight: FontWeight(400),
+                      label: 'edit profile',
+                      backgroundColor: Colors.black.withOpacity(0.35),
+                      textColor: Colors.white,
+                      onTap: onEditProfileTap,
+                      width: 120,
+                      fontSize: 16,
+                      height: 40,
+                      borderRadius: 999,
+                    ),
+                    const Gap(12),
+                    ActionButton(
+                      weight: FontWeight(400),
+                      label: 'settings',
+                      backgroundColor: Colors.white,
+                      textColor: Colors.black,
+                      onTap: onSettingsTap,
+                      width: 120,
+                      fontSize: 16,
+                      height: 40,
+                      borderRadius: 999,
+                    ),
+                  ],
                 ),
               ],
             ),

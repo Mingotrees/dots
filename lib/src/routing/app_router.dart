@@ -2,6 +2,8 @@ import 'package:dots/src/features/calendar/presentation/pages/calendar_page.dart
 import 'package:dots/src/features/socials/presentation/pages/socials_page.dart';
 import 'package:dots/src/features/homepage/presentation/pages/home_page.dart';
 import 'package:dots/src/features/profile/presentation/pages/profile_page.dart';
+import 'package:dots/src/features/settings/presentation/pages/settings_page.dart';
+import 'package:dots/src/features/settings/presentation/pages/change_username_page.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:async/async.dart';
@@ -137,6 +139,20 @@ class AppRouter {
               key: state.pageKey,
               child: const ProfilePage(),
             ), // replace later
+          ),
+          GoRoute(
+            path: '/settings',
+            pageBuilder: (context, state) => NoTransitionPage(
+              key: state.pageKey,
+              child: const SettingsPage(),
+            ),
+          ),
+          GoRoute(
+            path: '/settings/username',
+            pageBuilder: (context, state) => NoTransitionPage(
+              key: state.pageKey,
+              child: const ChangeUsernamePage(),
+            ),
           ),
         ],
       ),

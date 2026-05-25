@@ -7,5 +7,9 @@ abstract class UserProfileRepository {
 
   Future<void> updateFields(String uid, Map<String, dynamic> fields);
 
+  Future<void> updateUsername(String uid, String username);
+
+  Future<bool> isUsernameAvailable(String username);
+
   Future<void> deleteUserProfile(String uid);
 }

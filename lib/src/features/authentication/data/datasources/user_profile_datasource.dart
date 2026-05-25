@@ -29,6 +29,26 @@ class UserProfileDatasource {
     await _users.doc(uid).update(fields);
   }
 
+  Future<void> updateUsername(String uid, String username) async {
+    await _users.doc(uid).update({'username': username});
+    await _firestore.collection('publicUsers').doc(uid).set({
+      'username': username,
+      'usernameLower': username.toLowerCase(),
+      'updatedAt': FieldValue.serverTimestamp(),
+    }, SetOptions(merge: true));
+  }
+
+  Future<bool> isUsernameAvailable(String username) async {
+    final lowered = username.trim().toLowerCase();
+    final query = await _firestore
+        .collection('publicUsers')
+        .where('usernameLower', isEqualTo: lowered)
+        .limit(1)
+        .get();
+
+    return query.docs.isEmpty;
+  }
+
   Future<void> deleteUserProfile(String uid) async {
     await _users.doc(uid).delete();
   }

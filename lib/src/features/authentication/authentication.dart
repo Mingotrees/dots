@@ -26,3 +26,5 @@ export 'domain/usecases/sign_in_with_google.dart';
 export 'domain/usecases/sign_in_with_facebook.dart';
 export 'domain/usecases/sign_out.dart';
 export 'domain/usecases/read_user_profile.dart';
+export 'domain/usecases/update_username.dart';
+export 'domain/usecases/check_username_availability.dart';
