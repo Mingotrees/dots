@@ -1,36 +1,16 @@
 import 'package:dots/src/common_widgets/common_widgets.dart';
+import 'package:dots/src/features/authentication/authentication.dart';
+import 'package:dots/src/features/profile/domain/entities/entities.dart';
+import 'package:dots/src/features/profile/domain/usecases/usecases.dart';
+import 'package:dots/src/features/profile/presentation/bloc/bloc.dart';
+import 'package:dots/src/features/profile/presentation/cubit/cubit.dart';
+import 'package:dots/src/features/profile/presentation/widgets/widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:skeletonizer/skeletonizer.dart';
-import '../../../authentication/presentation/bloc/user_profile_cubit.dart';
-import '../../../authentication/presentation/bloc/user_profile_state.dart';
-import '../bloc/profile_tab_bloc.dart';
-import '../bloc/profile_tab_event.dart';
-import '../bloc/profile_tab_state.dart';
-import '../cubit/profile_statistics_cubit.dart';
-import '../cubit/profile_statistics_state.dart';
-import '../cubit/profile_friends_cubit.dart';
-import '../cubit/profile_friends_state.dart';
-import '../cubit/profile_activities_cubit.dart';
-import '../cubit/profile_activities_state.dart';
-import '../widgets/profile_header.dart';
-import '../widgets/profile_tab_bar.dart';
-import '../widgets/profile_page_activities.dart';
-import '../widgets/profile_page_statistics.dart';
-import '../widgets/profile_page_friends.dart';
-import '../../domain/usecases/get_profile_statistics.dart';
-import '../../domain/usecases/get_profile_activities.dart';
-import '../../domain/usecases/get_friend_requests.dart';
-import '../../domain/usecases/get_friends.dart';
-import '../../domain/usecases/accept_request.dart';
-import '../../domain/usecases/reject_request.dart';
-import '../../domain/usecases/remove_friend.dart';
 import '../../../socials/domain/usecases/send_friend_request.dart';
-import '../../domain/usecases/get_people_you_may_know.dart';
-import '../../domain/entities/profile_activity.dart';
-import '../../domain/entities/suggested_user.dart';
 
 class ProfilePage extends StatelessWidget {
   const ProfilePage({super.key});
@@ -113,6 +93,7 @@ class _ProfilePageView extends StatelessWidget {
                             name: profile.username,
                             friendsText: friendsText,
                             avatarUrl: profile.profilePic,
+                            onEditProfileTap: () => context.push('/settings/username'),
                             onSettingsTap: () => context.push('/settings'),
                           );
                         },
@@ -330,7 +311,7 @@ class _ProfilePageView extends StatelessWidget {
     return SingleChildScrollView(
       child: ProfilePageActivities(
         isLoading: true,
-        activities: const [
+        activities: [
           ProfileActivity(
             id: 'loading-1',
             title: 'Loading',
@@ -346,7 +327,7 @@ class _ProfilePageView extends StatelessWidget {
             createdAt: null,
           ),
         ],
-        suggestions: const [
+        suggestions: [
           SuggestedUser(
             uid: 'loading-3',
             username: 'Loading',

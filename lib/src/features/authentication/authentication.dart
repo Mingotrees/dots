@@ -2,9 +2,7 @@
 export 'presentation/controllers/signup_controller.dart';
 
 // Bloc
-export 'presentation/bloc/auth_bloc.dart';
-export 'presentation/bloc/auth_event.dart';
-export 'presentation/bloc/auth_state.dart';
+export 'presentation/bloc/bloc.dart';
 
 // Widgets
 export 'presentation/widgets/widgets.dart';

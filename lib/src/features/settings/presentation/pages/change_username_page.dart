@@ -46,7 +46,8 @@ class _ChangeUsernameViewState extends State<_ChangeUsernameView> {
 
   bool _isValidUsername(String value) {
     final trimmed = value.trim();
-    final regex = RegExp(r'^[a-zA-Z0-9_]{3,15}$');
+    if (trimmed.length < 3 || trimmed.length > 15) return false;
+    final regex = RegExp(r'^[a-zA-Z0-9_]+( [a-zA-Z0-9_]+)*$');
     return regex.hasMatch(trimmed);
   }
 
@@ -61,7 +62,8 @@ class _ChangeUsernameViewState extends State<_ChangeUsernameView> {
 
     if (!_isValidUsername(next)) {
       setState(
-        () => _validationError = 'Use 3-15 letters, numbers, or underscores.',
+        () => _validationError =
+            'Use 3-15 letters, numbers, spaces, or underscores.',
       );
       return;
     }
@@ -132,7 +134,7 @@ class _ChangeUsernameViewState extends State<_ChangeUsernameView> {
                 const Gap(8),
                 Text(
                   _validationError ??
-                      'Usernames must be 3-15 characters and can include underscores.',
+                      'Usernames must be 3-15 characters and can include spaces or underscores.',
                   style: GoogleFonts.inter(
                     color: _validationError == null
                         ? Colors.white.withOpacity(0.45)

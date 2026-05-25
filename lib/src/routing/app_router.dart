@@ -1,14 +1,7 @@
-import 'package:dots/src/features/calendar/presentation/pages/calendar_page.dart';
-import 'package:dots/src/features/socials/presentation/pages/socials_page.dart';
-import 'package:dots/src/features/homepage/presentation/pages/home_page.dart';
-import 'package:dots/src/features/profile/presentation/pages/profile_page.dart';
-import 'package:dots/src/features/settings/presentation/pages/settings_page.dart';
-import 'package:dots/src/features/settings/presentation/pages/change_username_page.dart';
+import 'package:dots/src/features/features.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:async/async.dart';
-import 'package:dots/src/features/authentication/authentication.dart';
-import 'package:dots/src/features/onboarding/onboarding.dart';
 import 'package:dots/src/utils/go_router_refresh.dart';
 import 'package:dots/src/common_widgets/common_widgets.dart';
 

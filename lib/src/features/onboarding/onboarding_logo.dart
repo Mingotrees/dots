@@ -3,8 +3,7 @@ import 'package:dots/src/common_widgets/common_widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'bloc/onboarding_bloc.dart';
-import 'bloc/onboarding_event.dart';
+import 'bloc/bloc.dart';
 
 class OnboardingLogo extends StatelessWidget {
   const OnboardingLogo({super.key});
@@ -15,69 +14,86 @@ class OnboardingLogo extends StatelessWidget {
       backgroundColor: Colors.transparent,
       body: AppGradientBackground(
         backgroundType: 2,
-        child: Flex(
-          mainAxisAlignment: MainAxisAlignment.center,
-          direction: Axis.vertical,
-          children: [
-            const Logo(width: 180, height: 180),
-          Gap(18),
-            Text('dots.',
-              style: GoogleFonts.leagueSpartan(
-                color: Colors.white,
-                fontSize: 45,
-                letterSpacing: 7,
-                fontWeight: FontWeight(800),
-              ),
-            ),
-            Gap(130),
-            Column(
-              children: [
-                GestureDetector(
-                  onTap: () => context.read<OnboardingBloc>().add(
-                        const OnboardingNextPressed(),
+        child: SafeArea(
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              final maxWidth = constraints.maxWidth;
+              final buttonWidth = (maxWidth * 0.78).clamp(240.0, 340.0);
+              final logoSize = (maxWidth * 0.45).clamp(130.0, 190.0);
+              final titleSize = (maxWidth * 0.12).clamp(36.0, 48.0);
+
+              return SingleChildScrollView(
+                padding: const EdgeInsets.fromLTRB(20, 24, 20, 28),
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(minHeight: constraints.maxHeight - 52),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Logo(width: logoSize, height: logoSize),
+                      const Gap(16),
+                      Text(
+                        'dots.',
+                        style: GoogleFonts.leagueSpartan(
+                          color: Colors.white,
+                          fontSize: titleSize,
+                          letterSpacing: 6,
+                          fontWeight: FontWeight.w800,
+                        ),
                       ),
-                  child: Container(
-                  height: 60,
-                  width: 300,
-                  decoration: BoxDecoration(
-                    color: Color.fromRGBO(83, 129, 178, 0.38),
-                    borderRadius: BorderRadius.circular(20),
-                  ),
-                  child: Center(
-                    child: Text('GET STARTED',
-                    style: GoogleFonts.leagueSpartan(
-                      color: Colors.white,
-                      fontWeight: FontWeight(800),
-                      fontSize: 16,
-                    ),),
-                  )
-                ),
-                ),
-                Gap(16),
-                GestureDetector(
-                  onTap: () => context.read<OnboardingBloc>().add(
-                        const OnboardingCompleteRequested(),
+                      const Gap(56),
+                      GestureDetector(
+                        onTap: () => context.read<OnboardingBloc>().add(
+                              const OnboardingNextPressed(),
+                            ),
+                        child: Container(
+                          height: 56,
+                          width: buttonWidth,
+                          decoration: BoxDecoration(
+                            color: const Color.fromRGBO(83, 129, 178, 0.38),
+                            borderRadius: BorderRadius.circular(20),
+                          ),
+                          child: Center(
+                            child: Text(
+                              'GET STARTED',
+                              style: GoogleFonts.leagueSpartan(
+                                color: Colors.white,
+                                fontWeight: FontWeight.w800,
+                                fontSize: 16,
+                              ),
+                            ),
+                          ),
+                        ),
                       ),
-                  child: Container(
-                  height: 60,
-                  width: 300,
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(20),
+                      const Gap(14),
+                      GestureDetector(
+                        onTap: () => context.read<OnboardingBloc>().add(
+                              const OnboardingCompleteRequested(),
+                            ),
+                        child: Container(
+                          height: 56,
+                          width: buttonWidth,
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(20),
+                          ),
+                          child: Center(
+                            child: Text(
+                              'SIGN UP',
+                              style: GoogleFonts.leagueSpartan(
+                                color: const Color.fromRGBO(0, 35, 100, 1),
+                                fontWeight: FontWeight.w800,
+                                fontSize: 16,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
-                  child: Center(
-                    child: Text('SIGN UP',
-                    style: GoogleFonts.leagueSpartan(
-                      color: Color.fromRGBO(0, 35, 100, 1) ,
-                      fontWeight: FontWeight(800),
-                      fontSize: 16,
-                    ),),
-                  )
                 ),
-                ),
-              ],  
-            )
-          ],
+              );
+            },
+          ),
         ),
       )
     );

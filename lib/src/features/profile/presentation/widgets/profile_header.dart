@@ -22,12 +22,16 @@ class ProfileHeader extends StatelessWidget {
     final hasAvatar = avatarUrl != null && avatarUrl!.trim().isNotEmpty;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 30),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          Container(
-            width: 80,
-            height: 80,
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final isNarrow = constraints.maxWidth < 390;
+          final availableButtonWidth =
+              isNarrow ? constraints.maxWidth : constraints.maxWidth - 120;
+          final buttonWidth = ((availableButtonWidth - 12) / 2).clamp(96.0, 140.0);
+
+          final avatar = Container(
+            width: isNarrow ? 72 : 80,
+            height: isNarrow ? 72 : 80,
             decoration: BoxDecoration(
               color: Colors.white,
               shape: BoxShape.circle,
@@ -35,7 +39,7 @@ class ProfileHeader extends StatelessWidget {
                   ? DecorationImage(
                       image: NetworkImage(avatarUrl!),
                       fit: BoxFit.cover,
-                      scale: 1.0
+                      scale: 1.0,
                     )
                   : null,
             ),
@@ -46,61 +50,75 @@ class ProfileHeader extends StatelessWidget {
                     size: 48,
                     color: Color.fromRGBO(0, 15, 34, 1),
                   ),
-          ),
-          const Gap(28),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  name,
-                  style: GoogleFonts.inter(
-                    color: Colors.white,
-                    fontSize: 28,
-                    fontWeight: FontWeight.w700,
+          );
+
+          final details = Column(
+            crossAxisAlignment:
+                isNarrow ? CrossAxisAlignment.center : CrossAxisAlignment.start,
+            children: [
+              Text(
+                name,
+                textAlign: isNarrow ? TextAlign.center : TextAlign.start,
+                style: GoogleFonts.inter(
+                  color: Colors.white,
+                  fontSize: isNarrow ? 24 : 28,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              const Gap(4),
+              Text(
+                friendsText,
+                textAlign: isNarrow ? TextAlign.center : TextAlign.start,
+                style: GoogleFonts.inter(
+                  color: Colors.white.withAlpha(90),
+                  fontSize: 16,
+                  fontWeight: FontWeight.w400,
+                ),
+              ),
+              const Gap(12),
+              Wrap(
+                spacing: 12,
+                runSpacing: 10,
+                alignment: isNarrow ? WrapAlignment.center : WrapAlignment.start,
+                children: [
+                  ActionButton(
+                    weight: FontWeight.w400,
+                    label: 'edit profile',
+                    backgroundColor: Colors.black.withOpacity(0.35),
+                    textColor: Colors.white,
+                    onTap: onEditProfileTap,
+                    width: buttonWidth,
+                    fontSize: 15,
+                    height: 40,
+                    borderRadius: 999,
                   ),
-                ),
-                const Gap(4),
-                Text(
-                  friendsText,
-                  style: GoogleFonts.inter(
-                    color: Colors.white.withAlpha(90),
-                    fontSize: 16,
-                    fontWeight: FontWeight.w400,
+                  ActionButton(
+                    weight: FontWeight.w400,
+                    label: 'settings',
+                    backgroundColor: Colors.white,
+                    textColor: Colors.black,
+                    onTap: onSettingsTap,
+                    width: buttonWidth,
+                    fontSize: 15,
+                    height: 40,
+                    borderRadius: 999,
                   ),
-                ),
-                const Gap(12),
-                Row(
-                  children: [
-                    ActionButton(
-                      weight: FontWeight(400),
-                      label: 'edit profile',
-                      backgroundColor: Colors.black.withOpacity(0.35),
-                      textColor: Colors.white,
-                      onTap: onEditProfileTap,
-                      width: 120,
-                      fontSize: 16,
-                      height: 40,
-                      borderRadius: 999,
-                    ),
-                    const Gap(12),
-                    ActionButton(
-                      weight: FontWeight(400),
-                      label: 'settings',
-                      backgroundColor: Colors.white,
-                      textColor: Colors.black,
-                      onTap: onSettingsTap,
-                      width: 120,
-                      fontSize: 16,
-                      height: 40,
-                      borderRadius: 999,
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ),
-        ],
+                ],
+              ),
+            ],
+          );
+
+          if (isNarrow) {
+            return Column(
+              children: [avatar, const Gap(12), details],
+            );
+          }
+
+          return Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [avatar, const Gap(28), Expanded(child: details)],
+          );
+        },
       ),
     );
   }

@@ -1,7 +1,5 @@
 import 'package:dots/src/common_widgets/common_widgets.dart';
 import 'package:dots/src/features/authentication/authentication.dart';
-import 'package:dots/src/features/authentication/presentation/bloc/user_profile_cubit.dart';
-import 'package:dots/src/features/authentication/presentation/bloc/user_profile_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
