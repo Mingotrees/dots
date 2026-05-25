@@ -1,26 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
-
 import '../../../authentication/presentation/bloc/user_profile_cubit.dart';
 import '../../../authentication/presentation/bloc/user_profile_state.dart';
 import '../bloc/profile_tab_bloc.dart';
 import '../bloc/profile_tab_event.dart';
 import '../bloc/profile_tab_state.dart';
-
 import '../cubit/profile_statistics_cubit.dart';
 import '../cubit/profile_statistics_state.dart';
 import '../cubit/profile_friends_cubit.dart';
 import '../cubit/profile_friends_state.dart';
 import '../cubit/profile_activities_cubit.dart';
 import '../cubit/profile_activities_state.dart';
-
 import '../widgets/profile_header.dart';
 import '../widgets/profile_tab_bar.dart';
 import '../widgets/profile_page_activities.dart';
 import '../widgets/profile_page_statistics.dart';
 import '../widgets/profile_page_friends.dart';
-
 import '../../domain/usecases/get_profile_statistics.dart';
 import '../../domain/usecases/get_profile_activities.dart';
 import '../../domain/usecases/get_friend_requests.dart';
@@ -33,7 +29,6 @@ import '../../domain/usecases/get_people_you_may_know.dart';
 
 class ProfilePage extends StatelessWidget {
   const ProfilePage({super.key});
-
   @override
   Widget build(BuildContext context) {
     return MultiBlocProvider(
@@ -70,7 +65,6 @@ class ProfilePage extends StatelessWidget {
 
 class _ProfilePageView extends StatelessWidget {
   const _ProfilePageView();
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -81,7 +75,6 @@ class _ProfilePageView extends StatelessWidget {
             if (userProfileState is UserProfileLoading) {
               return const Center(child: CircularProgressIndicator());
             }
-
             if (userProfileState is UserProfileError) {
               return Center(
                 child: Text(
@@ -91,32 +84,33 @@ class _ProfilePageView extends StatelessWidget {
                 ),
               );
             }
-
             if (userProfileState is! UserProfileLoaded) {
               return const Center(child: CircularProgressIndicator());
             }
-
             final profile = userProfileState.profile;
-
             return BlocBuilder<ProfileTabBloc, ProfileTabState>(
               builder: (context, tabState) {
                 if (tabState.isLoading) {
                   return const Center(child: CircularProgressIndicator());
                 }
-
                 return Column(
                   children: [
                     const Gap(24),
-
-                    ProfileHeader(
-                      name: profile.username,
-                      followersText: '${profile.friendsCount} followers',
-                      followingText: '0 following',
-                      avatarUrl: profile.profilePic,
+                    BlocBuilder<ProfileFriendsCubit, ProfileFriendsState>(
+                      builder: (context, friendsState) {
+                        final friendCount = friendsState.errorMessage == null
+                            ? friendsState.friends.length
+                            : profile.friendsCount;
+                        final friendsText =
+                            '$friendCount ${friendCount == 1 ? 'friend' : 'friends'}';
+                        return ProfileHeader(
+                          name: profile.username,
+                          friendsText: friendsText,
+                          avatarUrl: profile.profilePic,
+                        );
+                      },
                     ),
-
                     const Gap(24),
-
                     ProfileTabBar(
                       selectedTab: tabState.selectedTab,
                       onTabSelected: (tab) {
@@ -125,9 +119,7 @@ class _ProfilePageView extends StatelessWidget {
                         );
                       },
                     ),
-
                     const Gap(24),
-
                     Expanded(child: _buildSelectedTab(context, tabState)),
                   ],
                 );
@@ -218,7 +210,7 @@ class _ProfilePageView extends StatelessWidget {
                   (r) => FriendRequestUiModel(
                     uid: r.uid,
                     name: r.username,
-                    subtitle: 'Friend request',
+                    subtitle: '${r.mutualCount} mutual friends',
                     timeAgo: r.timeAgoText,
                     avatarUrl: r.profilePic,
                   ),
@@ -229,7 +221,7 @@ class _ProfilePageView extends StatelessWidget {
                   (f) => FriendUiModel(
                     uid: f.uid,
                     name: f.username,
-                    subtitle: '${f.mutualCount} mutual friends',
+                    subtitle: '',
                     avatarUrl: f.profilePic,
                   ),
                 )
