@@ -14,6 +14,7 @@ import 'package:dots/src/features/timer/bloc/timer_bloc.dart';
 import 'package:dots/src/features/timer/bloc/timer_event.dart';
 import 'package:dots/src/features/timer/timer_menu.dart';
 import 'package:dots/src/routing/app_router.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 class MiniTimerContainer extends StatefulWidget {
   const MiniTimerContainer({super.key});
@@ -265,7 +266,16 @@ class _MiniTimerContainerState extends State<MiniTimerContainer> {
   @override
   Widget build(BuildContext context) {
     if (_isLoading) {
-      return const Center(child: CircularProgressIndicator());
+      return Skeletonizer(
+        enabled: true,
+        child: Container(
+          height: 170,
+          decoration: BoxDecoration(
+            color: const Color(0xff000F22),
+            borderRadius: BorderRadius.circular(16),
+          ),
+        ),
+      );
     }
 
     final visibleTimers = _allTimers

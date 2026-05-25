@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 class InputField extends StatelessWidget{
   final TextEditingController controller;
@@ -22,21 +23,25 @@ class InputField extends StatelessWidget{
         children: [
           Text(
             label,
-            style: TextStyle(
+            style: GoogleFonts.inter(
               fontSize: 12.0,
               color: Colors.white
             ),
           ),
-          TextField(
+          TextFormField(
+            validator: (value) {
+              if (value == null || value.isEmpty) {
+                return 'This field is required';
+              }
+              return null;
+            },
             controller: controller,
-            style: TextStyle(
-              color: Colors.white
-            ),
-
+            style: GoogleFonts.inter(color: Colors.white, fontSize: 12),
             decoration: InputDecoration(
-              border: UnderlineInputBorder(),
+              border: const UnderlineInputBorder(),
               hintText: hint,
-              hintStyle: TextStyle(fontSize: 12),
+              hintStyle: GoogleFonts.inter(fontSize: 12, color: Colors.white.withAlpha(140)),
+              errorStyle: const TextStyle(color: Colors.red), // add this
             ),
           )
         ],

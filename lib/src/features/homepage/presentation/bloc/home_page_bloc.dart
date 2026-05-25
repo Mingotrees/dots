@@ -3,8 +3,12 @@ import '../../homepage.dart';
 
 class HomePageBloc extends Bloc<HomePageEvent, HomePageState> {
   final GetStreakSummary _getStreakSummary;
+  final ValidateStreakOnAppOpen _validateStreakOnAppOpen;
 
-  HomePageBloc(this._getStreakSummary) : super(const HomePageInitial()) {
+  HomePageBloc(
+    this._getStreakSummary,
+    this._validateStreakOnAppOpen,
+  ) : super(const HomePageInitial()) {
     on<LoadStreakSummary>(_onHomeStreakLoadRequested);
   }
 
@@ -13,6 +17,12 @@ class HomePageBloc extends Bloc<HomePageEvent, HomePageState> {
     Emitter<HomePageState> emit,
   ) async {
     emit(const HomePageLoading());
+    try {
+      await _validateStreakOnAppOpen();
+    } catch (_) {
+      // Validation should not block the UI if it fails.
+    }
+
     try {
       final summary = await _getStreakSummary();
       emit(HomePageLoaded(streakSummary: summary));

@@ -2,10 +2,15 @@ import 'package:dots/src/common_widgets/common_widgets.dart';
 import 'package:dots/src/features/socials/presentation/presentation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+<<<<<<< HEAD
 
 
 import '../widgets/socials_empty_view.dart';
 import '../widgets/socials_loaded_view.dart';
+=======
+import 'package:gap/gap.dart';
+import 'package:skeletonizer/skeletonizer.dart';
+>>>>>>> feat/add-ui-animation
 
 class SocialsPage extends StatelessWidget {
   const SocialsPage({super.key});
@@ -33,10 +38,6 @@ class SocialsPageView extends StatelessWidget {
         child: SafeArea(
           child: BlocBuilder<SocialsBloc, SocialsState>(
             builder: (context, state) {
-              if (state is SocialsInitial || state is SocialsLoading) {
-                return const Center(child: CircularProgressIndicator());
-              }
-
               if (state is SocialsError) {
                 return Center(
                   child: Text(
@@ -57,7 +58,23 @@ class SocialsPageView extends StatelessWidget {
                 );
               }
 
-              return const SizedBox.shrink();
+              return Skeletonizer(
+                enabled: true,
+                child: ListView(
+                  padding: const EdgeInsets.fromLTRB(24, 12, 24, 110),
+                  children: [
+                    Header(),
+                    const Gap(26),
+                    Container(
+                      height: 520,
+                      decoration: BoxDecoration(
+                        color: const Color(0xff000F22),
+                        borderRadius: BorderRadius.circular(24),
+                      ),
+                    ),
+                  ],
+                ),
+              );
             },
           ),
         ),

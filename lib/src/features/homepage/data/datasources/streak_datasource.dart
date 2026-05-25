@@ -12,6 +12,8 @@ abstract class StreakDatasource {
 
 	Future<StreakOverviewModel> getOverview({required String userId});
 
+	Future<void> validateStreakOnAppOpen({DateTime? now});
+
 	Future<void> recordActiveSession({
 		required String userId,
 		required DateTime activeDate,

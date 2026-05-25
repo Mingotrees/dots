@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 import '../../calendar.dart';
 
@@ -21,6 +22,60 @@ class TaskListPanel extends StatelessWidget {
 
 	@override
 	Widget build(BuildContext context) {
+		final panelBody = Scrollbar(
+			child: SingleChildScrollView(
+				child: Column(
+					children: [
+						if (tasks.isEmpty)
+							Padding(
+								padding: const EdgeInsets.symmetric(vertical: 24),
+								child: Text(
+									emptyText,
+									style: GoogleFonts.inter(
+										color: const Color(0xFFD4E2F5),
+										fontSize: 15,
+										fontWeight: FontWeight.w500,
+									),
+								),
+							),
+						for (final task in tasks)
+							_TaskRow(
+								item: task,
+								onToggle: onToggle,
+								isInCompletedSection: isInCompletedSection,
+							),
+					],
+				)
+			),
+		);
+
+    if (isLoading) {
+      return Skeletonizer(
+        enabled: true,
+        child: Container(
+          height: 270,
+				width: double.infinity,
+				padding: const EdgeInsets.fromLTRB(16, 12, 14, 62),
+				decoration: BoxDecoration(
+					borderRadius: BorderRadius.circular(14),
+					gradient: const LinearGradient(
+						begin: Alignment.topCenter,
+						end: Alignment.bottomCenter,
+						colors: [Color(0xFF134FAF), Color(0xFF0C357E)],
+					),
+					boxShadow: [
+						BoxShadow(
+							color: Colors.black.withValues(alpha: 0.28),
+							blurRadius: 14,
+							offset: const Offset(0, 10),
+						),
+					],
+				),
+          child: const SizedBox.expand(),
+        ),
+      );
+    }
+
 		return Container(
       height: 270,
 			width: double.infinity,
@@ -40,37 +95,7 @@ class TaskListPanel extends StatelessWidget {
 					),
 				],
 			),
-			child: Scrollbar(
-        child: SingleChildScrollView(
-          child: Column(
-            children: [
-              if (isLoading)
-                const Padding(
-                  padding: EdgeInsets.symmetric(vertical: 24),
-                  child: CircularProgressIndicator(strokeWidth: 2.2, color: Colors.white),
-                ),
-              if (!isLoading && tasks.isEmpty)
-                Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 24),
-                  child: Text(
-                    emptyText,
-                    style: GoogleFonts.inter(
-                      color: const Color(0xFFD4E2F5),
-                      fontSize: 15,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-                ),
-              for (final task in tasks)
-                _TaskRow(
-                  item: task,
-                  onToggle: onToggle,
-                  isInCompletedSection: isInCompletedSection,
-                ),
-            ],
-          )	
-        ),
-      ) 
+			child: panelBody,
     );
 	}
 }
