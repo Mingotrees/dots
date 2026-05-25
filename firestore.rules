@@ -60,6 +60,15 @@ service cloud.firestore {
         ]);
       allow update: if isOwner(uid);
       allow delete: if false;
+      match /tokens/{tokenId} {
+        allow read: if isOwner(uid);
+        allow create, update: if isOwner(uid)
+          && request.resource.data.keys().hasOnly([
+            'createdAt',
+            'platform'
+          ]);
+        allow delete: if isOwner(uid);
+      }
       match /sentRequests/{targetUid} {
         allow read: if isOwner(uid);
         allow create, update: if isOwner(uid)

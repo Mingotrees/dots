@@ -34,9 +34,21 @@ import 'package:dots/src/features/socials/domain/usecases/get_current_user_rank.
 import 'package:dots/src/features/socials/domain/usecases/get_leaderboard.dart';
 import 'package:dots/src/features/socials/domain/usecases/search_users.dart';
 import 'package:dots/src/features/socials/domain/usecases/send_friend_request.dart';
+import 'package:dots/src/features/settings/data/datasources/settings_local_datasource.dart';
+import 'package:dots/src/features/settings/data/datasources/notification_datasource.dart';
+import 'package:dots/src/features/settings/data/repositories/notification_repository_impl.dart';
+import 'package:dots/src/features/settings/domain/repositories/notification_repository.dart';
+import 'package:dots/src/features/settings/data/repositories/settings_repository_impl.dart';
+import 'package:dots/src/features/settings/domain/repositories/settings_repository.dart';
+import 'package:dots/src/features/settings/domain/usecases/initialize_notifications.dart';
+import 'package:dots/src/features/settings/domain/usecases/get_settings_preferences.dart';
+import 'package:dots/src/features/settings/domain/usecases/update_push_notifications.dart';
+import 'package:dots/src/features/settings/domain/usecases/update_settings_preferences.dart';
+import 'package:dots/src/features/settings/domain/usecases/update_weekly_summary.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class AppBootstrap {
   AppBootstrap._({
@@ -48,6 +60,8 @@ class AppBootstrap {
     required this.sendPasswordResetEmail,
     required this.signOut,
     required this.readUserProfile,
+    required this.updateUsername,
+    required this.checkUsernameAvailability,
     required this.streakRepository,
     required this.getStreakSummary,
     required this.validateStreakOnAppOpen,
@@ -78,6 +92,13 @@ class AppBootstrap {
     required this.acceptRequest,
     required this.rejectRequest,
     required this.removeFriend,
+    required this.settingsRepository,
+    required this.getSettingsPreferences,
+    required this.updateSettingsPreferences,
+    required this.notificationRepository,
+    required this.initializeNotifications,
+    required this.updatePushNotifications,
+    required this.updateWeeklySummary,
   });
   final WatchAuthState watchAuthState;
   final SignInWithEmailAndPassword signInWithEmailAndPassword;
@@ -87,6 +108,8 @@ class AppBootstrap {
   final SendPasswordResetEmail sendPasswordResetEmail;
   final SignOut signOut;
   final ReadUserProfile readUserProfile;
+  final UpdateUsername updateUsername;
+  final CheckUsernameAvailability checkUsernameAvailability;
   // Streak
   final StreakRepository streakRepository;
   final GetStreakSummary getStreakSummary;
@@ -122,6 +145,14 @@ class AppBootstrap {
   final AcceptRequest acceptRequest;
   final RejectRequest rejectRequest;
   final RemoveFriend removeFriend;
+  // Settings
+  final SettingsRepository settingsRepository;
+  final GetSettingsPreferences getSettingsPreferences;
+  final UpdateSettingsPreferences updateSettingsPreferences;
+  final NotificationRepository notificationRepository;
+  final InitializeNotifications initializeNotifications;
+  final UpdatePushNotifications updatePushNotifications;
+  final UpdateWeeklySummary updateWeeklySummary;
   static Future<AppBootstrap> create() async {
     final firebaseDatasource = FirebaseAuthDatasource();
     final authRepository = AuthRepositoryImpl(firebaseDatasource);
@@ -141,6 +172,9 @@ class AppBootstrap {
       userProfileDatasource,
     );
     final readUserProfile = ReadUserProfile(userProfileRepository);
+    final updateUsername = UpdateUsername(userProfileRepository);
+    final checkUsernameAvailability =
+      CheckUsernameAvailability(userProfileRepository);
     final streakDatasource = FirebaseStreakDatasource();
     final streakRepository = StreakRepositoryImpl(streakDatasource);
     final getStreakSummary = GetStreakSummary(streakRepository);
@@ -182,6 +216,26 @@ class AppBootstrap {
     final acceptRequest = AcceptRequest(profileRepository);
     final rejectRequest = RejectRequest(profileRepository);
     final removeFriend = RemoveFriend(profileRepository);
+    final prefs = await SharedPreferences.getInstance();
+    final settingsDatasource = SettingsLocalDatasource(prefs);
+    final settingsRepository = SettingsRepositoryImpl(settingsDatasource);
+    final getSettingsPreferences = GetSettingsPreferences(settingsRepository);
+    final updateSettingsPreferences = UpdateSettingsPreferences(
+      settingsRepository,
+    );
+    final notificationDatasource = NotificationDatasource();
+    final notificationRepository = NotificationRepositoryImpl(
+      notificationDatasource,
+    );
+    final initializeNotifications = InitializeNotifications(
+      notificationRepository,
+    );
+    final updatePushNotifications = UpdatePushNotifications(
+      notificationRepository,
+    );
+    final updateWeeklySummary = UpdateWeeklySummary(
+      notificationRepository,
+    );
     return AppBootstrap._(
       watchAuthState: watchAuthState,
       signInWithEmailAndPassword: signInWithEmailAndPassword,
@@ -191,6 +245,8 @@ class AppBootstrap {
       sendPasswordResetEmail: sendPasswordResetEmail,
       signOut: signOut,
       readUserProfile: readUserProfile,
+      updateUsername: updateUsername,
+      checkUsernameAvailability: checkUsernameAvailability,
       streakRepository: streakRepository,
       getStreakSummary: getStreakSummary,
       validateStreakOnAppOpen: validateStreakOnAppOpen,
@@ -221,6 +277,13 @@ class AppBootstrap {
       acceptRequest: acceptRequest,
       rejectRequest: rejectRequest,
       removeFriend: removeFriend,
+      settingsRepository: settingsRepository,
+      getSettingsPreferences: getSettingsPreferences,
+      updateSettingsPreferences: updateSettingsPreferences,
+      notificationRepository: notificationRepository,
+      initializeNotifications: initializeNotifications,
+      updatePushNotifications: updatePushNotifications,
+      updateWeeklySummary: updateWeeklySummary,
     );
   }
 
@@ -269,6 +332,31 @@ class AppBootstrap {
         RepositoryProvider<AcceptRequest>.value(value: acceptRequest),
         RepositoryProvider<RejectRequest>.value(value: rejectRequest),
         RepositoryProvider<RemoveFriend>.value(value: removeFriend),
+        RepositoryProvider<SettingsRepository>.value(
+          value: settingsRepository,
+        ),
+        RepositoryProvider<GetSettingsPreferences>.value(
+          value: getSettingsPreferences,
+        ),
+        RepositoryProvider<UpdateSettingsPreferences>.value(
+          value: updateSettingsPreferences,
+        ),
+        RepositoryProvider<UpdateUsername>.value(value: updateUsername),
+        RepositoryProvider<CheckUsernameAvailability>.value(
+          value: checkUsernameAvailability,
+        ),
+        RepositoryProvider<NotificationRepository>.value(
+          value: notificationRepository,
+        ),
+        RepositoryProvider<InitializeNotifications>.value(
+          value: initializeNotifications,
+        ),
+        RepositoryProvider<UpdatePushNotifications>.value(
+          value: updatePushNotifications,
+        ),
+        RepositoryProvider<UpdateWeeklySummary>.value(
+          value: updateWeeklySummary,
+        ),
       ],
       child: MultiBlocProvider(
         providers: [

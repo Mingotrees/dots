@@ -24,6 +24,16 @@ class UserProfileRepositoryImpl implements UserProfileRepository {
   }
 
   @override
+  Future<void> updateUsername(String uid, String username) async {
+    await _datasource.updateUsername(uid, username);
+  }
+
+  @override
+  Future<bool> isUsernameAvailable(String username) async {
+    return _datasource.isUsernameAvailable(username);
+  }
+
+  @override
   Future<void> deleteUserProfile(String uid) async {
     await _datasource.deleteUserProfile(uid);
   }

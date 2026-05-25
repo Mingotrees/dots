@@ -6,6 +6,4 @@ export 'onboarding_streaks.dart';
 export 'onboarding_flow.dart';
 
 // Bloc
-export 'bloc/onboarding_bloc.dart';
-export 'bloc/onboarding_event.dart';
-export 'bloc/onboarding_state.dart';
+export 'bloc/bloc.dart';
