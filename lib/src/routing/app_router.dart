@@ -27,7 +27,10 @@ class AppRouter {
       final authState = authBloc.state;
       final isAuthenticated = authState is AuthAuthenticated;
       final isGoingToLogin = state.matchedLocation == '/login';
-      final isGoingToSignup = state.matchedLocation == '/signup'; // Add this
+      final isGoingToSignup = state.matchedLocation == '/signup';
+      final isGoingToForgotPassword =
+          state.matchedLocation == '/forgot-password';
+      final isGoingtoResetPassword = state.matchedLocation == '/reset-password';
 
       final onboardingState = onboardingBloc.state;
       final isOnboardingComplete = onboardingState is OnboardingComplete;
@@ -42,13 +45,19 @@ class AppRouter {
       if (isOnboardingComplete &&
           !isAuthenticated &&
           !isGoingToLogin &&
-          !isGoingToSignup) {
+          !isGoingToSignup &&
+          !isGoingToForgotPassword &&
+          !isGoingtoResetPassword) {
         return '/login';
       }
 
       // If authenticated, redirect to home from login/signup/onboarding
       if (isAuthenticated &&
-          (isGoingToLogin || isGoingToSignup || isOnOnboarding)) {
+          (isGoingToLogin ||
+              isGoingToSignup ||
+              isOnOnboarding ||
+              isGoingToForgotPassword ||
+              isGoingtoResetPassword)) {
         return '/';
       }
 
@@ -146,6 +155,17 @@ class AppRouter {
       ),
       GoRoute(path: '/login', builder: (context, state) => const LoginPage()),
       GoRoute(path: '/signup', builder: (context, state) => const SignUpPage()),
+      GoRoute(
+        path: '/forgot-password',
+        builder: (context, state) => const ForgotPasswordPage(),
+      ),
+      GoRoute(
+        path: '/reset-password',
+        builder: (context, state) {
+          final oobCode = state.uri.queryParameters['oobCode'] ?? '';
+          return ResetPasswordPage(oobCode: oobCode);
+        },
+      ),
     ],
 
     errorBuilder: (context, state) =>

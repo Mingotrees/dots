@@ -45,6 +45,7 @@ class AppBootstrap {
     required this.signUpWithEmailAndPassword,
     required this.signInWithGoogle,
     required this.signInWithFacebook,
+    required this.sendPasswordResetEmail,
     required this.signOut,
     required this.readUserProfile,
     required this.streakRepository,
@@ -83,6 +84,7 @@ class AppBootstrap {
   final SignUpWithEmailAndPassword signUpWithEmailAndPassword;
   final SignInWithGoogle signInWithGoogle;
   final SignInWithFacebook signInWithFacebook;
+  final SendPasswordResetEmail sendPasswordResetEmail;
   final SignOut signOut;
   final ReadUserProfile readUserProfile;
   // Streak
@@ -127,6 +129,7 @@ class AppBootstrap {
     final signInWithEmailAndPassword = SignInWithEmailAndPassword(
       authRepository,
     );
+    final sendPasswordResetEmail = SendPasswordResetEmail(authRepository);
     final signUpWithEmailAndPassword = SignUpWithEmailAndPassword(
       authRepository,
     );
@@ -167,6 +170,7 @@ class AppBootstrap {
       firestore: FirebaseFirestore.instance,
       auth: FirebaseAuth.instance,
     );
+
     final profileRepository = ProfileRepositoryImpl(
       datasource: profileDatasource,
     );
@@ -184,6 +188,7 @@ class AppBootstrap {
       signUpWithEmailAndPassword: signUpWithEmailAndPassword,
       signInWithGoogle: signInWithGoogle,
       signInWithFacebook: signInWithFacebook,
+      sendPasswordResetEmail: sendPasswordResetEmail,
       signOut: signOut,
       readUserProfile: readUserProfile,
       streakRepository: streakRepository,
@@ -278,6 +283,7 @@ class AppBootstrap {
               signUpWithEmailAndPassword: signUpWithEmailAndPassword,
               signInWithGoogle: signInWithGoogle,
               signInWithFacebook: signInWithFacebook,
+              sendPasswordResetEmail: sendPasswordResetEmail,
               signOut: signOut,
             )..add(const AuthStarted()),
           ),

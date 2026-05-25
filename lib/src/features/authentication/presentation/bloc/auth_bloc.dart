@@ -5,13 +5,13 @@ import '../../domain/entities/user.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:firebase_auth/firebase_auth.dart' as fb;
 
-
 class AuthBloc extends Bloc<AuthEvent, AuthState> {
   final WatchAuthState _watchAuthState;
   final SignInWithEmailAndPassword _signInWithEmailAndPassword;
   final SignUpWithEmailAndPassword _signUpWithEmailAndPassword;
   final SignInWithGoogle _signInWithGoogle;
   final SignInWithFacebook _signInWithFacebook;
+  final SendPasswordResetEmail _sendPasswordResetEmail;
   final SignOut _signOut;
   StreamSubscription<UserEntity?>? _sub;
 
@@ -21,12 +21,14 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     required SignUpWithEmailAndPassword signUpWithEmailAndPassword,
     required SignInWithGoogle signInWithGoogle,
     required SignInWithFacebook signInWithFacebook,
+    required SendPasswordResetEmail sendPasswordResetEmail,
     required SignOut signOut,
   }) : _watchAuthState = watchAuthState,
        _signInWithEmailAndPassword = signInWithEmailAndPassword,
        _signUpWithEmailAndPassword = signUpWithEmailAndPassword,
        _signInWithGoogle = signInWithGoogle,
        _signInWithFacebook = signInWithFacebook,
+       _sendPasswordResetEmail = sendPasswordResetEmail,
        _signOut = signOut,
        super(const AuthInitial()) {
     on<AuthStarted>(_onStarted);
@@ -36,6 +38,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     on<AuthSignOutRequested>(_onSignOutRequested);
     on<AuthGoogleSignInRequested>(_onGoogleSignInRequested);
     on<AuthFacebookSignInRequested>(_onFacebookSignInRequested);
+    on<AuthPasswordResetRequested>(_onPasswordResetRequested);
   }
 
   void _onStarted(AuthStarted event, Emitter<AuthState> emit) {
@@ -68,7 +71,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     } on LoginException catch (e) {
       emit(AuthError(e.message));
       emit(const AuthUnauthenticated());
-    } catch (e){
+    } catch (e) {
       emit(AuthError('An unexpected error occured'));
       emit(const AuthUnauthenticated());
     }
@@ -83,12 +86,12 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       await _signUpWithEmailAndPassword(
         email: event.email,
         password: event.password,
-        username: event.username
+        username: event.username,
       );
     } on SignupException catch (e) {
       emit(AuthError(e.message));
       emit(const AuthUnauthenticated());
-    } catch(e){
+    } catch (e) {
       emit(AuthError('An unexpected error occured'));
       emit(const AuthUnauthenticated());
     }
@@ -134,16 +137,29 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     }
   }
 
+  Future<void> _onPasswordResetRequested(
+    AuthPasswordResetRequested event,
+    Emitter<AuthState> emit,
+  ) async {
+    emit(AuthLoading());
+    try {
+      await _sendPasswordResetEmail(email: event.email);
+      emit(const AuthPasswordResetEmailSent());
+    } catch (e) {
+      emit(AuthError('Failed to send password reset email. Please try again.'));
+    }
+  }
+
   Future<void> _onSignOutRequested(
     AuthSignOutRequested event,
     Emitter<AuthState> emit,
   ) async {
     emit(const AuthLoading());
-    try{
+    try {
       await _signOut();
-    } on SignOutException catch (e){
+    } on SignOutException catch (e) {
       emit(AuthError(e.message));
-    } catch(e) {
+    } catch (e) {
       emit(const AuthError('Failed to sign out. Please try again.'));
     }
   }
@@ -153,6 +169,4 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     _sub?.cancel();
     return super.close();
   }
-
- 
 }
