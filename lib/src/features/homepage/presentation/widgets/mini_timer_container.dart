@@ -3,7 +3,6 @@ import 'package:dots/src/features/homepage/presentation/widgets/add_timer_page.d
 import 'package:dots/src/features/homepage/presentation/widgets/mini_timer_manage_sheet.dart';
 import 'package:dots/src/features/homepage/presentation/widgets/mini_timer_models.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/scheduler.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:dots/src/common_widgets/common_widgets.dart';
 import 'package:dots/src/features/homepage/domain/entities/timer_entity.dart';

@@ -5,7 +5,6 @@ import 'package:dots/src/features/authentication/data/datasources/firebase_auth_
 import 'package:dots/src/features/authentication/data/datasources/user_profile_datasource.dart';
 import 'package:dots/src/features/authentication/data/repositories/auth_repository_impl.dart';
 import 'package:dots/src/features/authentication/data/repositories/user_profile_repository_impl.dart';
-import 'package:dots/src/features/authentication/presentation/bloc/user_profile_cubit.dart';
 import 'package:dots/src/features/calendar/calendar.dart';
 import 'package:dots/src/features/homepage/data/datasources/firebase_streak_datasource.dart';
 import 'package:dots/src/features/homepage/data/datasources/firebase_timer_datasource.dart';

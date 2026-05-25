@@ -5,7 +5,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:dots/src/routing/app_router.dart';
 import 'package:dots/src/features/authentication/authentication.dart';
 import 'package:dots/src/features/onboarding/onboarding.dart';
-import 'package:dots/src/features/authentication/presentation/bloc/user_profile_cubit.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 import 'package:dots/src/features/homepage/presentation/widgets/streak_panel_theme.dart';
 

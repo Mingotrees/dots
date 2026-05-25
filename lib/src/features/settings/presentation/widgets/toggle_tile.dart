@@ -35,7 +35,7 @@ class ToggleTile extends StatelessWidget {
         Switch(
           value: value,
           onChanged: onChanged,
-          activeColor: Colors.white,
+          activeThumbColor: Colors.white,
           activeTrackColor: const Color(0xFF4A76FF),
           inactiveThumbColor: Colors.white70,
           inactiveTrackColor: Colors.white24,
