@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'bloc/onboarding_bloc.dart';
-import 'bloc/onboarding_state.dart';
+import 'bloc/bloc.dart';
 import 'onboarding_logo.dart';
 import 'onboarding_rome.dart';
 import 'onboarding_ftimers.dart';

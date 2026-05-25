@@ -4,5 +4,6 @@ export 'calendar/calendar.dart';
 export 'homepage/homepage.dart';
 export 'onboarding/onboarding.dart';
 export 'profile/profile.dart';
+export 'settings/settings.dart';
 export 'socials/socials.dart';
 export 'timer/timer.dart';

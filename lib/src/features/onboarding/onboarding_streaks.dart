@@ -3,8 +3,7 @@ import 'package:dots/src/common_widgets/common_widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:gap/gap.dart';
-import 'bloc/onboarding_bloc.dart';
-import 'bloc/onboarding_event.dart';
+import 'bloc/bloc.dart';
 
 class OnboardingStreaks extends StatelessWidget {
   const OnboardingStreaks({super.key});
@@ -14,123 +13,121 @@ class OnboardingStreaks extends StatelessWidget {
     return Scaffold(
       body: AppGradientBackground(
         backgroundType: 2,
-        child: Center(
-            child: Flex(
-            direction: Axis.vertical,
-            children: [
-              SizedBox(height: 100),
-              Text(
-                'Streak Panels',
-                style: GoogleFonts.leagueSpartan(
-                  color: Colors.white,
-                  fontSize: 65,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-              SizedBox(height: 70),
-              Container(
-                width: 200,
-                height: 232,
-                decoration: BoxDecoration(
-                  color: Color.fromRGBO(0, 0, 0, 0.5),
-                  borderRadius: BorderRadius.circular(15),
-                  ),
-                  child: GridView.count(
-                  crossAxisCount: 7,
-                  crossAxisSpacing: 3,
-                  mainAxisSpacing: 3, 
-                  padding: const EdgeInsets.all(10),
+        child: SafeArea(
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              final maxWidth = constraints.maxWidth;
+              final titleSize = (maxWidth * 0.16).clamp(40.0, 65.0);
+              final panelWidth = (maxWidth * 0.56).clamp(180.0, 240.0);
+              final bodyFontSize = (maxWidth * 0.045).clamp(15.0, 18.0);
+
+              return SingleChildScrollView(
+                padding: const EdgeInsets.fromLTRB(20, 20, 20, 24),
+                child: Column(
                   children: [
-                    // ROW 1: Headers
-                    _text('JAN'), _empty(), _empty(), _empty(), _text('FEB'), _empty(), _empty(),
-
-                    // ROW 2
-                    _box(0.4), _box(0.4), _box(0.8), _box(0.6), _empty(), _empty(), _empty(),
-                    // ROW 3
-                    _box(0.8), _box(0.6), _box(0.4), _box(0.8), _empty(), _empty(), _empty(),
-                    // ROW 4
-                    _box(0.4), _box(0.8), _box(0.8), _box(0.8), _empty(), _empty(), _empty(),
-                    // ROW 5 
-                    _box(0.6), _box(0.4), _box(0.8), _empty(),  _empty(), _empty(), _empty(),
-                    // ROW 6
-                    _box(1.0), _box(0.8), _box(0.4), _empty(),  _empty(), _empty(), _empty(),
-                    // ROW 7
-                    _box(0.4), _box(0.4), _box(0.6), _empty(),  _empty(), _empty(), _empty(),
-                    // ROW 8
-                    _box(0.8), _box(1.0), _box(0.4), _empty(),  _empty(), _empty(), _empty(),
-                  ],
-                ),
-              ),
-              Gap(80),
-
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: 25),
-                child: Text(
-                  'Stay focused, one session at a time. Use timed focus blocks to beat distractions and get more done without burnout.',
-                  textAlign: TextAlign.center,
-                  style: GoogleFonts.inter(
-                    color: Colors.white,
-                    fontSize: 18,
-                    fontWeight: FontWeight.w300,
-                  ),
-                ),
-              ),
-
-              const Spacer(),
-              Padding(
-                padding: const EdgeInsets.only(bottom: 60),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    GestureDetector(
-                      onTap: () => context.read<OnboardingBloc>().add(
-                            const OnboardingBackPressed(),
-                          ),
-                      child: Container(
-                        height: 60,
-                        alignment: Alignment.center,
-                        padding: EdgeInsets.symmetric(horizontal: 30),
-                        child: Text(
-                          'Back',
-                          style: GoogleFonts.inter(
-                            fontSize: 16,
-                            color: Colors.white,
-                              fontWeight: FontWeight.w800,
-                          ),
-                        ),
+                    Text(
+                      'Streak Panels',
+                      style: GoogleFonts.leagueSpartan(
+                        color: Colors.white,
+                        fontSize: titleSize,
+                        fontWeight: FontWeight.w700,
                       ),
                     ),
-                    Gap(20),
-                    GestureDetector(
-                      onTap: () => context.read<OnboardingBloc>().add(
-                            const OnboardingCompleteRequested(),
-                          ),
-                      child: Container(
-                        height: 60,
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(
+                    const Gap(30),
+                    Container(
+                      width: panelWidth,
+                      height: panelWidth * 1.16,
+                      decoration: BoxDecoration(
+                        color: const Color.fromRGBO(0, 0, 0, 0.5),
+                        borderRadius: BorderRadius.circular(15),
+                      ),
+                      child: GridView.count(
+                        physics: const NeverScrollableScrollPhysics(),
+                        crossAxisCount: 7,
+                        crossAxisSpacing: 3,
+                        mainAxisSpacing: 3,
+                        padding: const EdgeInsets.all(10),
+                        children: [
+                          _text('JAN'), _empty(), _empty(), _empty(), _text('FEB'), _empty(), _empty(),
+                          _box(0.4), _box(0.4), _box(0.8), _box(0.6), _empty(), _empty(), _empty(),
+                          _box(0.8), _box(0.6), _box(0.4), _box(0.8), _empty(), _empty(), _empty(),
+                          _box(0.4), _box(0.8), _box(0.8), _box(0.8), _empty(), _empty(), _empty(),
+                          _box(0.6), _box(0.4), _box(0.8), _empty(), _empty(), _empty(), _empty(),
+                          _box(1.0), _box(0.8), _box(0.4), _empty(), _empty(), _empty(), _empty(),
+                          _box(0.4), _box(0.4), _box(0.6), _empty(), _empty(), _empty(), _empty(),
+                          _box(0.8), _box(1.0), _box(0.4), _empty(), _empty(), _empty(), _empty(),
+                        ],
+                      ),
+                    ),
+                    const Gap(34),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 8),
+                      child: Text(
+                        'Track your consistency and build momentum one day at a time. Small streaks stack into big progress.',
+                        textAlign: TextAlign.center,
+                        style: GoogleFonts.inter(
                           color: Colors.white,
-                          borderRadius: BorderRadius.circular(16),
-                        ),
-                        padding: EdgeInsets.symmetric(horizontal: 34),
-                        child: Text(
-                          'Finish',
-                          style: GoogleFonts.inter(
-                            fontSize: 16,
-                            color: Color(0xff000F22),
-                              fontWeight: FontWeight.w800,
-                          ),
+                          fontSize: bodyFontSize,
+                          fontWeight: FontWeight.w300,
                         ),
                       ),
                     ),
+                    const Gap(28),
+                    Wrap(
+                      spacing: 20,
+                      runSpacing: 12,
+                      alignment: WrapAlignment.center,
+                      children: [
+                        GestureDetector(
+                          onTap: () => context.read<OnboardingBloc>().add(
+                                const OnboardingBackPressed(),
+                              ),
+                          child: Container(
+                            height: 56,
+                            alignment: Alignment.center,
+                            padding: const EdgeInsets.symmetric(horizontal: 30),
+                            child: Text(
+                              'Back',
+                              style: GoogleFonts.inter(
+                                fontSize: 16,
+                                color: Colors.white,
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
+                          ),
+                        ),
+                        GestureDetector(
+                          onTap: () => context.read<OnboardingBloc>().add(
+                                const OnboardingCompleteRequested(),
+                              ),
+                          child: Container(
+                            height: 56,
+                            alignment: Alignment.center,
+                            decoration: BoxDecoration(
+                              color: Colors.white,
+                              borderRadius: BorderRadius.circular(16),
+                            ),
+                            padding: const EdgeInsets.symmetric(horizontal: 34),
+                            child: Text(
+                              'Finish',
+                              style: GoogleFonts.inter(
+                                fontSize: 16,
+                                color: const Color(0xff000F22),
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
                   ],
                 ),
-              ),
-              ],
-            ),
+              );
+            },
           ),
         ),
-      );
+      ),
+    );
   }
 }
 
