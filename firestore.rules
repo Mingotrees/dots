@@ -4,11 +4,9 @@ service cloud.firestore {
     function isSignedIn() {
       return request.auth != null;
     }
-
     function isOwner(uid) {
       return isSignedIn() && request.auth.uid == uid;
     }
-
     function isTaskData() {
       return request.resource.data.keys().hasOnly([
         'id',
@@ -21,7 +19,6 @@ service cloud.firestore {
         'updatedAt'
       ]);
     }
-
     function isTabData() {
       return request.resource.data.keys().hasOnly([
         'id',
@@ -32,13 +29,11 @@ service cloud.firestore {
         'updatedAt'
       ]);
     }
-
     function isTimerRootData() {
       return request.resource.data.keys().hasOnly([
         'timerSeeded'
       ]);
     }
-
     function isTimerData() {
       return request.resource.data.keys().hasOnly([
         'id',
@@ -50,10 +45,8 @@ service cloud.firestore {
         'updatedAt'
       ]);
     }
-
     match /users/{uid} {
       allow read: if isOwner(uid);
-
       allow create: if isOwner(uid)
         && request.resource.data.keys().hasOnly([
           'username',
@@ -65,89 +58,89 @@ service cloud.firestore {
           'longestStreak',
           'friendsCount'
         ]);
-
       allow update: if isOwner(uid);
       allow delete: if false;
-
-    match /sentRequests/{targetUid} {
-      allow read: if isOwner(uid);
-      allow create, update: if isOwner(uid)
-        && request.resource.data.keys().hasOnly([
-        'uid',
-        'createdAt'
-      ])
-    && request.resource.data.uid == targetUid;
-    allow delete: if isOwner(uid);
-    }
-
+      match /sentRequests/{targetUid} {
+        allow read: if isOwner(uid);
+        allow create, update: if isOwner(uid)
+          && request.resource.data.keys().hasOnly([
+            'uid',
+            'createdAt'
+          ])
+          && request.resource.data.uid == targetUid;
+        allow delete: if isOwner(uid) || (isSignedIn() && request.auth.uid == targetUid);
+      }
       match /friends/{friendUid} {
         allow read: if isOwner(uid);
-
-        allow create, update: if isOwner(uid)
+        // Owner can create their own friend doc, OR reciprocal user can create mirror doc
+        allow create: if (
+            isOwner(uid) ||
+            (isSignedIn() && request.auth.uid == friendUid)
+          )
+          && request.resource.data.keys().hasOnly([
+            'uid',
+            'createdAt'
+          ])
+          && request.resource.data.uid == friendUid;
+        // Only owner can update their own friend docs
+        allow update: if isOwner(uid)
+          && request.resource.data.keys().hasOnly([
+            'uid',
+            'createdAt'
+          ])
+          && request.resource.data.uid == friendUid;
+        // Owner can delete, OR reciprocal user can delete their mirror doc
+        allow delete: if isOwner(uid) || (isSignedIn() && request.auth.uid == friendUid);
+      }
+      match /friendRequests/{requestUid} {
+        allow read: if isOwner(uid);
+        // Requester writes their own incoming request doc on target user
+        allow create: if isSignedIn()
+          && request.auth.uid == requestUid
           && request.resource.data.keys().hasOnly([
             'uid',
             'username',
             'profilePic',
-            'createdAt'
+            'createdAt',
+            'mutualCount'
           ])
-          && request.resource.data.uid == friendUid;
-
+          && request.resource.data.uid == requestUid;
+        // Safer: do not allow editing existing request docs
+        allow update: if false;
         allow delete: if isOwner(uid);
       }
-
-    match /friendRequests/{requestUid} {
-    allow read: if isOwner(uid);
-    allow create, update: if isSignedIn()
-      && request.resource.data.keys().hasOnly([
-      'uid',
-      'username',
-      'profilePic',
-      'createdAt'
-    ])
-    && request.resource.data.uid == requestUid;
-    allow delete: if isOwner(uid);
-  }
-
-    match /statistics/{statisticsId} {
-      allow read: if isOwner(uid);
-
-      allow create, update: if isOwner(uid)
-        && statisticsId == 'main'
-        && request.resource.data.keys().hasOnly([
-          'totalActivities',
-          'totalFriends',
-          'totalStudyTimeMinutes',
-          'currentStreak',
-          'longestStreak',
-          'completedSessions',
-          'updatedAt'
-      ]);
-
-    allow delete: if false;
+      match /statistics/{statisticsId} {
+        allow read: if isOwner(uid);
+        allow create, update: if isOwner(uid)
+          && statisticsId == 'main'
+          && request.resource.data.keys().hasOnly([
+            'totalActivities',
+            'totalFriends',
+            'totalStudyTimeMinutes',
+            'currentStreak',
+            'longestStreak',
+            'completedSessions',
+            'updatedAt'
+          ]);
+        allow delete: if false;
+      }
+      match /activities/{activityId} {
+        allow read: if isOwner(uid);
+        allow create, update: if isOwner(uid)
+          && request.resource.data.keys().hasOnly([
+            'id',
+            'title',
+            'description',
+            'type',
+            'createdAt',
+            'updatedAt'
+          ])
+          && request.resource.data.id == activityId;
+        allow delete: if isOwner(uid);
+      }
     }
-    match /activities/{activityId} {
-      allow read: if isOwner(uid);
-
-      allow create, update: if isOwner(uid)
-        && request.resource.data.keys().hasOnly([
-          'id',
-          'title',
-          'description',
-          'type',
-          'createdAt',
-          'updatedAt'
-        ])
-        && request.resource.data.id == activityId;
-
-    allow delete: if isOwner(uid);
-    }
-
-
-    }
-
     match /publicUsers/{uid} {
       allow read: if isSignedIn();
-
       allow create, update: if isOwner(uid)
         && request.resource.data.keys().hasOnly([
           'username',
@@ -157,69 +150,51 @@ service cloud.firestore {
           'totalProductiveHours',
           'updatedAt'
         ]);
-
       allow delete: if false;
     }
-
     // Streak feature data
     match /streaks/{uid} {
       allow read, write: if isOwner(uid);
-
       match /months/{yearMonth} {
         allow read, write: if isOwner(uid);
-
         match /days/{dayKey} {
           allow read, write: if isOwner(uid);
         }
       }
     }
-
     // Calendar feature data
     match /calendar/{uid} {
       allow read: if isOwner(uid);
       allow write: if false;
-
       match /tasks/{taskId} {
         allow read: if isOwner(uid);
-
         allow create, update: if isOwner(uid)
           && isTaskData()
           && request.resource.data.id == taskId;
-
         allow delete: if isOwner(uid);
       }
-
       match /tabs/{tabId} {
         allow read: if isOwner(uid);
-
         allow create, update: if isOwner(uid)
           && isTabData()
           && request.resource.data.id == tabId;
-
         allow delete: if isOwner(uid);
       }
     }
-
     // Timer feature data
     match /timers/{uid} {
       allow read: if isOwner(uid);
-
       allow create, update: if isOwner(uid)
         && isTimerRootData();
-
       allow delete: if false;
-
       match /items/{timerId} {
         allow read: if isOwner(uid);
-
         allow create, update: if isOwner(uid)
           && isTimerData()
           && request.resource.data.id == timerId;
-
         allow delete: if isOwner(uid);
       }
     }
-
     match /{document=**} {
       allow read, write: if false;
     }
