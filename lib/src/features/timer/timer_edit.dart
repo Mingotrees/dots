@@ -24,6 +24,7 @@ class _TimerEditState extends State<TimerEdit> {
     super.didChangeDependencies();
     try {
       _duration = context.read<TimerBloc>().state.duration;
+      if (_duration < 60) _duration = 60;
     } catch (_) {
       _duration = 1500;
     }
@@ -165,7 +166,7 @@ class _TimerEditState extends State<TimerEdit> {
                   GestureDetector(
                     onTap: () {
                       setState(() {
-                        _duration = (_duration + 60).clamp(0, 99999);
+                        _duration = (_duration + 60).clamp(60, 99999);
                       });
                     },
                     child: Icon(LucideIcons.chevronUp, color: Colors.white, size: 60),
@@ -174,7 +175,7 @@ class _TimerEditState extends State<TimerEdit> {
                   GestureDetector(
                     onTap: () {
                       setState(() {
-                        _duration = (_duration + 1).clamp(0, 99999);
+                        _duration = (_duration + 1).clamp(60, 99999);
                       });
                     },
                     child: Icon(LucideIcons.chevronUp, color: Colors.white, size: 60),
@@ -207,7 +208,7 @@ class _TimerEditState extends State<TimerEdit> {
                   GestureDetector(
                     onTap: () {
                       setState(() {
-                        _duration = (_duration - 60).clamp(0, 99999);
+                        _duration = (_duration - 60).clamp(60, 99999);
                       });
                     },
                     child: Icon(LucideIcons.chevronDown, color: Colors.white, size: 60),
@@ -216,7 +217,7 @@ class _TimerEditState extends State<TimerEdit> {
                   GestureDetector(
                     onTap: () {
                       setState(() {
-                        _duration = (_duration - 1).clamp(0, 99999);
+                        _duration = (_duration - 1).clamp(60, 99999);
                       });
                     },
                     child: Icon(LucideIcons.chevronDown, color: Colors.white, size: 60),

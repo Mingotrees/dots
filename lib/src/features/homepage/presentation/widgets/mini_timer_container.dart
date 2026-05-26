@@ -144,14 +144,12 @@ class _MiniTimerContainerState extends State<MiniTimerContainer> {
   }
 
   String _formatDurationLabel(int totalSeconds) {
-    final hours = totalSeconds ~/ 3600;
-    final minutes = (totalSeconds % 3600) ~/ 60;
-    final seconds = totalSeconds % 60;
+    final clampedSeconds = totalSeconds < 60 ? 60 : totalSeconds;
+    final hours = clampedSeconds ~/ 3600;
+    final minutes = (clampedSeconds % 3600) ~/ 60;
 
-    if (hours > 0 && minutes > 0) return '${hours}hr${minutes}min';
     if (hours > 0) return '${hours}hr';
-    if (minutes > 0) return '${minutes}min';
-    return '${seconds}s';
+    return '${minutes == 0 ? 1 : minutes}min';
   }
 
   Future<void> _showAddTimerDialog() async {

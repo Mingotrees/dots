@@ -43,7 +43,7 @@ class _AddTimerPageState extends State<AddTimerPage> {
     super.initState();
     _title = widget.defaultName;
     _dotColor = widget.defaultColor;
-    _duration = widget.initialDuration;
+    _duration = widget.initialDuration < 60 ? 60 : widget.initialDuration;
   }
 
   @override
@@ -92,6 +92,7 @@ class _AddTimerPageState extends State<AddTimerPage> {
                 final s = int.tryParse(_secondsController.text) ?? 0;
                 setState(() {
                   _duration = h.clamp(0, 99) * 3600 + m.clamp(0, 59) * 60 + s.clamp(0, 59);
+                  if (_duration < 60) _duration = 60;
                 });
                 Navigator.of(ctx).pop();
               },
@@ -141,6 +142,43 @@ class _AddTimerPageState extends State<AddTimerPage> {
   int get _displayMinutes => (_duration % 3600) ~/ 60;
   int get _displaySeconds => _duration % 60;
 
+  Future<void> _confirmExit() async {
+    final shouldExit = await showDialog<bool>(
+      context: context,
+      builder: (ctx) {
+        return AlertDialog(
+          backgroundColor: const Color.fromRGBO(4, 35, 85, 1),
+          title: Text(
+            'Exit timer?',
+            style: GoogleFonts.inter(color: Colors.white, fontSize: 18),
+          ),
+          content: Text(
+            'Are you sure you want to exit?',
+            style: GoogleFonts.inter(color: Colors.white70, fontSize: 14),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(ctx).pop(false),
+              child: const Text('Cancel', style: TextStyle(color: Colors.white54)),
+            ),
+            FilledButton(
+              style: FilledButton.styleFrom(
+                backgroundColor: const Color.fromRGBO(0, 48, 126, 1),
+              ),
+              onPressed: () => Navigator.of(ctx).pop(true),
+              child: const Text('Exit'),
+            ),
+          ],
+        );
+      },
+    );
+
+    if (!mounted) return;
+    if (shouldExit == true) {
+      Navigator.of(context).pop();
+    }
+  }
+
   // ───────────── bottom sheet: edit name ─────────────
 
   void _showEditNameSheet() {
@@ -153,118 +191,120 @@ class _AddTimerPageState extends State<AddTimerPage> {
       builder: (sheetCtx) {
         return StatefulBuilder(
           builder: (_, setSheetState) {
-            return DraggableScrollableSheet(
-              expand: false,
-              initialChildSize: 0.25,
-              minChildSize: 0.15,
-              maxChildSize: 0.8,
-              builder: (_, scrollController) {
-                return Container(
-                  padding: EdgeInsets.fromLTRB(
-                    20,
-                    16,
-                    20,
-                    MediaQuery.of(sheetCtx).viewInsets.bottom + 20,
-                  ),
-                  decoration: const BoxDecoration(
-                    color: Color.fromRGBO(4, 35, 85, 1),
-                    borderRadius:
-                        BorderRadius.vertical(top: Radius.circular(40)),
-                  ),
-                  child: SingleChildScrollView(
-                    controller: scrollController,
-                    child: Column(
-                      children: [
-                        // Drag handle
-                        Center(
-                          child: Container(
-                            width: 40,
-                            height: 4,
-                            decoration: BoxDecoration(
-                              color: Colors.white24,
-                              borderRadius: BorderRadius.circular(2),
+            return AnimatedPadding(
+              duration: const Duration(milliseconds: 200),
+              curve: Curves.easeOut,
+              padding: EdgeInsets.only(
+                bottom: MediaQuery.of(sheetCtx).viewInsets.bottom,
+              ),
+              child: DraggableScrollableSheet(
+                expand: false,
+                initialChildSize: 0.25,
+                minChildSize: 0.15,
+                maxChildSize: 0.8,
+                builder: (_, scrollController) {
+                  return Container(
+                    padding: const EdgeInsets.fromLTRB(20, 16, 20, 20),
+                    decoration: const BoxDecoration(
+                      color: Color.fromRGBO(4, 35, 85, 1),
+                      borderRadius:
+                          BorderRadius.vertical(top: Radius.circular(40)),
+                    ),
+                    child: SingleChildScrollView(
+                      controller: scrollController,
+                      child: Column(
+                        children: [
+                          // Drag handle
+                          Center(
+                            child: Container(
+                              width: 40,
+                              height: 4,
+                              decoration: BoxDecoration(
+                                color: Colors.white24,
+                                borderRadius: BorderRadius.circular(2),
+                              ),
                             ),
                           ),
-                        ),
-                        const SizedBox(height: 16),
-                        Row(
-                          children: [
-                            // Color dot (tapping opens color picker)
-                            GestureDetector(
-                              onTap: () {
-                                Navigator.of(sheetCtx).pop();
-                                _showColorPickerSheet();
-                              },
-                              child: Container(
-                                width: 36,
-                                height: 36,
-                                decoration: BoxDecoration(
-                                  color: _dotColor,
-                                  shape: BoxShape.circle,
-                                ),
-                              ),
-                            ),
-                            const SizedBox(width: 12),
-                            // Name text field
-                            Expanded(
-                              child: TextField(
-                                controller: controller,
-                                autofocus: true,
-                                style: GoogleFonts.inter(
-                                  color: Colors.white,
-                                  fontSize: 18,
-                                ),
-                                decoration: InputDecoration(
-                                  hintText: 'Timer name',
-                                  hintStyle:
-                                      const TextStyle(color: Colors.white38),
-                                  enabledBorder: const UnderlineInputBorder(
-                                    borderSide:
-                                        BorderSide(color: Colors.white24),
-                                  ),
-                                  focusedBorder: const UnderlineInputBorder(
-                                    borderSide:
-                                        BorderSide(color: Colors.white),
-                                  ),
-                                  contentPadding: const EdgeInsets.symmetric(
-                                    horizontal: 4,
-                                    vertical: 8,
+                          const SizedBox(height: 16),
+                          Row(
+                            children: [
+                              // Color dot (tapping opens color picker)
+                              GestureDetector(
+                                onTap: () {
+                                  Navigator.of(sheetCtx).pop();
+                                  _showColorPickerSheet();
+                                },
+                                child: Container(
+                                  width: 36,
+                                  height: 36,
+                                  decoration: BoxDecoration(
+                                    color: _dotColor,
+                                    shape: BoxShape.circle,
                                   ),
                                 ),
                               ),
-                            ),
-                            const SizedBox(width: 12),
-                            // Checkmark button
-                            GestureDetector(
-                              onTap: () {
-                                setState(() {
-                                  _title = controller.text.trim().isEmpty
-                                      ? widget.defaultName
-                                      : controller.text.trim();
-                                });
-                                Navigator.of(sheetCtx).pop();
-                              },
-                              child: Container(
-                                width: 40,
-                                height: 40,
-                                decoration: BoxDecoration(
-                                  color: const Color.fromRGBO(0, 48, 126, 1),
-                                  borderRadius: BorderRadius.circular(10),
-                                ),
-                                child: const Icon(
-                                  Icons.check,
-                                  color: Colors.white,
-                                  size: 22,
+                              const SizedBox(width: 12),
+                              // Name text field
+                              Expanded(
+                                child: TextField(
+                                  controller: controller,
+                                  autofocus: true,
+                                  style: GoogleFonts.inter(
+                                    color: Colors.white,
+                                    fontSize: 18,
+                                  ),
+                                  decoration: InputDecoration(
+                                    hintText: 'Timer name',
+                                    hintStyle:
+                                        const TextStyle(color: Colors.white38),
+                                    enabledBorder: const UnderlineInputBorder(
+                                      borderSide:
+                                          BorderSide(color: Colors.white24),
+                                    ),
+                                    focusedBorder: const UnderlineInputBorder(
+                                      borderSide:
+                                          BorderSide(color: Colors.white),
+                                    ),
+                                    contentPadding: const EdgeInsets.symmetric(
+                                      horizontal: 4,
+                                      vertical: 8,
+                                    ),
+                                  ),
                                 ),
                               ),
-                            ),
-                          ],
-                        ),
-                      ],
+                              const SizedBox(width: 12),
+                              // Checkmark button
+                              GestureDetector(
+                                onTap: () {
+                                  setState(() {
+                                    _title = controller.text.trim().isEmpty
+                                        ? widget.defaultName
+                                        : controller.text.trim();
+                                  });
+                                  Navigator.of(sheetCtx).pop();
+                                },
+                                child: Container(
+                                  width: 40,
+                                  height: 40,
+                                  decoration: BoxDecoration(
+                                    color: const Color.fromRGBO(0, 48, 126, 1),
+                                    borderRadius: BorderRadius.circular(10),
+                                  ),
+                                  child: const Icon(
+                                    Icons.check,
+                                    color: Colors.white,
+                                    size: 22,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
-                );
-              },
+                  );
+                },
+              ),
             );
           },
         );
@@ -419,7 +459,7 @@ class _AddTimerPageState extends State<AddTimerPage> {
                   children: [
                     GestureDetector(
                       onTap: () => setState(() {
-                        _duration = (_duration + 3600).clamp(0, 359999);
+                        _duration = (_duration + 3600).clamp(60, 359999);
                       }),
                       child: const Icon(LucideIcons.chevronUp,
                           color: Colors.white, size: 44),
@@ -427,7 +467,7 @@ class _AddTimerPageState extends State<AddTimerPage> {
                     const Gap(50),
                     GestureDetector(
                       onTap: () => setState(() {
-                        _duration = (_duration + 60).clamp(0, 359999);
+                        _duration = (_duration + 60).clamp(60, 359999);
                       }),
                       child: const Icon(LucideIcons.chevronUp,
                           color: Colors.white, size: 44),
@@ -435,7 +475,7 @@ class _AddTimerPageState extends State<AddTimerPage> {
                     const Gap(50),
                     GestureDetector(
                       onTap: () => setState(() {
-                        _duration = (_duration + 1).clamp(0, 359999);
+                        _duration = (_duration + 1).clamp(60, 359999);
                       }),
                       child: const Icon(LucideIcons.chevronUp,
                           color: Colors.white, size: 44),
@@ -477,7 +517,7 @@ class _AddTimerPageState extends State<AddTimerPage> {
                   children: [
                     GestureDetector(
                       onTap: () => setState(() {
-                        _duration = (_duration - 3600).clamp(0, 359999);
+                        _duration = (_duration - 3600).clamp(60, 359999);
                       }),
                       child: const Icon(LucideIcons.chevronDown,
                           color: Colors.white, size: 44),
@@ -485,7 +525,7 @@ class _AddTimerPageState extends State<AddTimerPage> {
                     const Gap(50),
                     GestureDetector(
                       onTap: () => setState(() {
-                        _duration = (_duration - 60).clamp(0, 359999);
+                        _duration = (_duration - 60).clamp(60, 359999);
                       }),
                       child: const Icon(LucideIcons.chevronDown,
                           color: Colors.white, size: 44),
@@ -493,7 +533,7 @@ class _AddTimerPageState extends State<AddTimerPage> {
                     const Gap(50),
                     GestureDetector(
                       onTap: () => setState(() {
-                        _duration = (_duration - 1).clamp(0, 359999);
+                        _duration = (_duration - 1).clamp(60, 359999);
                       }),
                       child: const Icon(LucideIcons.chevronDown,
                           color: Colors.white, size: 44),
@@ -576,7 +616,7 @@ class _AddTimerPageState extends State<AddTimerPage> {
                     ),
                     const Gap(160),
                     GestureDetector(
-                      onTap: () => Navigator.of(context).pop(),
+                      onTap: _confirmExit,
                       child: _actionButton(
                           'done', const Color.fromRGBO(0, 0, 0, 0.5)),
                     ),

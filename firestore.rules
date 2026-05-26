@@ -56,7 +56,9 @@ service cloud.firestore {
           'totalProductiveHours',
           'currentStreak',
           'longestStreak',
-          'friendsCount'
+          'friendsCount',
+          'pushEnabled',
+          'weeklySummaryEnabled'
         ]);
       allow update: if isOwner(uid);
       allow delete: if false;
