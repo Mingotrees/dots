@@ -1,6 +1,7 @@
 {
   "projects": {
-    "dev": "dots-c8e81"
+    "dev": "dots-c8e81",
+    "default": "dots-c8e81"
   },
   "targets": {},
   "etags": {}
