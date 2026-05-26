@@ -61,6 +61,7 @@ class FirebaseAuthDatasource {
       'currentStreak': 0,
       'longestStreak': 0,
       'friendsCount': 0,
+      'pushEnabled': true,
     });
 
     await FirebaseFirestore.instance
@@ -156,6 +157,7 @@ class FirebaseAuthDatasource {
         'currentStreak': 0,
         'longestStreak': 0,
         'friendsCount': 0,
+        'pushEnabled': true,
       });
 
       await FirebaseFirestore.instance
