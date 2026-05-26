@@ -2,8 +2,10 @@ import 'package:dots/src/common_widgets/common_widgets.dart';
 import 'package:dots/src/features/socials/presentation/presentation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
 import '../widgets/socials_empty_view.dart';
 import '../widgets/socials_loaded_view.dart';
+
 import 'package:gap/gap.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 

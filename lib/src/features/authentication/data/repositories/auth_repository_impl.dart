@@ -14,67 +14,75 @@ class AuthRepositoryImpl implements AuthRepository {
 
   @override
   Future<UserEntity?> signInWithEmailAndPassword({
-    required String email, required String password
+    required String email,
+    required String password,
   }) async {
-    try{
-      return await  _dataSource.signInWithEmailAndPassword(
-        email: email, 
+    try {
+      return await _dataSource.signInWithEmailAndPassword(
+        email: email,
         password: password,
       );
-    }on firebase_auth.FirebaseAuthException catch(e){
+    } on firebase_auth.FirebaseAuthException catch (e) {
       throw LoginException.fromCode(e.code);
-    }catch(_){
+    } catch (_) {
       throw const LoginException();
     }
+  }
+
+  @override
+  Future<void> sendPasswordResetEmail({required String email}) {
+    return _dataSource.sendPasswordResetEmail(email: email);
   }
 
   @override
   Future<void> signOut() async {
-    try{
+    try {
       await _dataSource.signOut();
-    }catch(_){
+    } catch (_) {
       throw const SignOutException();
     }
-  } 
+  }
 
   @override
   Future<UserEntity?> signUpWithEmailAndPassword({
-    required String email, required String password, required String username
+    required String email,
+    required String password,
+    required String username,
   }) async {
-    try{
-    return await _dataSource.signUpWithEmailAndPassword(
-      email: email, 
-      password: password,
-      username : username
+    try {
+      return await _dataSource.signUpWithEmailAndPassword(
+        email: email,
+        password: password,
+        username: username,
       );
-    } on firebase_auth.FirebaseAuthException catch (e){
+    } on firebase_auth.FirebaseAuthException catch (e) {
       throw SignupException.fromCode(e.code);
-    } catch(_){
+    } catch (_) {
       throw const SignupException();
-    } 
+    }
   }
-  
+
   @override
   UserEntity? getCurrentUser() => _dataSource.getCurrentUser();
-  
+
   @override
   Future<UserEntity?> signInWithGoogle() async {
-    try{
+    try {
       return await _dataSource.signInWithGoogle();
-    } on firebase_auth.FirebaseAuthException catch (e){
+    } on firebase_auth.FirebaseAuthException catch (e) {
       throw LoginException.fromCode(e.code);
-    } catch(_){
+    } catch (_) {
       throw const LoginException();
     }
   }
-  
+
   @override
   Future<UserEntity?> signInWithFacebook() async {
-    try{
+    try {
       return await _dataSource.signInWithFacebook();
-    } on firebase_auth.FirebaseAuthException catch (e){
+    } on firebase_auth.FirebaseAuthException catch (e) {
       throw LoginException.fromCode(e.code);
-    } catch(_){
+    } catch (_) {
       throw const LoginException();
     }
   }

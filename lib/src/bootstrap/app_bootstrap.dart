@@ -5,7 +5,6 @@ import 'package:dots/src/features/authentication/data/datasources/firebase_auth_
 import 'package:dots/src/features/authentication/data/datasources/user_profile_datasource.dart';
 import 'package:dots/src/features/authentication/data/repositories/auth_repository_impl.dart';
 import 'package:dots/src/features/authentication/data/repositories/user_profile_repository_impl.dart';
-import 'package:dots/src/features/authentication/presentation/bloc/user_profile_cubit.dart';
 import 'package:dots/src/features/calendar/calendar.dart';
 import 'package:dots/src/features/homepage/data/datasources/firebase_streak_datasource.dart';
 import 'package:dots/src/features/homepage/data/datasources/firebase_timer_datasource.dart';
@@ -57,6 +56,7 @@ class AppBootstrap {
     required this.signUpWithEmailAndPassword,
     required this.signInWithGoogle,
     required this.signInWithFacebook,
+    required this.sendPasswordResetEmail,
     required this.signOut,
     required this.readUserProfile,
     required this.updateUsername,
@@ -104,6 +104,7 @@ class AppBootstrap {
   final SignUpWithEmailAndPassword signUpWithEmailAndPassword;
   final SignInWithGoogle signInWithGoogle;
   final SignInWithFacebook signInWithFacebook;
+  final SendPasswordResetEmail sendPasswordResetEmail;
   final SignOut signOut;
   final ReadUserProfile readUserProfile;
   final UpdateUsername updateUsername;
@@ -158,6 +159,7 @@ class AppBootstrap {
     final signInWithEmailAndPassword = SignInWithEmailAndPassword(
       authRepository,
     );
+    final sendPasswordResetEmail = SendPasswordResetEmail(authRepository);
     final signUpWithEmailAndPassword = SignUpWithEmailAndPassword(
       authRepository,
     );
@@ -201,6 +203,7 @@ class AppBootstrap {
       firestore: FirebaseFirestore.instance,
       auth: FirebaseAuth.instance,
     );
+
     final profileRepository = ProfileRepositoryImpl(
       datasource: profileDatasource,
     );
@@ -238,6 +241,7 @@ class AppBootstrap {
       signUpWithEmailAndPassword: signUpWithEmailAndPassword,
       signInWithGoogle: signInWithGoogle,
       signInWithFacebook: signInWithFacebook,
+      sendPasswordResetEmail: sendPasswordResetEmail,
       signOut: signOut,
       readUserProfile: readUserProfile,
       updateUsername: updateUsername,
@@ -366,6 +370,7 @@ class AppBootstrap {
               signUpWithEmailAndPassword: signUpWithEmailAndPassword,
               signInWithGoogle: signInWithGoogle,
               signInWithFacebook: signInWithFacebook,
+              sendPasswordResetEmail: sendPasswordResetEmail,
               signOut: signOut,
             )..add(const AuthStarted()),
           ),

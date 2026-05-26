@@ -34,3 +34,12 @@ class AuthError extends AuthState {
   @override
   List<Object?> get props => [message];
 }
+
+class AuthPasswordResetEmailSent extends AuthState {
+  final String message;
+  const AuthPasswordResetEmailSent({
+    this.message = 'Password reset email sent. Check your inbox.',
+  });
+  @override
+  List<Object?> get props => [message];
+}

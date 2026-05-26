@@ -12,42 +12,37 @@ class LoginPage extends StatefulWidget {
 }
 
 class _LoginPageState extends State<LoginPage> {
-  final _formKey = GlobalKey<FormState>(); 
+  final _formKey = GlobalKey<FormState>();
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
 
   @override
-  void dispose(){
+  void dispose() {
     _emailController.dispose();
     _passwordController.dispose();
     super.dispose();
   }
 
-  void _signIn(){
-   if (_formKey.currentState?.validate() != true) return;
+  void _signIn() {
+    if (_formKey.currentState?.validate() != true) return;
     context.read<AuthBloc>().add(
       AuthSignInRequested(
-        email: _emailController.text.trim(), 
+        email: _emailController.text.trim(),
         password: _passwordController.text.trim(),
       ),
     );
   }
 
-  void _signInWithGoogle(){
-    context.read<AuthBloc>().add(
-      AuthGoogleSignInRequested(),
-    );
+  void _signInWithGoogle() {
+    context.read<AuthBloc>().add(AuthGoogleSignInRequested());
   }
 
-  void _signInWithFacebook(){
-    context.read<AuthBloc>().add(
-      AuthFacebookSignInRequested(),
-    );
+  void _signInWithFacebook() {
+    context.read<AuthBloc>().add(AuthFacebookSignInRequested());
   }
-
 
   @override
-  Widget build(BuildContext context){
+  Widget build(BuildContext context) {
     return BlocListener<AuthBloc, AuthState>(
       listener: (context, state) {
         if (state is AuthError) {
@@ -62,16 +57,24 @@ class _LoginPageState extends State<LoginPage> {
               builder: (context, state) {
                 final isLoading = state is AuthLoading;
                 return Container(
-                  padding: EdgeInsets.fromLTRB(30,0,30,0),
+                  padding: EdgeInsets.fromLTRB(30, 0, 30, 0),
                   child: Form(
                     key: _formKey,
                     child: Column(
                       spacing: 20,
                       children: [
-                        Header(topPadding: 35, bottomPadding: 35,),
-                        InputField(controller: _emailController, label: 'Email', hint: 'user@gmail.com'),
-                        PasswordField(controller: _passwordController, label: 'Password', hintText: 'enter your password',),
-                        ForgetPasswordLink(),
+                        Header(topPadding: 35, bottomPadding: 35),
+                        InputField(
+                          controller: _emailController,
+                          label: 'Email',
+                          hint: 'user@gmail.com',
+                        ),
+                        PasswordField(
+                          controller: _passwordController,
+                          label: 'Password',
+                          hintText: 'enter your password',
+                        ),
+                        ForgotPasswordLink(),
                         AuthButton(
                           onPressed: _signIn,
                           buttonColor: 0xFF5381B2,
@@ -98,27 +101,28 @@ class _LoginPageState extends State<LoginPage> {
                           child: Column(
                             children: [
                               Text(
-                                'Don''t Have An Account Yet?',
+                                'Don'
+                                't Have An Account Yet?',
                                 style: TextStyle(
                                   color: Colors.white,
-                                  fontSize: 12
-                                )
+                                  fontSize: 12,
+                                ),
                               ),
                               AuthButton(
-                                onPressed: () { 
+                                onPressed: () {
                                   context.push('/signup');
-                                }, 
-                                buttonColor: 0xFFFFFF, 
-                                text: 'SIGN UP', 
-                                opacity: 1.0, 
+                                },
+                                buttonColor: 0xFFFFFF,
+                                text: 'SIGN UP',
+                                opacity: 1.0,
                                 textColor: Colors.black,
-                              )
+                              ),
                             ],
-                          )
-                        )
-                      ]
+                          ),
+                        ),
+                      ],
                     ),
-                  )    
+                  ),
                 );
               },
             ),
@@ -128,3 +132,4 @@ class _LoginPageState extends State<LoginPage> {
     );
   }
 }
+

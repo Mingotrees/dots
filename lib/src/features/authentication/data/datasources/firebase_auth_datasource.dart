@@ -124,6 +124,20 @@ class FirebaseAuthDatasource {
     return UserModel.fromFirebase(user);
   }
 
+  Future<void> sendPasswordResetEmail({required String email}) async {
+    final actionCodeSettings = fb.ActionCodeSettings(
+      url: 'https://dots-c8e81.web.app/login',
+      handleCodeInApp: true,
+      androidPackageName: 'com.example.dots',
+      androidInstallApp: true,
+      androidMinimumVersion: '1',
+    );
+    await _auth.sendPasswordResetEmail(
+      email: email.trim(),
+      actionCodeSettings: actionCodeSettings,
+    );
+  }
+
   Future<void> signOut() async {
     _auth.signOut();
     _googleSignIn.signOut();
